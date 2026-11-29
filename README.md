@@ -1,5 +1,9 @@
 # Mystery clue game
 
+A deduction game played in the browser, and a sibling repository of [Archipelago-CC](https://github.com/PeerInfinity/Archipelago-CC), which
+includes it as a git submodule. **AI disclosure:** the code and the documentation in this repository are
+predominantly AI-generated, written with [Claude Code](https://claude.ai/code).
+
 **Play in your browser:** [the start page](https://peerinfinity.github.io/mystery-clue-game/) · [How to play](https://peerinfinity.github.io/mystery-clue-game/guide.html)
 
 You read a short detective story a paragraph at a time and keep an ordered list of what happened: who was where, who
@@ -128,3 +132,9 @@ No build step and no runtime dependencies (`npm install` fetches only the schema
   of the reader's reasoning the page supports. Spoilers.
 - [`docs/ideas.md`](docs/ideas.md): where the project stands, why the earlier game fell short, ideas not built,
   known limitations. Spoilers.
+
+## Licence
+
+MIT ([`LICENSE`](LICENSE)). The two full cases, *Silver Blaze* and *The Adventure of the Speckled Band*, are Arthur
+Conan Doyle's stories (1892, public domain); their text stays in the public domain, and the MIT licence covers only
+this project's own work on them.
