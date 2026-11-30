@@ -1,0 +1,15 @@
+{
+  "observations": [
+    {"id": "o.bolt", "q": "q.way", "from": ["f.bolt_shot"], "says": "the street door was bolted on the inside, and the bolt not drawn since", "essential": true, "against": ["by the street door"]},
+    {"id": "o.window", "q": "q.way", "from": ["f.window"], "says": "the yard window's catch was broken off, its sash open, and yard mud on the sill", "essential": true},
+    {"id": "o.when_way", "q": "q.when", "from": [{"solved": "q.way"}], "says": "the press-room was got into by the yard window", "essential": true},
+    {"id": "o.seen_nine", "q": "q.when", "from": ["f.proof_in"], "says": "the proof lay on the stone at nine on Tuesday evening", "essential": true},
+    {"id": "o.yard_shut", "q": "q.when", "from": ["f.yard_shut"], "says": "the yard gate was locked from ten on Tuesday night until six, and the wall is not to be climbed", "essential": true, "against": ["in the dead of night"]},
+    {"id": "o.who_when", "q": "q.who", "from": [{"solved": "q.when"}], "says": "the proof was taken in the evening, before the yard was shut at ten", "essential": true},
+    {"id": "o.hobb", "q": "q.who", "from": ["f.hobb_plough"], "says": "Hobb sat in the Plough's parlour from eight until eleven on Tuesday night", "against": ["hobb"]},
+    {"id": "o.crane", "q": "q.who", "from": ["f.crane_felby"], "says": "Mr. Crane went to Felby by the half-past eight coach and is there still", "against": ["crane"]},
+    {"id": "o.marsh_yard", "q": "q.who", "from": ["f.marsh_yard"], "says": "Marsh came out of the yard into Mill Lane at half past nine on Tuesday night", "essential": true},
+    {"id": "o.marsh_roll", "q": "q.who", "from": ["f.marsh_roll"], "says": "Marsh had a sheet of paper rolled under his arm"},
+    {"id": "o.abed", "q": "q.who", "from": [{"doubted": "f.marsh_tells"}], "says": "Marsh said he was in his bed from nine, and that cannot stand"}
+  ]
+}

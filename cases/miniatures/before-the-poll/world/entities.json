@@ -1,0 +1,26 @@
+{
+  "entities": [
+    {"id": "reddy", "kind": "person", "name": "Tom Reddy"},
+    {"id": "coyne", "kind": "person", "name": "Mr. Coyne"},
+    {"id": "hobb", "kind": "person", "name": "Joseph Hobb"},
+    {"id": "crane", "kind": "person", "name": "Mr. Crane"},
+    {"id": "marsh", "kind": "person", "name": "Daniel Marsh"},
+    {"id": "yates", "kind": "person", "name": "Ben Yates"},
+    {"id": "gale", "kind": "person", "name": "Mrs. Gale"},
+    {"id": "stiles", "kind": "person", "name": "Mr. Stiles"},
+    {"id": "lunn", "kind": "person", "name": "Peter Lunn"},
+    {"id": "thornby", "kind": "place", "name": "Thornby"},
+    {"id": "pressroom", "kind": "place", "name": "the press-room", "within": "thornby"},
+    {"id": "yard", "kind": "place", "name": "the yard", "within": "thornby"},
+    {"id": "mill_lane", "kind": "place", "name": "Mill Lane", "within": "thornby"},
+    {"id": "plough", "kind": "place", "name": "the Plough", "within": "thornby"},
+    {"id": "coach_office", "kind": "place", "name": "the coach office", "within": "thornby"},
+    {"id": "coopers", "kind": "place", "name": "the cooper's", "within": "thornby"},
+    {"id": "marsh_lodging", "kind": "place", "name": "Marsh's lodging", "within": "thornby"},
+    {"id": "felby", "kind": "place", "name": "Felby"},
+    {"id": "proof", "kind": "object", "name": "the proof of the poll bill"},
+    {"id": "street_door", "kind": "object", "name": "the street door"},
+    {"id": "yard_window", "kind": "object", "name": "the yard window"},
+    {"id": "yard_gate", "kind": "object", "name": "the yard gate"}
+  ]
+}

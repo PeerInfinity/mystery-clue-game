@@ -1,0 +1,18 @@
+{
+  "story": "before-the-poll", "case": "cases/miniatures/before-the-poll", "version": "abe7a6d8bf85",
+  "unit": "hour", "day": 3,
+  "visits": [
+    {"id":"pressroom","label":"Look over the press-room","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"pressroom","title":"The press-room"}},
+    {"id":"yard","label":"Ask the carter in the yard","cost":1,"after":[],"needs":{"read":[],"solved":["q.way"]},"paper":{"id":"yard","title":"The yard"}},
+    {"id":"inn","label":"Ask at the Plough","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"inn","title":"At the Plough"}},
+    {"id":"coach","label":"Ask at the coach office","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"coach","title":"The coach office"}},
+    {"id":"lamplighter","label":"Find the lamplighter over the cooper's","cost":2,"after":[],"needs":{"read":["inn"],"solved":[]},"paper":{"id":"lamplighter","title":"The lamplighter"}},
+    {"id":"marsh","label":"Call on Daniel Marsh at his lodging","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"marsh","title":"At Marsh's lodging"}}
+  ],
+  "questions": [
+    {"id":"q.way","ways":[{"papers":["pressroom"],"requires":[]}]},
+    {"id":"q.when","ways":[{"papers":["yard"],"requires":["q.way"]}]},
+    {"id":"q.who","ways":[{"papers":["lamplighter"],"requires":["q.when"]}]}
+  ],
+  "goal": {"question":"q.who","papers":[["lamplighter"]],"ways":[{"papers":["lamplighter"],"requires":["q.when"]}]}
+}

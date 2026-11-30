@@ -1,0 +1,28 @@
+{
+  "description": "The true path of the miniature: three days. On the first the press-room, the carter in the yard and Marsh's lodging; on the second the Plough and the coach office; on the third the lamplighter. Each question is answered as soon as it can be, and the next rests on it.",
+  "moves": [
+    {"at": 2, "do": "visit", "file": "pressroom", "for_q": ["q.way"], "why": "The press-room first: how was it got into?"},
+    {"at": ["pressroom:1"], "do": "link", "entry": "f.bolt_shot", "q": "q.way", "see": "bolted on the inside", "for_q": ["q.way"], "why": "Bolted on the inside, and the bolt never drawn: nobody came in by the street door."},
+    {"at": ["pressroom:1"], "do": "cross", "q": "q.way", "pick": "by the street door", "for_q": ["q.way"], "why": "Not by the door."},
+    {"at": ["pressroom:2"], "do": "link", "entry": "f.window", "q": "q.way", "see": "catch was broken off", "for_q": ["q.way"], "why": "The catch broken off, the sash open, yard mud on the sill: this is the way."},
+    {"at": ["pressroom:1", "pressroom:2"], "do": "circle", "q": "q.way", "pick": "by the yard window", "for_q": ["q.way"], "why": "By the yard window, then: and so through the yard."},
+    {"at": ["pressroom:2"], "do": "visit", "file": "yard", "for_q": ["q.when"], "why": "Through the yard: the carter is there night and morning, and will know when it stands open."},
+    {"at": [1], "do": "link", "entry": "f.proof_in", "q": "q.when", "see": "on the stone", "for_q": ["q.when"], "why": "I saw it on the stone at nine myself."},
+    {"at": ["yard:1"], "do": "link", "entry": "f.yard_shut", "q": "q.when", "see": "locked", "for_q": ["q.when"], "why": "The gate locked from ten until six, and no way over the wall: after ten nobody was in the yard."},
+    {"at": ["yard:1", "pressroom:2"], "do": "cross", "q": "q.when", "pick": "in the dead of night", "for_q": ["q.when"], "why": "Whoever came by the window came through the yard, and the yard was shut all night."},
+    {"at": [1, "yard:1", "pressroom:2"], "do": "circle", "q": "q.when", "pick": "in the evening", "for_q": ["q.when"], "why": "Between nine, when I saw it, and ten, when the gate was locked."},
+    {"at": ["yard:1"], "do": "visit", "file": "marsh", "for_q": ["q.who"], "why": "An hour left: Marsh's lodging is nearest. Where was he on Tuesday evening?"},
+    {"at": ["marsh:1"], "do": "day", "n": 2, "for_q": ["q.who"], "why": "In his bed, he says, and the three hours are spent. The same Wednesday again: this time the other two."},
+    {"at": ["marsh:1"], "do": "visit", "file": "inn", "day": 2, "for_q": ["q.who"], "why": "Hobb drinks at the Plough: Mrs. Gale will know his evening."},
+    {"at": ["inn:1"], "do": "link", "entry": "f.hobb_plough", "q": "q.who", "see": "Plough", "for_q": ["q.who"], "why": "In her parlour from eight until eleven, and never out of his chair."},
+    {"at": ["inn:1", "yard:1"], "do": "cross", "q": "q.who", "pick": "hobb", "for_q": ["q.who"], "why": "The proof went between nine and ten: not Hobb."},
+    {"at": ["inn:2"], "do": "visit", "file": "coach", "day": 2, "for_q": ["q.who"], "why": "The lamplighter is at the far end of the town, and I have not the time left today. The coach office is at hand."},
+    {"at": ["coach:1"], "do": "link", "entry": "f.crane_felby", "q": "q.who", "see": "Felby", "for_q": ["q.who"], "why": "Gone to Felby before the proof was on the stone, and not back yet."},
+    {"at": ["coach:1"], "do": "cross", "q": "q.who", "pick": "crane", "for_q": ["q.who"], "why": "Not Mr. Crane."},
+    {"at": ["coach:1"], "do": "day", "n": 3, "for_q": ["q.who"], "why": "One hour left, and the lamplighter is two away. The same Wednesday once more."},
+    {"at": ["coach:1"], "do": "visit", "file": "lamplighter", "day": 3, "for_q": ["q.who"], "why": "Straight to the lamplighter, who has the lane behind our yard."},
+    {"at": ["lamplighter:2"], "do": "link", "entry": "f.marsh_yard", "q": "q.who", "see": "out of the yard", "for_q": ["q.who"], "why": "Marsh coming out of our yard at half past nine, in the very hour."},
+    {"at": ["lamplighter:2", "yard:1"], "do": "circle", "q": "q.who", "pick": "marsh", "for_q": ["q.who"], "why": "The proof went by the yard between nine and ten, and Marsh came out of the yard at half past nine."},
+    {"at": ["lamplighter:2", "marsh:1"], "do": "trust", "on": "f.marsh_abed", "link": "f.marsh_tells", "level": "ruled out", "for_q": ["q.who"], "why": "And he was not in his bed: the lamplighter met him in the lane."}
+  ]
+}

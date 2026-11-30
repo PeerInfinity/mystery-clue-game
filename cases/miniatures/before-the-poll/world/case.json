@@ -1,0 +1,20 @@
+{
+  "id": "before_the_poll",
+  "title": "Before the Poll",
+  "author": "written for this project (a mechanic miniature: visits in the present, with three questions that rest on one another)",
+  "story": "../story.txt",
+  "delivery": {"day": 3, "unit": "hour"},
+  "files": [
+    {"id": "pressroom", "title": "The press-room", "short": "Press-room", "text": "../files/pressroom.txt", "delivered": 2, "visit": {"label": "Look over the press-room", "cost": 1}},
+    {"id": "yard", "title": "The yard", "short": "Yard", "text": "../files/yard.txt", "delivered": 2, "visit": {"label": "Ask the carter in the yard", "cost": 1, "needs": {"solved": ["q.way"]}}},
+    {"id": "inn", "title": "At the Plough", "short": "Plough", "text": "../files/inn.txt", "delivered": 2, "visit": {"label": "Ask at the Plough", "cost": 1}},
+    {"id": "coach", "title": "The coach office", "short": "Coach office", "text": "../files/coach.txt", "delivered": 2, "visit": {"label": "Ask at the coach office", "cost": 1}},
+    {"id": "lamplighter", "title": "The lamplighter", "short": "Lamplighter", "text": "../files/lamplighter.txt", "delivered": 2, "visit": {"label": "Find the lamplighter over the cooper's", "cost": 2, "needs": {"read": ["inn"]}}},
+    {"id": "marsh", "title": "At Marsh's lodging", "short": "Marsh", "text": "../files/marsh.txt", "delivered": 2, "visit": {"label": "Call on Daniel Marsh at his lodging", "cost": 1}}
+  ],
+  "narrators": [
+    {"id": "reddy", "name": "Tom Reddy", "kind": "first-person"}
+  ],
+  "subtitle": "Tom Reddy's timeline",
+  "source": {"written": "2026-11-30", "word_count": 560}
+}

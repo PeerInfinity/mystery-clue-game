@@ -139,6 +139,7 @@ model, its true path and its logic (`structure.json`, beside the case):
 | `cases/miniatures/will-in-the-bible-typed` | The Will in the Bible told from its data: a paper's date, what it gives and revokes, what it speaks of (finding 145). | 5 + 3 paragraphs, 19 facts, 2 accounts, 1 telling, 2 questions, 9 observations (7 essential), 15 moves |
 | `cases/miniatures/stable-clock-typed` | The Stable Clock told from its data: times read by a clock, a doer unknown, yes or no confessed (finding 144). | 7 paragraphs, 20 facts, 3 accounts, 2 tellings, 2 questions, 7 observations (6 essential), 10 moves |
 | `cases/miniatures/last-ferry-typed` | The Last Ferry told from its data: a statement about everyone, times that are events, a question of two worded answers (finding 142). | 6 paragraphs, 24 facts, 3 accounts, 2 tellings, 2 questions, 9 observations (6 essential), 11 moves |
+| `cases/miniatures/before-the-poll` | Visits in the present with three questions in a chain: how, then when (rests on how), then who (rests on when); one visit is offered only once the first question is solved (finding 174). | 3 + 2 + 1 + 2 + 1 + 2 + 1 paragraphs (main story, six visits), 22 facts, 6 accounts, 5 tellings, 3 questions, 11 observations (7 essential), 23 moves |
 | `cases/miniatures/same-monday-typed` | The Same Monday told from its data: the story and its five scenes made by a script, witnesses' accounts as their speech (finding 139). | 3 + 2 + 2 + 2 + 1 + 1 paragraphs, 22 facts, 5 accounts, 4 tellings, 1 question, 7 observations (4 essential), 15 moves |
 | `cases/miniatures/same-monday` | Visits in the present: five places to go, a day of three hours, and the same morning beginning again with everything learned kept (finding 134). | 3 + 2 + 2 + 2 + 1 + 1 paragraphs (main story, five visits), 19 facts, 5 accounts, 4 tellings, 1 question, 7 observations (4 essential), 15 moves |
 | `cases/miniatures/grey-cloak` | A mistaken witness: what she saw is kept, her identification of it set aside, and the mistake is evidence. | 6 paragraphs, 17 facts, 3 accounts, 2 tellings, 1 question, 6 observations (all essential), 12 moves |
@@ -3053,6 +3054,34 @@ script that found each fact's paragraph from its quote; the data files are the s
     - *Said as a fault:* a question asked for that lacks nothing by its rule, and that the path cannot
       solve, now ends `failed` with that reason. Before, it said `waiting`, and no paper would have ended
       the wait.
+
+174. **A case with visits and three questions in a chain: Before the Poll (2026-11-30; asked for by the Action
+    Nodes side with the user's go-ahead, relayed: "Yes, ask mystery-template-forms").** That side now makes a
+    case's questions other than the goal checks of their own, and tests a question's `requires` by a hidden
+    "solved" event; The Same Monday has one question, so nothing committed could show it.
+    - *A new story, not a variant* of The Same Monday: that case's export is pinned by a preset on the other
+      side, and two cases with the same people would be confused.
+    - *The case* (`cases/miniatures/before-the-poll`): a printer's proof gone from the press-room. How was the
+      room got into (the press-room); when was the proof taken (the carter in the yard; rests on how, since
+      the yard matters only once the way is known); who took it (the lamplighter; rests on when, since the
+      hour is what places a man). Six visits of seven hours against a day of three: three days on the true
+      path. The visit to the yard is offered only once the first question is solved (`needs.solved`, used
+      here for the first time), the lamplighter only once the inn is read.
+    - *Its export* (`visits.json`): three questions, one way each: `q.way` the press-room; `q.when` the yard,
+      `requires: ["q.way"]`; `q.who` the lamplighter, `requires: ["q.when"]`. A way's `requires` is the
+      question's own and its papers its own (nothing folded in), as before. The flat `goal.papers` names the
+      lamplighter alone and says nothing of what the goal rests on: a host should read `ways`.
+    - *What the export had to learn.* It took the first question the story answers as the goal, which was
+      right while a visits case had one. It now takes the one the case's structure names (`goal`). The Same
+      Monday's export is unchanged.
+    - *A question that rests on another, said twice.* The visits export reads the logic without the
+      implications, where `requires` comes from an essential observation `{solved: q}`; the page in an
+      Archipelago reads it with them. So each link of the chain is an observation, and the implication rests
+      on that observation: both readings give the same ways.
+    - *Checked:* the validator, every page check (true path, autoplay in four layouts, hints, the bridge
+      checks). The careful reader asked for the last question alone solves the other two on the way; each
+      asked alone in order is solved alone. Not tried: a real host.
+    - *Still written by hand:* all of it (the text, the implications). No typed rule concludes anything here.
 
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 

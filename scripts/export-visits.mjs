@@ -24,9 +24,11 @@ export function exportVisits(dir) {
     const files = (header.files ?? []).filter((f) => f.visit);
     if (!files.length) throw new Error(`${dir}: no file with a visit`);
     const logic = caseLogic({ questions, observations: R('observations.json').observations, facts: R('facts.json').facts, files: header.files, delivery: header.delivery });
-    const goal = questions.find((q) => q.answer != null && Number.isInteger(q.answer_given_at)) ?? questions[0];
+    // The goal: the one the case's structure names (a case with several questions the story answers), else the first the story answers.
+    const structure = JSON.parse(fs.readFileSync(path.join(dir, 'structure.json'), 'utf8'));
+    const goal = questions.find((q) => q.id === structure.goal) ?? questions.find((q) => q.answer != null && Number.isInteger(q.answer_given_at)) ?? questions[0];
     const body = {
-        story: JSON.parse(fs.readFileSync(path.join(dir, 'structure.json'), 'utf8')).story,
+        story: structure.story,
         case: path.relative(ROOT, path.resolve(dir)).split(path.sep).join('/'),
         unit: header.delivery?.unit ?? 'hour', day: header.delivery.day,
         visits: files.map((f) => ({ id: f.id, label: f.visit.label, cost: f.visit.cost ?? 1, after: f.visit.after ?? [], needs: { read: f.visit.needs?.read ?? [], solved: f.visit.needs?.solved ?? [] }, paper: { id: f.id, title: f.title } })),

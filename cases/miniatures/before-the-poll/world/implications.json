@@ -1,0 +1,10 @@
+{
+  "implications": [
+    {"id": "i.way_door", "q": "q.way", "from": ["o.bolt"], "says": "a door bolted on the inside, and the bolt never drawn: nobody came in by it", "rules_out": ["by the street door"]},
+    {"id": "i.way_window", "q": "q.way", "from": ["i.way_door", "o.window"], "says": "the door is out, and the yard window was broken open with yard mud on its sill: the press-room was got into by the yard window", "concludes": "by the yard window"},
+    {"id": "i.when_evening", "q": "q.when", "from": ["o.when_way", "o.seen_nine", "o.yard_shut"], "says": "whoever came by the yard window came through the yard, and the yard was shut from ten: the proof, on the stone at nine, was taken before ten", "rules_out": ["in the dead of night"], "concludes": "in the evening"},
+    {"id": "i.who_hobb", "q": "q.who", "from": ["o.who_when", "o.hobb"], "says": "the proof went between nine and ten, and Hobb was in the Plough's parlour from eight until eleven: not Hobb", "rules_out": ["hobb"]},
+    {"id": "i.who_crane", "q": "q.who", "from": ["o.crane"], "says": "Mr. Crane left for Felby before the proof was laid on the stone and has not come back: not Mr. Crane", "rules_out": ["crane"]},
+    {"id": "i.who_marsh", "q": "q.who", "from": ["o.who_when", "o.marsh_yard"], "says": "the proof went by the yard between nine and ten, and Marsh came out of the yard at half past nine: it was Marsh", "concludes": "marsh", "strength": "likely"}
+  ]
+}

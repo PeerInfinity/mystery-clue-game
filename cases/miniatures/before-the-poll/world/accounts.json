@@ -1,0 +1,10 @@
+{
+  "accounts": [
+    {"id": "acct.reddy", "label": "What Tom Reddy sees and hears himself", "origin": "reddy", "how": "saw", "facts": ["f.reddy_role", "f.proof_in", "f.door_bolted", "f.proof_gone", "f.bolt_shot", "f.window", "f.yates_tells", "f.gale_tells", "f.stiles_tells", "f.lunn_tells", "f.marsh_tells", "f.gw_way", "f.gw_when", "f.gw_who"]},
+    {"id": "acct.yates", "label": "What Ben Yates says of the yard gate", "origin": "yates", "how": "saw", "facts": ["f.yard_shut"]},
+    {"id": "acct.gale", "label": "What Mrs. Gale says of her parlour and the lamplighter", "origin": "gale", "how": "saw", "facts": ["f.hobb_plough", "f.lunn_lodges"]},
+    {"id": "acct.stiles", "label": "What Mr. Stiles says from the coach book", "origin": "stiles", "how": "saw", "facts": ["f.crane_felby"]},
+    {"id": "acct.lunn", "label": "What Peter Lunn says he saw at his lamps", "origin": "lunn", "how": "saw", "facts": ["f.lunn_lane", "f.marsh_yard", "f.marsh_roll"]},
+    {"id": "acct.marsh", "label": "Where Daniel Marsh says he was", "origin": "marsh", "how": "saw", "facts": ["f.marsh_abed"]}
+  ]
+}

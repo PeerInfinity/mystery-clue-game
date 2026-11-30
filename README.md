@@ -45,6 +45,7 @@ evidence leaves.
 [The Will in the Bible, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/will-in-the-bible-typed) (The Will in the Bible, its text and the will made by a script from its data) ·
 [The Stable Clock, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/stable-clock-typed) (The Stable Clock, its text made by a script from its data) ·
 [The Last Ferry, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/last-ferry-typed) (The Last Ferry, its text made by a script from its data) ·
+[Before the Poll](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/before-the-poll) (three hours, six places to go, and three questions that rest on one another) ·
 [The Same Monday, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/same-monday-typed) (the next case, its text and scenes made by a script from its data) ·
 [The Same Monday](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/same-monday) (three hours, places to go, and a morning that begins again) ·
 [The Will in the Bible](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/will-in-the-bible) (a paper that says more than it could have known) ·

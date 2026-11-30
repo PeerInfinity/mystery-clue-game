@@ -1,0 +1,24 @@
+{
+  "story": "before-the-poll",
+  "mechanic": "Visits in the present, with three questions that rest on one another: how the room was got into, then when (which rests on how), then who (which rests on when). The narrator has three hours and six places to go, seven hours' worth; one visit is thought of only once the first question is solved, one only once another is read.",
+  "note": "Spoilers. Written 2026-11-30 for the Action Nodes side: a case with visits whose questions other than the goal are checks of their own, with a chain of `requires`.",
+  "goal": "q.who",
+  "frame": [
+    {"id": "fr.proof", "says": "The proof was laid on the stone in the press-room and the street door bolted on Tuesday at nine; on Wednesday at six the proof was gone.", "facts": ["f.reddy_role", "f.door_bolted", "f.proof_gone"]}
+  ],
+  "questions": [
+    {"id": "q.way", "asks": "How was the press-room got into?", "answer": "by the yard window", "others": ["by the street door"], "gate": 3, "needs": [["c.bolt", "c.window"]], "rules_out": {"by the street door": "c.bolt: it was bolted on the inside and the bolt never drawn"}},
+    {"id": "q.when", "asks": "When was the proof taken?", "answer": "in the evening", "others": ["in the dead of night"], "gate": 3, "requires": ["q.way"], "needs": [["c.seen_nine", "c.yard_shut"]], "rules_out": {"in the dead of night": "c.yard_shut: the way was through the yard, and the yard was shut from ten until six"}},
+    {"id": "q.who", "asks": "Who took the proof from the press-room?", "answer": "Daniel Marsh", "others": ["Joseph Hobb", "Mr. Crane"], "gate": 3, "requires": ["q.when"], "needs": [["c.marsh_yard"]], "rules_out": {"Joseph Hobb": "c.hobb: he was in the Plough's parlour from eight until eleven", "Mr. Crane": "c.crane: he went to Felby at half past eight and is there still"}}
+  ],
+  "clues": [
+    {"id": "c.bolt", "source": "Tom Reddy, in the press-room", "says": "The street door was bolted on the inside, and the bolt not drawn since.", "facts": ["f.bolt_shot"]},
+    {"id": "c.window", "source": "Tom Reddy, in the press-room", "says": "The yard window's catch was broken off, its sash open, and yard mud on the sill.", "facts": ["f.window"]},
+    {"id": "c.seen_nine", "source": "Tom Reddy, himself", "says": "The proof lay on the stone at nine on Tuesday evening.", "facts": ["f.proof_in"]},
+    {"id": "c.yard_shut", "source": "Ben Yates, in the yard", "says": "He locked the yard gate at ten on Tuesday night and found it locked at six; the wall cannot be climbed.", "facts": ["f.yard_shut"]},
+    {"id": "c.hobb", "source": "Mrs. Gale, at the Plough", "says": "Hobb sat in her parlour from eight until eleven on Tuesday night.", "facts": ["f.hobb_plough"]},
+    {"id": "c.crane", "source": "Mr. Stiles, at the coach office", "says": "Mr. Crane took the half-past eight coach to Felby on Tuesday and is there still.", "facts": ["f.crane_felby"]},
+    {"id": "c.marsh_yard", "source": "Peter Lunn, over the cooper's", "says": "At half past nine on Tuesday night Marsh came out of the yard into Mill Lane with a sheet of paper rolled under his arm.", "facts": ["f.lunn_lane", "f.marsh_yard", "f.marsh_roll"]},
+    {"id": "c.abed", "source": "Daniel Marsh, at his lodging", "says": "He says he was in his bed by nine and did not go out again.", "facts": ["f.marsh_abed"]}
+  ]
+}

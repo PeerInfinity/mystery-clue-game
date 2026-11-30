@@ -1,0 +1,26 @@
+{
+  "facts": [
+    {"id": "f.reddy_role", "of": "reddy", "attr": "role", "value": "apprentice to Mr. Coyne, the printer at Thornby", "time": {"from": "t.before"}, "para": 1, "quote": "apprentice to Mr. Coyne, the printer at Thornby"},
+    {"id": "f.proof_in", "of": "proof", "attr": "location", "value": "pressroom", "detail": "laid on the stone by Mr. Coyne", "time": {"at": "t.tue_nine"}, "para": 1, "quote": "lay the proof of our poll bill on the stone in the press-room"},
+    {"id": "f.door_bolted", "of": "street_door", "attr": "door", "value": "locked", "detail": "bolted on the inside by Mr. Coyne", "time": {"at": "t.tue_nine"}, "para": 1, "quote": "shoot the bolt of the street door"},
+    {"id": "f.proof_gone", "of": "proof", "attr": "location", "value": "pressroom", "neg": true, "detail": "the stone bare", "time": {"at": "t.wed_six"}, "para": 1, "quote": "the proof was gone"},
+    {"id": "f.bolt_shot", "of": "street_door", "attr": "condition", "value": "bolted on the inside, the bolt not drawn since Tuesday night", "time": {"at": "t.wed_six"}, "para": "pressroom:1", "quote": "its bolt shot on the inside"},
+    {"id": "f.window", "of": "yard_window", "attr": "condition", "value": "its catch broken off, the sash open, yard mud on the sill", "time": {"at": "t.wed_six"}, "para": "pressroom:2", "quote": "Its catch was broken off"},
+    {"id": "f.yates_tells", "of": "yates", "attr": "tells", "value": "acct.yates", "to": "reddy", "how": "told", "time": {"at": "t.wed_six"}, "para": "yard:1", "quote": "I locked the yard gate at ten on Tuesday night"},
+    {"id": "f.yard_shut", "of": "yard_gate", "attr": "door", "value": "locked", "detail": "by Ben Yates; and the yard wall twelve feet, with glass along the top", "time": {"from": "t.tue_ten", "to": "t.wed_six"}, "para": "yard:1", "quote": "it was locked when I came to the horse at six this morning"},
+    {"id": "f.gale_tells", "of": "gale", "attr": "tells", "value": "acct.gale", "to": "reddy", "how": "told", "time": {"at": "t.wed_six"}, "para": "inn:1", "quote": "Joseph Hobb sat in my parlour"},
+    {"id": "f.hobb_plough", "of": "hobb", "attr": "location", "value": "plough", "detail": "in the parlour, never leaving his chair", "time": {"from": "t.tue_eight", "to": "t.tue_eleven"}, "para": "inn:1", "quote": "from eight on Tuesday night until I shut at eleven"},
+    {"id": "f.lunn_lodges", "of": "lunn", "attr": "lives_at", "value": "coopers", "detail": "the lamplighter, who has the lamps of Mill Lane", "time": {"from": "t.before"}, "para": "inn:2", "quote": "he lodges over the cooper's"},
+    {"id": "f.stiles_tells", "of": "stiles", "attr": "tells", "value": "acct.stiles", "to": "reddy", "how": "told", "time": {"at": "t.wed_six"}, "para": "coach:1", "quote": "Mr. Crane took the half-past eight coach to Felby"},
+    {"id": "f.crane_felby", "of": "crane", "attr": "location", "value": "felby", "detail": "gone by the half-past eight coach, and there still", "time": {"from": "t.tue_half_eight", "to": "t.wed_six"}, "para": "coach:1", "quote": "he is at Felby still"},
+    {"id": "f.lunn_tells", "of": "lunn", "attr": "tells", "value": "acct.lunn", "to": "reddy", "how": "told", "time": {"at": "t.wed_six"}, "para": "lamplighter:1", "quote": "At half past nine on Tuesday night I was at the lamp by your yard gate"},
+    {"id": "f.lunn_lane", "of": "lunn", "attr": "location", "value": "mill_lane", "detail": "at the lamp by the yard gate", "time": {"at": "t.tue_half_nine"}, "para": "lamplighter:1", "quote": "I was at the lamp by your yard gate"},
+    {"id": "f.marsh_yard", "of": "marsh", "attr": "location", "value": "yard", "detail": "coming out of it into Mill Lane", "time": {"at": "t.tue_half_nine"}, "para": "lamplighter:2", "quote": "came out of the yard into Mill Lane"},
+    {"id": "f.marsh_roll", "of": "marsh", "attr": "carrying", "value": "a sheet of paper rolled under his arm", "time": {"at": "t.tue_half_nine"}, "para": "lamplighter:2", "quote": "he had a sheet of paper rolled under his arm"},
+    {"id": "f.marsh_tells", "of": "marsh", "attr": "tells", "value": "acct.marsh", "to": "reddy", "how": "told", "time": {"at": "t.wed_six"}, "para": "marsh:1", "quote": "I was in my bed by nine on Tuesday night"},
+    {"id": "f.marsh_abed", "of": "marsh", "attr": "location", "value": "marsh_lodging", "detail": "in his bed, not going out again", "time": {"from": "t.tue_nine", "to": "t.wed_six"}, "para": "marsh:1", "quote": "I did not go out again until this morning", "truth": false},
+    {"id": "f.gw_way", "of": "marsh", "attr": "action", "value": "comes into the press-room by the yard window", "time": {"from": "t.tue_nine", "to": "t.tue_ten"}, "para": 3, "quote": "had come in by the yard window", "q": "q.way", "pick": "by the yard window"},
+    {"id": "f.gw_when", "of": "proof", "attr": "condition", "value": "taken between nine and ten on Tuesday evening", "time": {"from": "t.tue_nine", "to": "t.tue_ten"}, "para": 3, "quote": "between nine and ten on Tuesday evening", "q": "q.when", "pick": "in the evening"},
+    {"id": "f.gw_who", "of": "marsh", "attr": "action", "value": "takes the proof from the press-room", "time": {"from": "t.tue_nine", "to": "t.tue_ten"}, "para": 3, "quote": "and taken the proof", "q": "q.who", "pick": "marsh"}
+  ]
+}

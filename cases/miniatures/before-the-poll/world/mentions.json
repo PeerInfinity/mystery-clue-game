@@ -1,0 +1,25 @@
+{
+ "entities": {
+  "reddy": ["Tom Reddy"],
+  "coyne": ["Mr. Coyne"],
+  "hobb": ["Joseph Hobb"],
+  "crane": ["Mr. Crane"],
+  "marsh": ["Daniel Marsh"],
+  "yates": ["Ben Yates"],
+  "gale": ["Mrs. Gale"],
+  "stiles": ["Mr. Stiles"],
+  "lunn": ["Peter Lunn"],
+  "thornby": ["Thornby"],
+  "pressroom": ["the press-room"],
+  "yard": ["our yard", "the yard"],
+  "mill_lane": ["Mill Lane"],
+  "plough": ["the Plough"],
+  "coach_office": ["the coach office"],
+  "coopers": ["the cooper's"],
+  "felby": ["Felby"],
+  "proof": ["the proof of our poll bill", "the proof"],
+  "street_door": ["the street door"],
+  "yard_window": ["the yard window"],
+  "yard_gate": ["the yard gate", "your yard gate"]
+ }
+}

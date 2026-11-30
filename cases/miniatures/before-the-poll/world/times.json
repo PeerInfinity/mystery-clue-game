@@ -1,0 +1,12 @@
+{
+  "times": [
+    {"id": "t.before", "label": "Before"},
+    {"id": "t.tue_eight", "label": "Tuesday, eight in the evening", "after": "t.before", "para": "inn:1", "quote": "from eight on Tuesday night"},
+    {"id": "t.tue_half_eight", "label": "Tuesday, half past eight", "after": "t.tue_eight", "para": "coach:1", "quote": "the half-past eight coach"},
+    {"id": "t.tue_nine", "label": "Tuesday, nine in the evening", "after": "t.tue_half_eight", "para": 1, "quote": "On Tuesday at nine in the evening"},
+    {"id": "t.tue_half_nine", "label": "Tuesday, half past nine", "after": "t.tue_nine", "para": "lamplighter:1", "quote": "At half past nine on Tuesday night"},
+    {"id": "t.tue_ten", "label": "Tuesday, ten at night", "after": "t.tue_half_nine", "para": "yard:1", "quote": "at ten on Tuesday night"},
+    {"id": "t.tue_eleven", "label": "Tuesday, eleven at night", "after": "t.tue_ten", "para": "inn:1", "quote": "until I shut at eleven"},
+    {"id": "t.wed_six", "label": "Wednesday, six o'clock", "after": "t.tue_eleven", "para": 1, "quote": "On Wednesday at six"}
+  ]
+}
