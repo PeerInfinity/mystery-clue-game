@@ -184,6 +184,24 @@ if (VISITS) {
     console.log(`  one question at a time, instant: ${times.length} of ${ids.length} solved, each alone; ${(times.reduce((a, b) => a + b, 0) / 1000).toFixed(1)} s in all, median ${times[times.length >> 1]} ms, longest ${times.at(-1)} ms`);
 }
 
+// ---------- at the visible pace, while the host's states keep coming ----------
+// (A case with visits: the host's loop number changes while the reader's cursor is on its way to a control. The page
+// is drawn again at each, and the press must still land: found by the Action Nodes host on Before the Poll.)
+if (VISITS) {
+    await fresh();
+    const visits = JSON.parse(fs.readFileSync(path.join(CASE, 'visits.json'), 'utf8'));
+    const q = visits.questions.find((x) => x.ways.some((w) => !w.requires.length)), way = q.ways.find((w) => !w.requires.length);
+    for (const p of way.papers) await ev(`window.__stub.give(${J(p)}); 1`);
+    await sleep(300);
+    await ev(`window.__loops = setInterval(() => { window.__n = (window.__n ?? 1) + 1; window.__stub.loop(window.__n); }, 300); 1`);
+    await ev(`window.__stub.autoSolve(${J({ question: q.id })}); 1`);
+    let s = null;
+    for (const t = Date.now(); Date.now() - t < 120000;) { s = (await statuses()).filter((x) => x.question === q.id).at(-1); if (s && ['done', 'failed'].includes(s.state)) break; await sleep(200); }
+    await ev('clearInterval(window.__loops); 1');
+    if (s?.state !== 'done') fail(`at the visible pace, with the host's loop changing: ${q.id} ends ${s?.state}${s?.failed ? `: ${s.failed.why}` : ''}`);
+    else console.log(`  at the visible pace, the host's loop changing all the while: ${q.id} done`);
+}
+
 // ---------- stopped by the host, and by the player ----------
 for (const [who, stop] of [['the host', () => ev('window.__stub.autoSolve({ stop: true }); 1')], ['the player', async () => {
     for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x: 700, y: 880, button: 'left', clickCount: 1 });

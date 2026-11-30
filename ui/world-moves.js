@@ -150,6 +150,10 @@ export function makeMover({ store, fast = false, factor = () => 0, gate = async 
         if (!shown(el)) { await showPart(el); el = $(sel); }
         if (!shown(el)) return false;
         await glide(el);
+        // The page may have been drawn again while the cursor was on its way (a state from the host of an Archipelago:
+        // a new day, a new paper): the element gone to is then no longer the page's, and a click on it does nothing.
+        el = $(sel) ?? el;
+        if (!shown(el)) { await showPart(el); el = $(sel) ?? el; }
         el.click();
         await sleep(fast ? 0 : 60);
         return true;
@@ -160,6 +164,7 @@ export function makeMover({ store, fast = false, factor = () => 0, gate = async 
         if (!el) return false;
         if (!shown(el)) { await showPart(el); el = $(sel); }
         await glide(el);
+        el = $(sel) ?? el;
         el.value = String(value);
         el.dispatchEvent(new Event('change', { bubbles: true }));
         return true;

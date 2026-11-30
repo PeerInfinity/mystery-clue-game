@@ -3082,6 +3082,13 @@ script that found each fact's paragraph from its quote; the data files are the s
       checks). The careful reader asked for the last question alone solves the other two on the way; each
       asked alone in order is solved alone. Not tried: a real host.
     - *Still written by hand:* all of it (the text, the implications). No typed rule concludes anything here.
+    - *Found by the Action Nodes host the same day:* at the visible pace the reader failed the first question
+      ("The press-room, ¶1 could not be read"), three runs of three; at once (`instant`) it never did. The
+      reader's cursor takes a moment to reach a control, and a state from the host that changes the day
+      draws the page again meanwhile: the control gone to was then no longer the page's, and the click did
+      nothing. The control is now looked up again when the cursor arrives. The solve check plays a case with
+      visits at the visible pace while the stand-in host changes its loop number three times a second; it
+      failed before the change and passes after.
 
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
