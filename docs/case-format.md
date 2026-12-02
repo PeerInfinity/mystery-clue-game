@@ -200,6 +200,11 @@ story of loops, whose rules are finding 175's. All of it is optional, and a case
   is spent with it; once it has shut the visit says "too late". The validator: the clock's times in order, a place
   and people in `act`, a window that leaves a unit to begin at, and nobody found at two places (unless one is within
   the other, or the two visits' hours cannot meet).
+- `at_visit: true` on a fact of a visit's paper: it was told, or seen, on the visit, so it happened at the hour of
+  the visit. Its time is then the visit's (`from` the unit it began at, `to` where it ended): in the loop in view
+  where the visit was made in it, else in the last loop before it where it was. The time the case writes stands
+  only while there is no record of the visit (an Archipelago whose host sends none). For a telling, and for what
+  the goer sees there; not for what is told about (that has its own time).
 - The loops kept for viewing: a row of tabs above the timeline, one for each loop in which a visit was made for the
   first time and one for the present loop. The present loop's tab is everything known. An earlier loop's shows what
   was known by its end and where the goer went in it; choosing it changes only what is drawn (the evidence, the

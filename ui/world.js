@@ -356,6 +356,20 @@ const heldIn = (f) => loopRecord().filter((r) => r.actions.some((a) => a.visit =
 const presentHolds = (f) => { const ds = heldIn(f); return f.present.kind === 'walk' ? ds.includes(state.visits.day) : ds.length > 0; };
 /** The loop an entry was first learned in: an entry of the present when it first held, a visit's when the visit was first made, any other the first. */
 const learnedIn = (f) => { if (f.present) return heldIn(f)[0] ?? null; const r = parseRef(givenAt(f)); return (r && fileById.get(r.story)?.visit ? visitedOn(r.story) : null) ?? 1; };
+// What is told or seen on a visit (`at_visit` on a fact of a visit's paper) happened at the hour of the visit: its time
+// is the visit's, in the loop in view where the visit was made in it, else in the last loop before it where it was.
+// (The time object is changed in place, so that what was derived from it at loading follows.) With no record of the
+// visit (an Archipelago whose host sends none) the time the case wrote stands.
+const AT_VISIT = CLOCK ? data.facts.filter((f) => f.at_visit && f.time).map((f) => ({ f, file: parseRef(f.given_at ?? f.para)?.story, written: { ...f.time } })).filter((x) => fileById.get(x.file)?.visit) : [];
+function redate(t = state.visits.day) {
+    for (const { f, file, written } of AT_VISIT) {
+        const cost = fileById.get(file).visit.cost ?? 1;
+        const a = loopRecord().filter((r) => r.loop <= t).sort((x, y) => y.loop - x.loop).map((r) => r.actions.find((x) => x.visit === file)).find(Boolean);
+        const time = a && CLOCK[a.at] && CLOCK[a.at + cost] ? { from: CLOCK[a.at], to: CLOCK[a.at + cost] } : written;
+        for (const k of Object.keys(f.time)) delete f.time[k];
+        Object.assign(f.time, time);
+    }
+}
 /** The loops kept for viewing: those where a visit was made for the first time, and the present one. */
 const keptLoops = () => { const d = state.visits.day; return [...new Set([...Object.values(state.visits.first), ...(ap ? loopRecord().filter((r) => r.actions.length).map((r) => r.loop) : [])].filter((x) => x < d).concat(d))].sort((a, b) => a - b); };
 /** The loop whose timeline is in view (not saved: the present one, unless an earlier one is chosen). */
@@ -1506,6 +1520,7 @@ function untriedCounts() {
     if (t) t.textContent = String(total);
 }
 function render() {
+    redate();
     document.body.classList.toggle('ap-locked', locked());
     if (locked() && shut(state.story)) state.story = MAIN;
     // Said for as long as it lasts, above everything.
@@ -1617,7 +1632,9 @@ function render() {
     document.getElementById('depth').value = String(state.depth);
     document.getElementById('depth-label').hidden = state.view !== 'place';
     document.querySelector('.world-main').classList.toggle('wide', state.view !== 'list');
+    redate(tabLoop());   // an earlier loop's tab: dated as in that loop
     document.getElementById('timeline').innerHTML = loopTabsHtml() + linkingBar() + (state.view === 'list' ? eventList(movesOnly, clashing, movesOnlyQ) : eventGrid(clashing));
+    redate();
     untriedCounts();
     if (state.view !== 'list' && visibleEl(document.getElementById('timeline'))) packGrid();
     renderTabs({ cards: cards.count, questions: listedQuestions().length, clashes: clashes.length + against.length + strains.filter((s) => !state.held.includes(s.id)).length });

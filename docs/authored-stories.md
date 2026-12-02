@@ -3202,8 +3202,11 @@ script that found each fact's paragraph from its quote; the data files are the s
       passes over a visit made again in a later loop (its paper is held already).
     - *Still written by hand:* the story, the papers, the observations and the implications. No typed rule
       concludes anything here; the typed present is shown, and does not yet reason.
-    - *Known limits.* A telling in a visit's paper is dated at the loop's first hour, not at the hour of the
-      visit. In an Archipelago the entries of the present hold only once the host says when each visit was
+    - *Dated at the visit (the same day; the user: yes).* A telling in a visit's paper, and what the looper
+      sees there, were dated once in the data, at the loop's first hour, whatever hour the visit was made. A
+      fact marked `at_visit` now takes the visit's hours, loop by loop (11 of the case's facts: the six
+      tellings, the locks, the window, the cobweb, the box in the copper, the landlady's belief).
+    - *Known limits.* In an Archipelago the entries of the present hold only once the host says when each visit was
       made: the page now takes `record: [{loop, actions: [{visit, at}]}]` in the host's state (the same
       day; checked against the stand-in host), and the Action Nodes side has still to send it. The page does not hold the looper to "what has not happened yet" beyond what the windows do.
       A visit's label may name a place before any paper has; the entry then says "a place" until one does.

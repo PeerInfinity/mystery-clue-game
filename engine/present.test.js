@@ -74,4 +74,8 @@ test('a window: when a visit can begin, from its own times or from a fact\'s', (
     const bad = presentErrors({ ...h, files: [{ id: 'x', visit: { cost: 2, window: { from: 't2', to: 'tx' } } }] }, entities, new Map(times.map((t) => [t.id, t])), timeOrder(times).lt, facts).join(' | ');
     assert.match(bad, /tx is no time of the clock/);
     assert.match(bad, /leaves no unit it can begin at/);
+    // A fact "at the visit" must be of a visit's paper.
+    const at = (para) => presentErrors(h, entities, new Map(times.map((t) => [t.id, t])), timeOrder(times).lt, [...facts, { id: 'f.said', at_visit: true, para }]).join(' | ');
+    assert.equal(at('inn:1'), '');
+    assert.match(at(2), /f.said: at_visit, and its paragraph \(2\) is of no visit's paper/);
 });

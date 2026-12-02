@@ -86,6 +86,13 @@ export function presentErrors(header, entityById, timeById, lt, facts = []) {
             else if (i && timeById.has(clock[i - 1]) && !lt(clock[i - 1], t)) out.push(`delivery.clock: ${t} is not after ${clock[i - 1]}`);
         });
     }
+    // A fact "at the visit" is of a visit's paper, in a case with a clock.
+    const visitFiles = new Set((header.files ?? []).filter((f) => f.visit).map((f) => f.id));
+    for (const f of facts.filter((x) => x.at_visit)) {
+        const ref = String(f.given_at ?? f.para), file = ref.includes(':') ? ref.split(':')[0] : null;
+        if (!clock) out.push(`${f.id}: at_visit, and the case names no \`delivery.clock\``);
+        else if (!visitFiles.has(file)) out.push(`${f.id}: at_visit, and its paragraph (${ref}) is of no visit's paper`);
+    }
     if (visits.length && !clock) out.push('a visit says what it is (`act`), and the case names no `delivery.clock` to date it by');
     const where = new Map();
     // One place within the other (a yard of a house) is one place to be found at.
