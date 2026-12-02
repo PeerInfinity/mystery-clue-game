@@ -3090,6 +3090,38 @@ script that found each fact's paragraph from its quote; the data files are the s
       visits at the visible pace while the stand-in host changes its loop number three times a second; it
       failed before the change and passes after.
 
+175. **The rules of the time loop stories (2026-12-02; the user's ruling).** The user: "I want the time loop
+    stories that we create to follow these rules", of the chat kept at `docs/chats/time-loop-premise.md`. The
+    rules, as the user settled them there:
+    - It is common knowledge in the world that an entity can make time loops. It offers one to a person whose
+      problem can only be solved by living the same day again with what was learnt before. The entity decides
+      what counts as solved, and the person knows the goal from the offer.
+    - A loop lasts 24 hours and then begins again. One person in the world loops at a time; where the day starts
+      and ends moves as the entity picks people in other places.
+    - The loop ends when the problem is solved or the person gives up. Giving up returns the person to the
+      moment of the offer, remembering only how many loops were tried. Declining is giving up after none; a
+      declined offer passes to somebody else.
+    - Skills gained on the way are a fair reward, and the time lived a fair cost.
+    - There is no rule about cheating: the person finds some things cannot be done in the loop. This is also the
+      story's reason for the short list of things a game offers.
+    - Other people know that looping exists and are not told who loops; they can work it out.
+    - The entity is neither kind nor cruel. It finds the loops interesting to watch, its standards for a problem
+      worth a loop are unclear, and no mistake of its is confirmed.
+    - What is learnt is kept from loop to loop, but to solve the case officially all the evidence it needs must
+      be gathered in one loop.
+    - Simple mystery puzzles first; later games may raise numbers from loop to loop.
+    - *Where the two cases with visits stand against them* (The Same Monday, Before the Poll; neither changed
+      yet). (a) Each tells a loop of three hours that nobody else knows of and nobody offered ("nobody the wiser
+      but myself"): against the offer, the stated goal, the common knowledge and the 24 hours. (b) The page
+      keeps everything read on every day, and a question is solved from papers of any day: against the last
+      rule. By that rule The Same Monday cannot be solved as written: the papers its question needs cost
+      four hours of a day of three (inn, office, watchman). Before the Poll's three questions each need one
+      paper of their own, so each fits a day; the three together (press-room, yard, lamplighter) cost four
+      hours, so it fails too if the whole chain must be shown in one loop. (c) There is no giving up and no count of loops at the end; the page does show the day's number.
+    - *Open, for the user:* how the page should hold "all the evidence in one loop"; how a day of 24 hours and a
+      short budget go together; whether the two cases are rewritten (The Same Monday's export is pinned by a
+      preset in Archipelago-CC) or left as written before the rules; giving up and the end's count.
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,
