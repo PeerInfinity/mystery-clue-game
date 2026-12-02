@@ -3248,6 +3248,26 @@ script that found each fact's paragraph from its quote; the data files are the s
       was told the same day.
     - *Checked:* the validator and every page check on the case, and on The Same Monday and Before the Poll.
 
+179. **The Noon Bell's answers, typed as far as the forms in hand go (2026-12-02; the user: "I want to continue
+    typing the things that can be typed").** Measured first (`typed-check.mjs`): none of the case's four answers
+    followed from the typed data, and none of its six wrong answers was ruled out by it (spoilers).
+    - *Typed, data only.* The fourth question's two answers are a whereabouts and its denial (`asserts`: Thrale
+      at the weaving shed from eight until nine, and not): the sighting at the yard door now rules "in the
+      shed" out by the table, and the other answer follows as a state's denial does. The third question's
+      three answers are each the box at a place (`asserts`): the box seen in the wash-house rules out the room
+      and the coal-hole, and the landlady's look rules out the room. After: 1 of 4 answers follows, a second
+      would with the list closed, 3 of 6 wrong answers are ruled out. No engine change; the export is as it was
+      (`e716b50b1127`).
+    - *The written rules stay.* The fourth question's written rules ask for more than the table does (his
+      statement disbelieved as well as the sighting), and where a written rule concludes, the table does not
+      conclude on less; so on the page the answer still waits for the lie to be set down, as agreed in finding
+      178.
+    - *Not typed, and why.* Each needs a rule the engine does not have, which is the user's to choose:
+      a state seen is the answer that says that state (the box in the copper); a key borrowed from its place
+      and put back gives the deed's hours and who could have done it (who); a place with two ways in, one
+      closed (how); an observation that rests on an entry made from a visit.
+    - *Checked:* the tests, the validator and every page check on the case.
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,
