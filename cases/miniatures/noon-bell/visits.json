@@ -1,11 +1,14 @@
 {
-  "story": "noon-bell", "case": "cases/miniatures/noon-bell", "version": "810585a5fea9",
+  "story": "noon-bell", "case": "cases/miniatures/noon-bell", "version": "e716b50b1127",
   "unit": "hour", "day": 4,
   "visits": [
     {"id":"counting","label":"Look over the counting-house","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"counting","title":"The counting-house"},"act":{"of":"vane","at":"counting_house","with":[]}},
     {"id":"lodge","label":"Ask Tobias Wren at the gate lodge about the second keys","cost":1,"after":[],"needs":{"read":["counting"],"solved":[]},"paper":{"id":"lodge","title":"The gate lodge"},"act":{"of":"vane","at":"lodge","with":["wren"]},"window":{"from":0,"to":2,"fact":"f.wren_lodge"}},
     {"id":"engine","label":"Ask Job Harle at the engine-house","cost":1,"after":[],"needs":{"read":["lodge"],"solved":[]},"paper":{"id":"engine","title":"The engine-house"},"act":{"of":"vane","at":"engine_house","with":["harle"]}},
     {"id":"wheatsheaf","label":"Ask Mrs. Orme at the Wheatsheaf","cost":1,"after":[],"needs":{"read":["lodge"],"solved":[]},"paper":{"id":"wheatsheaf","title":"The Wheatsheaf"},"act":{"of":"vane","at":"wheatsheaf","with":["orme"]}},
+    {"id":"row","label":"Watch Mrs. Dace's yard door from the corner of Tanner's Row","cost":1,"after":[],"needs":{"read":[],"solved":["q.who"]},"paper":{"id":"row","title":"The corner of Tanner's Row"},"act":{"of":"vane","at":"tanners_row","with":["thrale"]},"window":{"from":0,"to":1,"fact":"f.thrale_door"}},
+    {"id":"looms","label":"Look for Amos Thrale in the weaving shed","cost":1,"after":[],"needs":{"read":[],"solved":["q.who"]},"paper":{"id":"looms","title":"The weaving shed"},"act":{"of":"vane","at":"weaving_shed","with":["marlow"]},"window":{"from":0,"to":1,"fact":"f.shed_empty"}},
+    {"id":"thrale","label":"Ask Amos Thrale at his desk where he has been this morning","cost":1,"after":[],"needs":{"read":[],"solved":["q.who"]},"paper":{"id":"thrale","title":"Thrale's desk"},"act":{"of":"vane","at":"weaving_shed","with":["thrale"]},"window":{"from":1,"to":4,"fact":"f.thrale_by_nine"}},
     {"id":"dace","label":"Call on Mrs. Dace, Thrale's landlady, in Tanner's Row","cost":1,"after":[],"needs":{"read":[],"solved":["q.who"]},"paper":{"id":"dace","title":"Mrs. Dace's door"},"act":{"of":"vane","at":"dace_house","with":["dace"]},"window":{"from":2,"to":4,"fact":"f.dace_home"}},
     {"id":"market","label":"Find Mrs. Dace at the market, and tell her what waits on her mat","cost":1,"after":[],"needs":{"read":["dace"],"solved":[]},"paper":{"id":"market","title":"The market"},"act":{"of":"vane","at":"market","with":["dace"]},"window":{"from":0,"to":2,"fact":"f.dace_market"}},
     {"id":"yard","label":"Bring Mr. Aldous to Mrs. Dace's yard","cost":1,"after":[["lodge","market"]],"needs":{"read":["market"],"solved":[]},"paper":{"id":"yard","title":"Mrs. Dace's yard"},"act":{"of":"vane","at":"dace_yard","with":["aldous","dace"]},"window":{"from":2,"to":4,"fact":"f.dace_home"}}
@@ -13,7 +16,8 @@
   "questions": [
     {"id":"q.how","ways":[{"papers":["counting"],"requires":[]}]},
     {"id":"q.who","ways":[{"papers":["counting","engine","lodge","wheatsheaf"],"requires":["q.how"]}]},
-    {"id":"q.where","ways":[{"papers":["market","yard"],"requires":["q.who"]}]}
+    {"id":"q.where","ways":[{"papers":["market","yard"],"requires":["q.who"]}]},
+    {"id":"q.morning","ways":[{"papers":["row","thrale"],"requires":[]}]}
   ],
   "goal": {"question":"q.where","papers":[["market","yard"]],"ways":[{"papers":["market","yard"],"requires":["q.who"]}]},
   "span": "loop",
@@ -27,6 +31,10 @@
     {"id":"harle","kind":"person","name":"Job Harle"},
     {"id":"wheatsheaf","kind":"place","name":"the Wheatsheaf"},
     {"id":"orme","kind":"person","name":"Mrs. Orme"},
+    {"id":"tanners_row","kind":"place","name":"Tanner's Row"},
+    {"id":"thrale","kind":"person","name":"Amos Thrale"},
+    {"id":"weaving_shed","kind":"place","name":"the weaving shed"},
+    {"id":"marlow","kind":"person","name":"Peg Marlow"},
     {"id":"dace_house","kind":"place","name":"Mrs. Dace's house"},
     {"id":"dace","kind":"person","name":"Mrs. Dace"},
     {"id":"market","kind":"place","name":"the market"},
@@ -46,6 +54,9 @@
     {"id":"o.thrale_yard","q":"q.where","essential":true,"papers":["market"],"requires":[]},
     {"id":"o.not_room","q":"q.where","essential":false,"papers":["market"],"requires":[]},
     {"id":"o.cobweb","q":"q.where","essential":true,"papers":["yard"],"requires":[]},
-    {"id":"o.copper","q":"q.where","essential":true,"papers":["yard"],"requires":[]}
+    {"id":"o.copper","q":"q.where","essential":true,"papers":["yard"],"requires":[]},
+    {"id":"o.claim","q":"q.morning","essential":true,"papers":["thrale"],"requires":[]},
+    {"id":"o.away","q":"q.morning","essential":true,"papers":["row"],"requires":[]},
+    {"id":"o.empty","q":"q.morning","essential":false,"papers":["looms"],"requires":[]}
   ]
 }

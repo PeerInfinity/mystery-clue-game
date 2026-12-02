@@ -1,5 +1,5 @@
 {
-  "description": "The true path of the miniature: three loops. In the first the counting-house, the lodge (before the porter goes home at ten), the engine-house and the Wheatsheaf: how and who. In the second Mrs. Dace's door, after ten. In the third the market and the lodge before ten, then the yard.",
+  "description": "The true path of the miniature: three loops. In the first the counting-house, the lodge (before the porter goes home at ten), the engine-house and the Wheatsheaf: how and who. In the second the corner of Tanner's Row before nine, Thrale at his desk after it, and Mrs. Dace's door after ten. In the third the market and the lodge before ten, then the yard.",
   "moves": [
     {"at": 2, "do": "visit", "file": "counting", "for_q": ["q.how"], "why": "The counting-house first: how was it got into?"},
     {"at": ["counting:2"], "do": "link", "entry": "f.window_sound", "q": "q.how", "see": "dust unbroken", "for_q": ["q.how"], "why": "Four bars sound in the stone and the dust never stirred: nobody came by the window."},
@@ -19,7 +19,14 @@
     {"at": ["wheatsheaf:1", "lodge:1"], "do": "cross", "q": "q.who", "pick": "parrow", "for_q": ["q.who"], "why": "Not Parrow either."},
     {"at": ["counting:3", "lodge:2", "engine:1", "wheatsheaf:1"], "do": "circle", "q": "q.who", "pick": "thrale", "for_q": ["q.who"], "why": "A key, and not Mr. Aldous's; three men who could have taken the second set, and two who could not have hung it back: Thrale."},
     {"at": ["wheatsheaf:1"], "do": "day", "n": 2, "for_q": ["q.where"], "why": "The noon bell. Eight o'clock again, and I know who: now where. He lodges with Mrs. Dace."},
-    {"at": ["wheatsheaf:1"], "do": "visit", "file": "dace", "day": 2, "for_q": ["q.where"], "why": "To Tanner's Row. Her door is shut until ten; I wait."},
+    {"at": ["wheatsheaf:1"], "do": "visit", "file": "row", "day": 2, "for_q": ["q.morning"], "why": "Her door is shut until ten. Thrale lodges in the Row: I can watch her yard door from the corner till then."},
+    {"at": ["row:1"], "do": "visit", "file": "thrale", "day": 2, "for_q": ["q.morning"], "why": "He is back at the mill by nine. What will he say of his morning?"},
+    {"at": ["thrale:1", "row:1"], "do": "trust", "on": "f.thrale_claim", "link": "f.thrale_tells", "level": "ruled out", "for_q": ["q.morning"], "why": "At his desk since before eight, he says. I watched him let himself into the yard at a quarter past."},
+    {"at": ["thrale:1"], "do": "link", "entry": "f.thrale_tells", "q": "q.morning", "see": "cannot stand", "for_q": ["q.morning"], "why": "His own account of the morning is the thing that is not so."},
+    {"at": ["row:1", "thrale:1"], "do": "link", "entry": "f.thrale_door", "q": "q.morning", "see": "yard door", "for_q": ["q.morning"], "why": "Between eight and nine he was at Mrs. Dace's yard door."},
+    {"at": ["thrale:1", "row:1"], "do": "cross", "q": "q.morning", "pick": "he was in the shed", "for_q": ["q.morning"], "why": "Not in the shed."},
+    {"at": ["thrale:1", "row:1"], "do": "circle", "q": "q.morning", "pick": "he was not in the shed", "for_q": ["q.morning"], "why": "He was in the Row, at the yard: he went back to look at something."},
+    {"at": ["thrale:1"], "do": "visit", "file": "dace", "day": 2, "for_q": ["q.where"], "why": "To Tanner's Row. Ten o'clock: her door now."},
     {"at": ["dace:2"], "do": "day", "n": 3, "for_q": ["q.where"], "why": "She will not speak of her lodger. But I know now what lies on her mat, and where she is before ten."},
     {"at": ["dace:2"], "do": "visit", "file": "market", "day": 3, "for_q": ["q.where"], "why": "To the market, before she has gone home and read it: what has not happened yet is how one in the Keeper's hours is known."},
     {"at": ["market:2"], "do": "link", "entry": "f.thrale_yard", "q": "q.where", "see": "something heavy", "for_q": ["q.where"], "why": "Into her yard at ten with something heavy, and a quarter of an hour there."},

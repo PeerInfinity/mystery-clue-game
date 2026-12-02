@@ -65,6 +65,7 @@
    "Mrs. Dace's in Tanner's Row"
   ],
   "dace_yard": [
+   "Mrs. Dace's yard door",
    "my yard",
    "the yard"
   ],
@@ -101,6 +102,17 @@
   ],
   "letter": [
    "a letter"
+  ],
+  "marlow": [
+   "Peg Marlow"
+  ],
+  "weaving_shed": [
+   "the weaving shed",
+   "the shed"
+  ],
+  "tanners_row": [
+   "Tanner's Row",
+   "the Row"
   ]
  }
 }

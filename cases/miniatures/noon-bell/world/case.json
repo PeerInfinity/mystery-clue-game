@@ -9,6 +9,9 @@
     {"id": "lodge", "title": "The gate lodge", "short": "Lodge", "text": "../files/lodge.txt", "delivered": 2, "visit": {"label": "Ask Tobias Wren at the gate lodge about the second keys", "cost": 1, "act": {"at": "lodge", "with": ["wren"]}, "needs": {"read": ["counting"]}, "window": {"fact": "f.wren_lodge"}}},
     {"id": "engine", "title": "The engine-house", "short": "Engine-house", "text": "../files/engine.txt", "delivered": 2, "visit": {"label": "Ask Job Harle at the engine-house", "cost": 1, "act": {"at": "engine_house", "with": ["harle"]}, "needs": {"read": ["lodge"]}}},
     {"id": "wheatsheaf", "title": "The Wheatsheaf", "short": "Wheatsheaf", "text": "../files/wheatsheaf.txt", "delivered": 2, "visit": {"label": "Ask Mrs. Orme at the Wheatsheaf", "cost": 1, "act": {"at": "wheatsheaf", "with": ["orme"]}, "needs": {"read": ["lodge"]}}},
+    {"id": "row", "title": "The corner of Tanner's Row", "short": "Tanner's Row", "text": "../files/row.txt", "delivered": 2, "visit": {"label": "Watch Mrs. Dace's yard door from the corner of Tanner's Row", "cost": 1, "act": {"at": "tanners_row", "with": ["thrale"]}, "needs": {"solved": ["q.who"]}, "window": {"fact": "f.thrale_door"}}},
+    {"id": "looms", "title": "The weaving shed", "short": "Weaving shed", "text": "../files/looms.txt", "delivered": 2, "visit": {"label": "Look for Amos Thrale in the weaving shed", "cost": 1, "act": {"at": "weaving_shed", "with": ["marlow"]}, "needs": {"solved": ["q.who"]}, "window": {"fact": "f.shed_empty"}}},
+    {"id": "thrale", "title": "Thrale's desk", "short": "Thrale", "text": "../files/thrale.txt", "delivered": 2, "visit": {"label": "Ask Amos Thrale at his desk where he has been this morning", "cost": 1, "act": {"at": "weaving_shed", "with": ["thrale"]}, "needs": {"solved": ["q.who"]}, "window": {"fact": "f.thrale_by_nine"}}},
     {"id": "dace", "title": "Mrs. Dace's door", "short": "Mrs. Dace", "text": "../files/dace.txt", "delivered": 2, "visit": {"label": "Call on Mrs. Dace, Thrale's landlady, in Tanner's Row", "cost": 1, "act": {"at": "dace_house", "with": ["dace"]}, "needs": {"solved": ["q.who"]}, "window": {"fact": "f.dace_home"}}},
     {"id": "market", "title": "The market", "short": "Market", "text": "../files/market.txt", "delivered": 2, "visit": {"label": "Find Mrs. Dace at the market, and tell her what waits on her mat", "cost": 1, "act": {"at": "market", "with": ["dace"]}, "needs": {"read": ["dace"]}, "window": {"fact": "f.dace_market"}}},
     {"id": "yard", "title": "Mrs. Dace's yard", "short": "Yard", "text": "../files/yard.txt", "delivered": 2, "visit": {"label": "Bring Mr. Aldous to Mrs. Dace's yard", "cost": 1, "act": {"at": "dace_yard", "with": ["aldous", "dace"]}, "after": [["lodge", "market"]], "needs": {"read": ["market"]}, "window": {"fact": "f.dace_home"}}}
@@ -17,5 +20,5 @@
     {"id": "vane", "name": "Hester Vane", "kind": "first-person"}
   ],
   "subtitle": "Hester Vane's timeline",
-  "source": {"written": "2026-12-02", "word_count": 1200}
+  "source": {"written": "2026-12-02", "word_count": 1400}
 }

@@ -18,7 +18,8 @@
     {"id": "engine_house", "kind": "place", "name": "the engine-house", "within": "mill"},
     {"id": "wheatsheaf", "kind": "place", "name": "the Wheatsheaf", "within": "carrow"},
     {"id": "market", "kind": "place", "name": "the market", "within": "carrow"},
-    {"id": "dace_house", "kind": "place", "name": "Mrs. Dace's house", "within": "carrow"},
+    {"id": "tanners_row", "kind": "place", "name": "Tanner's Row", "within": "carrow"},
+    {"id": "dace_house", "kind": "place", "name": "Mrs. Dace's house", "within": "tanners_row"},
     {"id": "dace_yard", "kind": "place", "name": "Mrs. Dace's yard", "within": "dace_house"},
     {"id": "wash_house", "kind": "place", "name": "the wash-house", "within": "dace_yard"},
     {"id": "coal_hole", "kind": "place", "name": "the coal-hole", "within": "dace_yard"},
@@ -29,6 +30,8 @@
     {"id": "counting_door", "kind": "object", "name": "the counting-house door"},
     {"id": "window", "kind": "object", "name": "the barred window"},
     {"id": "keys", "kind": "object", "name": "the second keys"},
-    {"id": "letter", "kind": "object", "name": "the letter"}
+    {"id": "letter", "kind": "object", "name": "the letter"},
+    {"id": "marlow", "kind": "person", "name": "Peg Marlow"},
+    {"id": "weaving_shed", "kind": "place", "name": "the weaving shed", "within": "mill"}
   ]
 }

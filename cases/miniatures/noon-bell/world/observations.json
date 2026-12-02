@@ -12,6 +12,9 @@
     {"id": "o.thrale_yard", "q": "q.where", "from": ["f.thrale_yard"], "says": "Thrale came into Mrs. Dace's yard at ten on Friday night with something heavy under his coat, and was a quarter of an hour there", "essential": true},
     {"id": "o.not_room", "q": "q.where", "from": ["f.not_room"], "says": "he took nothing to his room", "against": ["in Thrale's room"]},
     {"id": "o.cobweb", "q": "q.where", "from": ["f.cobweb"], "says": "the hatch of the coal-hole had a cobweb whole across it", "essential": true, "against": ["in the coal-hole"]},
-    {"id": "o.copper", "q": "q.where", "from": ["f.box_copper"], "says": "the wages box stood in the wash-house copper, under a lid tied down with new string", "essential": true}
+    {"id": "o.copper", "q": "q.where", "from": ["f.box_copper"], "says": "the wages box stood in the wash-house copper, under a lid tied down with new string", "essential": true},
+    {"id": "o.claim", "q": "q.morning", "from": [{"doubted": "f.thrale_tells"}], "says": "Thrale said he was at his desk from before eight, and that cannot stand", "essential": true},
+    {"id": "o.away", "q": "q.morning", "from": ["f.thrale_door"], "says": "at a quarter past eight Thrale let himself in at Mrs. Dace's yard door", "essential": true, "against": ["he was in the shed"]},
+    {"id": "o.empty", "q": "q.morning", "from": ["f.shed_empty"], "says": "before nine Thrale's stool stood empty, and he was not in the weaving shed", "against": ["he was in the shed"]}
   ]
 }

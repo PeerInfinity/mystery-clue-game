@@ -55,7 +55,7 @@ export function exportVisits(dir) {
         body.entities = [...new Set(typed.flatMap((t) => [t.of, t.at, ...t.with]))].map((id) => ({ id, kind: entities.get(id)?.kind ?? null, name: entities.get(id)?.name ?? id }));
         body.observations = R('observations.json').observations.map((o) => ({
             id: o.id, q: o.q, essential: !!o.essential,
-            papers: [...new Set(o.from.flatMap((e) => (typeof e === 'string' ? [e] : Array.isArray(e?.any) ? e.any : [])).map(paperOf).filter(Boolean))].sort(),
+            papers: [...new Set(o.from.flatMap((e) => (typeof e === 'string' ? [e] : Array.isArray(e?.any) ? e.any : e?.doubted ? [e.doubted] : [])).map(paperOf).filter(Boolean))].sort(),
             requires: o.from.filter((e) => e?.solved).map((e) => e.solved).sort(),
         }));
     }

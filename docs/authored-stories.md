@@ -3195,7 +3195,7 @@ script that found each fact's paragraph from its quote; the data files are the s
       (`after`), both of which shut at ten: the last loop is market, lodge, yard, in that order or with the
       first two changed about. The last question is answered only by the closing visit's paper, so the story
       cannot end without the one-loop proof, also on this page played alone. The true path is three loops and
-      30 moves; 36 facts, 7 accounts, 13 observations.
+      30 moves; 36 facts, 7 accounts, 13 observations. (Extended the same day: finding 178.)
     - *Checked:* the validator; every page check on the new case (true path alone and against the stand-in
       host, the autoplay in four layouts, the hints, the bridge checks) and on The Same Monday, its typed
       version, Before the Poll and two cases without visits. Against the stand-in host the path check now
@@ -3214,6 +3214,39 @@ script that found each fact's paragraph from its quote; the data files are the s
       Today they are shown and conclude nothing. The first uses in view: a whereabouts seen in the present as
       an alibi, and what the looper could have seen from where they were. Both need the tellings and the
       things seen on a visit dated at the hour of the visit, per loop, which is the next step proposed.
+
+178. **Reasoning from the present's entries: The Noon Bell given a lie about the morning (2026-12-02; the user:
+    "I agree with this plan").** The case had entries of the present and nothing that needed them: its three
+    questions are about Friday night. It now has a statement about the present that the looper's own visits
+    contradict, and a fourth question that rests on it (spoilers).
+    - *Added to the case.* Three visits, each thought of once "who" is solved, each with a window. Watch the
+      landlady's yard door from the corner of Tanner's Row (before nine): the overlooker lets himself in at the
+      yard door at a quarter past eight. Look for him in the weaving shed (before nine): his stool is empty,
+      and a weaver says he is never later than nine. Ask him at his desk (from nine): "At this desk since
+      before eight, and not once out of the shed." The fourth question: was he in the shed between eight and
+      nine? Its evidence is his statement no longer believed and the sighting at the yard door; the empty
+      stool is a second way to it. The true path is still three loops (the second now the Row, his desk, the
+      landlady's door), 37 moves; 43 facts, 9 accounts, 16 observations.
+    - *What the engine did with it, unchanged.* With his statement read, the page listed by itself three
+      things that cannot be so, each "against what is confirmed": his word against the written sighting at
+      the yard door; his word against the entry made from the visit itself (whom the looper found in the Row,
+      at that hour, in that loop); and, once the shed was looked into in a third loop, his word against "not
+      at the weaving shed". So the contradiction tracking already reasons from the present's entries, the
+      made ones included, because they are ordinary entries with a time and a chain to the reader, and
+      because what is seen on a visit is dated at its hour (finding 177). No engine change was needed.
+    - *What the first trial showed.* A false clash: the looper's sighting put him "at Mrs. Dace's yard" and the
+      made entry "at Tanner's Row", two places by the data. The house is now within the Row. A visit's place
+      and what its paper says of where people were must be one place or one within the other; the validator
+      does not check this yet.
+    - *Still by hand.* The step from the clash to the answer (the observations and the two rules of the
+      fourth question). The typed rules conclude nothing from a whereabouts in the present yet: "he was seen
+      elsewhere, so he was not there" is what a typed answer for this question would test next.
+    - *Smaller things seen.* In the list of contradictions an entry made from a visit shows the main story's
+      paragraph mark, not its "seen · loop" mark. An absence heads its clash "in two places at once?".
+    - *The export:* `visits.json` version `e716b50b1127` (was `810585a5fea9`); ten visits, four questions. An
+      observation that rests on a doubted statement now lists that statement's paper. The Archipelago side
+      was told the same day.
+    - *Checked:* the validator and every page check on the case, and on The Same Monday and Before the Poll.
 
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 

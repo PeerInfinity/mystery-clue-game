@@ -9,6 +9,7 @@
   "questions": [
     {"id": "q.how", "asks": "How was the counting-house got into?", "answer": "by the door, with a key", "others": ["by the window"], "gate": 3, "needs": [["c.window", "c.locks"]], "rules_out": {"by the window": "c.window: its bars were sound and the dust unbroken"}},
     {"id": "q.who", "asks": "Who took the wages box?", "answer": "Amos Thrale", "others": ["Silas Crabb", "Ned Parrow"], "gate": 3, "requires": ["q.how"], "needs": [["c.aldous_keys", "c.keys", "c.three", "c.crabb", "c.parrow"]], "rules_out": {"Silas Crabb": "c.crabb: he was at the boiler from half past eight until eleven, and the keys were hung back between nine and ten", "Ned Parrow": "c.parrow: he sat in the Wheatsheaf from nine until eleven"}},
+    {"id": "q.morning", "asks": "Was Amos Thrale in the weaving shed between eight and nine this morning?", "answer": "he was not in the shed", "others": ["he was in the shed"], "gate": 3, "needs": [["c.claim", "c.door"], ["c.claim", "c.empty"]], "rules_out": {"he was in the shed": "c.door or c.empty: the narrator saw him at the yard door, or saw his stool empty, in that hour"}},
     {"id": "q.where", "asks": "Where is the wages box now?", "answer": "in the wash-house copper", "others": ["in Thrale's room", "in the coal-hole"], "gate": 3, "requires": ["q.who"], "needs": [["c.thrale_yard", "c.cobweb", "c.copper"]], "rules_out": {"in Thrale's room": "c.thrale_yard: his landlady looked, and he took nothing to his room", "in the coal-hole": "c.cobweb: a cobweb whole across its hatch"}}
   ],
   "clues": [
@@ -21,6 +22,9 @@
     {"id": "c.parrow", "source": "Mrs. Orme, at the Wheatsheaf", "says": "Parrow sat in her taproom from nine until eleven.", "facts": ["f.parrow_inn"]},
     {"id": "c.letter", "source": "Mrs. Dace, at her door", "says": "She was at the market until ten and came home to a letter from her son, alive at Bristol, signed by a name only the two of them know.", "facts": ["f.dace_market", "f.dace_home", "f.letter", "f.will_alive", "f.signed"]},
     {"id": "c.thrale_yard", "source": "Mrs. Dace, at the market", "says": "Told what her letter says before she has read it, she believes; Thrale came into her yard at ten on Friday night with something heavy, and took nothing to his room.", "facts": ["f.dace_believes", "f.thrale_yard", "f.not_room"]},
+    {"id": "c.claim", "source": "Amos Thrale, at his desk", "says": "He says he has been at his desk since before eight and not once out of the shed.", "facts": ["f.thrale_tells", "f.thrale_claim"]},
+    {"id": "c.door", "source": "Hester Vane, at the corner of Tanner's Row", "says": "At a quarter past eight Thrale let himself in at Mrs. Dace's yard door and was out again before the half hour.", "facts": ["f.thrale_door"]},
+    {"id": "c.empty", "source": "Hester Vane and Peg Marlow, in the weaving shed", "says": "Before nine Thrale's stool stood empty and he was not in the shed; he is never later than nine.", "facts": ["f.shed_empty", "f.thrale_by_nine"]},
     {"id": "c.cobweb", "source": "Hester Vane, in Mrs. Dace's yard", "says": "The hatch of the coal-hole had a cobweb whole across it.", "facts": ["f.cobweb"]},
     {"id": "c.copper", "source": "Hester Vane, in Mrs. Dace's yard", "says": "The wages box stood in the wash-house copper, under a lid tied down with new string.", "facts": ["f.box_copper"]}
   ]

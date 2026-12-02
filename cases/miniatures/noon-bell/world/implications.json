@@ -7,6 +7,8 @@
     {"id": "i.who_thrale", "q": "q.who", "from": ["o.who_how", "o.aldous_keys", "o.keys", "o.three", "i.who_crabb", "i.who_parrow"], "says": "it was done with a key, and not with Mr. Aldous's: with the second set, which only three men could have taken from the lodge. Two of them could not have hung it back: it was Thrale", "concludes": "thrale"},
     {"id": "i.where_room", "q": "q.where", "from": ["o.not_room"], "says": "his landlady looked, and he took nothing to his room", "rules_out": ["in Thrale's room"]},
     {"id": "i.where_coal", "q": "q.where", "from": ["o.cobweb"], "says": "a cobweb whole across the hatch: nobody has opened the coal-hole", "rules_out": ["in the coal-hole"]},
-    {"id": "i.where_copper", "q": "q.where", "from": ["o.where_who", "o.thrale_yard", "i.where_coal", "o.copper"], "says": "Thrale took the box and was a quarter of an hour in the yard with something heavy; the box stands in the copper: it is in the wash-house copper", "concludes": "in the wash-house copper"}
+    {"id": "i.where_copper", "q": "q.where", "from": ["o.where_who", "o.thrale_yard", "i.where_coal", "o.copper"], "says": "Thrale took the box and was a quarter of an hour in the yard with something heavy; the box stands in the copper: it is in the wash-house copper", "concludes": "in the wash-house copper"},
+    {"id": "i.morning", "q": "q.morning", "from": ["o.claim", "o.away"], "says": "he says he never left his desk, and at a quarter past eight I watched him at the yard door in Tanner's Row: he was not in the shed", "rules_out": ["he was in the shed"], "concludes": "he was not in the shed"},
+    {"id": "i.morning_empty", "q": "q.morning", "from": ["o.claim", "o.empty"], "says": "he says he never left his desk, and before nine I walked the shed and he was not in it: he was not in the shed", "rules_out": ["he was in the shed"], "concludes": "he was not in the shed"}
   ]
 }
