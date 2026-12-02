@@ -1,0 +1,16 @@
+{
+  "times": [
+    {"id": "t.before", "label": "Before"},
+    {"id": "t.fri_seven", "label": "Friday, seven in the evening", "after": "t.before", "para": 1, "quote": "On Friday at seven in the evening"},
+    {"id": "t.fri_eight", "label": "Friday, eight in the evening", "after": "t.fri_seven", "para": "lodge:2", "quote": "From eight till nine"},
+    {"id": "t.fri_half_eight", "label": "Friday, half past eight", "after": "t.fri_eight", "para": "engine:1", "quote": "at half past eight on Friday night"},
+    {"id": "t.fri_nine", "label": "Friday, nine at night", "after": "t.fri_half_eight", "para": "lodge:1", "quote": "At nine I looked up"},
+    {"id": "t.fri_ten", "label": "Friday, ten at night", "after": "t.fri_nine", "para": "lodge:1", "quote": "At ten, when I came in"},
+    {"id": "t.fri_eleven", "label": "Friday, eleven at night", "after": "t.fri_ten", "para": "engine:1", "quote": "until we drew the fire at eleven"},
+    {"id": "t.sat_eight", "label": "Saturday, eight o'clock", "after": "t.fri_eleven", "para": 1, "quote": "On Saturday at eight"},
+    {"id": "t.sat_nine", "label": "Saturday, nine o'clock", "after": "t.sat_eight", "para": 2, "quote": "will strike nine"},
+    {"id": "t.sat_ten", "label": "Saturday, ten o'clock", "after": "t.sat_nine", "para": 2, "quote": "and ten"},
+    {"id": "t.sat_eleven", "label": "Saturday, eleven o'clock", "after": "t.sat_ten", "para": 2, "quote": "and eleven"},
+    {"id": "t.sat_noon", "label": "Saturday, noon", "after": "t.sat_eleven", "para": 1, "quote": "paid at noon"}
+  ]
+}

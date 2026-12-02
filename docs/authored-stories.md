@@ -3157,6 +3157,57 @@ script that found each fact's paragraph from its quote; the data files are the s
       closing visit ("lay it before him") whose `after` is the visits of the evidence keeps the rule, also on
       this page played alone.
 
+177. **The present, typed; windows; a timeline for each loop; and the first case to the loop rules: The Noon Bell
+    (2026-12-02).** The plan the user agreed to after finding 176, its first slices built on this side.
+    - *The user's rulings on the plan.* Agreed as recommended: a fact learned in one loop shows on every later
+      loop's timeline, and only the looper's own movements belong to one loop; nobody but the looper acts
+      differently from loop to loop in this first case (a present that reacts comes later); the case's premise
+      was left to this session. And one more: "I also want to track the loop number where each observation
+      first occurred."
+    - *Built* (`docs/case-format.md`, "The present, typed"; `engine/present.js`; the guide's "Visits"). A visit
+      says what it is (`act`: a place, the people found there); the case names the time each unit of its day
+      begins at (`delivery.clock`) and what it calls one run of the day (`delivery.span`). From these the
+      timeline has where the narrator went, per loop, and whom they found there, kept from the loop it was
+      first seen in. A visit may have a window, given once as the entry it follows from (somebody's
+      whereabouts); going early waits and the wait is spent, as Action Nodes has it (finding 136). Above the
+      timeline is a tab for each loop in which a visit was first made and for the present one: this is the trim
+      (a loop with nothing new has no tab). An earlier loop's tab shows what was known by its end; it changes
+      only what is drawn. Each observation carries the loop it was first to hand in.
+    - *"First occurred", as taken here:* the loop in which the last of what the observation comes from was
+      learned (for a question it rests on: the loop that was solved in), whether or not the player has linked
+      it yet. The other reading, the loop in which the player showed it by linking, is not kept; it is the
+      smaller change if it is the one wanted.
+    - *The export* (`visits.json`) now carries, for a case with a typed present only: each visit's `act` and
+      `window` (in units), `span`, `clock`, the entities named, and each observation with its papers and the
+      questions it rests on. The versions of The Same Monday (`f778f1b06ee9`) and Before the Poll
+      (`abe7a6d8bf85`) are unchanged.
+    - *The case* (`cases/miniatures/noon-bell`; spoilers). A mill's wages box is gone from the counting-house
+      press; the hands are paid at noon. The Keeper, whom everybody knows of, offers the clerk the four hours
+      from eight until the noon bell as often as she needs them, and says the goal: the box on the manager's
+      desk with the proof gathered in the one morning. She finds there are things she cannot do (go for the
+      constable, touch another's lock). Seven visits, a loop of four hours, three questions in a chain (how,
+      who, where). Three windows, each from a whereabouts: the night porter keeps the lodge until ten; the
+      landlady is at the market until ten and at home after. The landlady will not speak of her lodger; at her
+      door after ten she has a letter that came while she was out. In a later loop the clerk finds her at the
+      market before ten and tells her what the letter says: "she tells you what has not happened yet" is how
+      one in the Keeper's hours is known, and the two windows keep the telling ahead of the reading. The
+      closing visit (bring the manager to the yard) needs the porter and the market from the same loop
+      (`after`), both of which shut at ten: the last loop is market, lodge, yard, in that order or with the
+      first two changed about. The last question is answered only by the closing visit's paper, so the story
+      cannot end without the one-loop proof, also on this page played alone. The true path is three loops and
+      30 moves; 36 facts, 7 accounts, 13 observations.
+    - *Checked:* the validator; every page check on the new case (true path alone and against the stand-in
+      host, the autoplay in four layouts, the hints, the bridge checks) and on The Same Monday, its typed
+      version, Before the Poll and two cases without visits. Against the stand-in host the path check now
+      passes over a visit made again in a later loop (its paper is held already).
+    - *Still written by hand:* the story, the papers, the observations and the implications. No typed rule
+      concludes anything here; the typed present is shown, and does not yet reason.
+    - *Known limits.* A telling in a visit's paper is dated at the loop's first hour, not at the hour of the
+      visit. In an Archipelago no entry of the present holds, since the host does not say when a visit was
+      made: the record of each loop over the bridge is the next slice, with the format's message to the Action
+      Nodes side. The page does not hold the looper to "what has not happened yet" beyond what the windows do.
+      A visit's label may name a place before any paper has; the entry then says "a place" until one does.
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,

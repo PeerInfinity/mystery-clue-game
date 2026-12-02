@@ -6,6 +6,7 @@
 
 import { READER, narrationLink, provenance, timeOrder, assertions, contradictions, agreements, independent, alibis, places, givenAt, LEVELS, DEFAULT_LEVEL, RULED_OUT, UNLIKELY, UNCERTAIN, LIKELY_LEVEL, CONFIRMED, counts, linkKey, levelOf, hopLevel, resolvingLinks, CLAIM_ATTRS, markAssertions, hypothesisChain, hypothesisKey, HYPOTHESIS, DERIVED, EVERY, typedAct, answerKinds, entityKinds, isRight } from '../engine/world.js';
 import { coverOf, overlaps } from '../engine/world.js';
+import { presentEntries, loopActions, visitWindows, clockOf } from '../engine/present.js';
 import { Story } from '../engine/story.js';
 import { MAIN, Reading, parseRef, refKey, refList } from '../engine/refs.js';
 import { shownNames, timeLabelAt, questionLabelAt } from '../engine/shown.js';
@@ -52,6 +53,9 @@ const data = {
     entities: w.entities, moves: w.moves ?? [], joins: w.joins ?? {}, times: times.times, facts: facts.facts,
     accounts: accounts.accounts, questions: questions.questions, narrators: header.narrators, room,
 };
+// The present, typed (engine/present.js): where the narrator goes by each visit and whom they find there, as entries
+// for every unit a visit could begin at. Which of them hold comes from the record of each loop (`presentHolds`).
+{ const p = presentEntries(header, facts.facts); data.facts = [...data.facts, ...p.facts]; data.accounts = [...data.accounts, ...p.accounts]; }
 // The narrators (world/case.json): each by name, and its narration link, which the player may trust less.
 const narratorIds = new Set(data.narrators.map((n) => n.id));
 const narratorName = (id) => data.narrators.find((n) => n.id === id)?.name ?? (id === 'narrator' ? 'the narrator' : null);
@@ -279,16 +283,26 @@ const VISITS = files.filter((f) => f.visit);
 const DAY = Number(header.delivery?.day) || 0;
 const UNIT = header.delivery?.unit ?? 'hour';
 const units = (n) => `${n} ${UNIT}${n === 1 ? '' : 's'}`;
+// What the case calls one run of its day (`delivery.span`, default "day"; a story of loops says "loop").
+const SPAN = header.delivery?.span ?? 'day', Span = SPAN[0].toUpperCase() + SPAN.slice(1), isDay = SPAN === 'day';
+const AGAIN = isDay ? 'the same morning again' : 'it begins again';
 if (!state.visits || typeof state.visits !== 'object') state.visits = { day: 1, spent: 0, today: [], first: {}, log: [[]] };
 const visitedOn = (id) => state.visits.first[id] ?? null;
+// A window (engine/present.js `visitWindows`): the units a visit can begin at. Going early waits, and the wait is spent.
+const WINDOWS = visitWindows(header, facts.facts), CLOCK = clockOf(header);
+const clockLabel = (u) => (CLOCK && timeById.get(CLOCK[u]) ? timeById.get(CLOCK[u]).label.replace(/^.*?, /, '') : `${units(u)} in`);
 function visitState(f) {
     const v = f.visit, cost = v.cost ?? 1;
     const known = (f.delivered == null || seen(f.delivered)) && list(v.needs?.read).every((id) => reading.readTo(id) >= lastOf(id)) && list(v.needs?.solved).every((q) => isSolved(q));
     if (!known) return { known: false };
     if (state.visits.today.includes(f.id)) return { known: true, done: true };
     const sets = list(v.after), unmet = sets.length && !sets.some((set) => list(set).every((id) => state.visits.today.includes(id)));
-    if (unmet) return { known: true, why: `first, today: ${sets.map((set) => list(set).map((id) => fileById.get(id)?.visit?.label ?? id).join(' and ')).join(', or ')}` };
-    if (state.visits.spent + cost > DAY) return { known: true, why: DAY === state.visits.spent ? 'the day is spent' : `it takes ${units(cost)}, and ${units(DAY - state.visits.spent)} of the day ${DAY - state.visits.spent === 1 ? 'is' : 'are'} left` };
+    if (unmet) return { known: true, why: `first, ${isDay ? 'today' : `this ${SPAN}`}: ${sets.map((set) => list(set).map((id) => fileById.get(id)?.visit?.label ?? id).join(' and ')).join(', or ')}` };
+    // Its window: too late once it has shut; before it opens the visit waits for it, and the wait is spent with it.
+    const win = WINDOWS.get(f.id), begin = Math.max(state.visits.spent, win.from), wait = begin - state.visits.spent;
+    if (state.visits.spent >= win.to) return { known: true, why: `too late this ${SPAN}: only before ${clockLabel(win.to)}` };
+    if (wait && begin + cost <= DAY) return { known: true, open: true, wait, note: `not before ${clockLabel(win.from)}: you would wait ${units(wait)} first` };
+    if (begin + cost > DAY) return { known: true, why: DAY === state.visits.spent ? `the ${SPAN} is spent` : `it takes ${units(cost)}, and ${units(DAY - state.visits.spent)} of the ${SPAN} ${DAY - state.visits.spent === 1 ? 'is' : 'are'} left` };
     return { known: true, open: true };
 }
 function visitsHtml() {
@@ -296,18 +310,18 @@ function visitsHtml() {
     // blind solver that could not see the day's box did not go back to it (2026-11-25; finding 135).
     if (!VISITS.length) return '';
     // In an Archipelago the day is played in its client (an Action Nodes world): no visits are made here.
-    if (ap) return `<div class="visits" data-day="${state.visits.day}"><p class="visits-head"><b>Day ${state.visits.day}</b></p><p class="small">The day is played in the Archipelago client: make your visits there. What they find comes here as papers, whichever visit or world it comes from.</p></div>`;
+    if (ap) return `<div class="visits" data-day="${state.visits.day}"><p class="visits-head"><b>${esc(Span)} ${state.visits.day}</b></p><p class="small">The ${esc(SPAN)} is played in the Archipelago client: make your visits there. What they find comes here as papers, whichever visit or world it comes from.</p></div>`;
     const rows = VISITS.map((f) => ({ f, st: visitState(f) })).filter((x) => x.st.known);
     if (!rows.length) return '';
     const left = DAY - state.visits.spent;
     const li = rows.map(({ f, st }) => {
         const cost = f.visit.cost ?? 1, was = visitedOn(f.id);
-        const note = st.done ? 'done today' : st.open ? (was ? `done before, on day ${was}` : '') : st.why;
+        const note = st.done ? (isDay ? 'done today' : `done this ${SPAN}`) : st.note ? `${st.note}${was ? `; done before, ${isDay ? 'on' : 'in'} ${SPAN} ${was}` : ''}` : st.open ? (was ? `done before, ${isDay ? 'on' : 'in'} ${SPAN} ${was}` : '') : st.why;
         return `<li><button type="button" data-visit="${esc(f.id)}"${was ? ` data-visited="${was}"` : ''}${st.open ? '' : ' disabled'}>${esc(f.visit.label)}</button> <span class="small muted">${units(cost)}${note ? ` · ${esc(note)}` : ''}</span></li>`;
     }).join('');
     const stuck = !rows.some((x) => x.st.open);
-    return `<div class="visits" data-day="${state.visits.day}"><p class="visits-head"><b>Day ${state.visits.day}</b> · ${left ? `${units(left)} left of ${DAY}` : 'the day is spent'}</p><ul>${li}</ul>
-      <p><button type="button" class="${stuck ? '' : 'quiet'}" data-day-end title="The same morning begins again. What you have read and everything on your timeline is kept.">${stuck ? 'Wake again on the same morning ▶' : 'End the day'}</button></p></div>`;
+    return `<div class="visits" data-day="${state.visits.day}"><p class="visits-head"><b>${esc(Span)} ${state.visits.day}</b> · ${left ? `${units(left)} left of ${DAY}` : `the ${esc(SPAN)} is spent`}</p><ul>${li}</ul>
+      <p><button type="button" class="${stuck ? '' : 'quiet'}" data-day-end title="${isDay ? 'The same morning begins again' : `The ${esc(SPAN)} begins again`}. What you have read and everything on your timeline is kept.">${stuck ? (isDay ? 'Wake again on the same morning ▶' : `Begin the ${esc(SPAN)} again ▶`) : `End the ${esc(SPAN)}`}</button></p></div>`;
 }
 /** The visits known and never made, on any day. */
 const unmadeVisits = () => (ap ? [] : VISITS).filter((f) => visitState(f).known && visitedOn(f.id) == null);
@@ -315,8 +329,9 @@ function visit(id) {
     const f = fileById.get(id);
     if (ap || !f?.visit || !visitState(f).open) return;
     const v = state.visits;
-    state.visits = { ...v, spent: v.spent + (f.visit.cost ?? 1), today: [...v.today, id], first: { [id]: v.day, ...v.first }, log: [...v.log.slice(0, -1), [...v.log.at(-1), id]] };
+    state.visits = { ...v, spent: Math.max(v.spent, WINDOWS.get(id).from) + (f.visit.cost ?? 1), today: [...v.today, id], first: { [id]: v.day, ...v.first }, log: [...v.log.slice(0, -1), [...v.log.at(-1), id]] };
     state.story = id;
+    loopTab = null;
     save(); render();
 }
 function endDay() {
@@ -324,13 +339,51 @@ function endDay() {
     const v = state.visits;
     state.visits = { ...v, day: v.day + 1, spent: 0, today: [], log: [...v.log, []] };
     // A day ended with nothing done gains nothing: said, since a blind solver ended three days running (finding 135).
-    state.note = v.today.length ? `Day ${v.day + 1}: the same morning again. What you have read and your timeline are kept.`
-        : `Day ${v.day + 1}: the same morning again. You went nowhere on day ${v.day}, so nothing is changed: the same visits are open, with the whole day to spend.`;
+    state.note = v.today.length ? `${Span} ${v.day + 1}: ${AGAIN}. What you have read and your timeline are kept.`
+        : `${Span} ${v.day + 1}: ${AGAIN}. You went nowhere ${isDay ? 'on' : 'in'} ${SPAN} ${v.day}, so nothing is changed: the same visits are open, with the whole ${SPAN} to spend.`;
+    loopTab = null;
     save(); render();
 }
+// --- The loops, each with its own timeline (2026-12-02; finding 177). `SPAN`: what the case calls one run of the day
+// (`delivery.span`, default "day"). The record of each loop: its visits with the unit each began at.
+let loopsMemo = null;
+const loops = () => { if (loopsMemo?.log !== state.visits.log) loopsMemo = { log: state.visits.log, v: state.visits.log.map((ids) => loopActions(ids, (id) => fileById.get(id)?.visit?.cost ?? 1, (id) => WINDOWS.get(id)?.from ?? 0)) }; return loopsMemo.v; };
+/** The loops (from 1) in which an entry of the present held: that visit, begun at that unit. (In an Archipelago the day is played by the host, which does not yet say when each visit was made: none hold.) */
+const heldIn = (f) => (ap ? [] : loops()).flatMap((acts, i) => (acts.some((a) => a.visit === f.present.visit && a.at === f.present.at) ? [i + 1] : []));
+/** An entry of the present holds: where the narrator went, in this loop; whom they found, once seen in any loop (nobody else changes). */
+const presentHolds = (f) => { const ds = heldIn(f); return f.present.kind === 'walk' ? ds.includes(state.visits.day) : ds.length > 0; };
+/** The loop an entry was first learned in: an entry of the present when it first held, a visit's when the visit was first made, any other the first. */
+const learnedIn = (f) => { if (f.present) return heldIn(f)[0] ?? null; const r = parseRef(givenAt(f)); return (r && fileById.get(r.story)?.visit ? visitedOn(r.story) : null) ?? 1; };
+/** The loops kept for viewing: those where a visit was made for the first time, and the present one. */
+const keptLoops = () => { const d = state.visits.day; return [...new Set([...Object.values(state.visits.first).filter((x) => x < d), d])].sort((a, b) => a - b); };
+/** The loop whose timeline is in view (not saved: the present one, unless an earlier one is chosen). */
+let loopTab = null;
+const tabLoop = () => (loopTab != null && loopTab < state.visits.day ? loopTab : state.visits.day);
+/** Drawn on the timeline in view: the present loop's is everything known; an earlier loop's is what was known by its end, with where the narrator went in it. */
+const tabShows = (f) => {
+    const t = tabLoop();
+    if (!VISITS.length || t === state.visits.day) return visible(f);
+    if (f.present?.kind === 'walk') return seen(givenAt(f)) && heldIn(f).includes(t) && levelOfFact(f) != null;
+    if (!visible(f)) return false;
+    if (f.reasoned || f.hyp) return true;
+    const l = learnedIn(f);
+    return l != null && l <= t;
+};
+/** An entry of the present has no words of the story to show: it says which visit it is of, and in which loop. */
+const presentTag = (f) => { const l = f.present.kind === 'walk' ? (heldIn(f).includes(tabLoop()) ? tabLoop() : heldIn(f).at(-1)) : heldIn(f)[0]; return `<span class="day-tag" data-present="${esc(f.present.kind)}" title="${f.present.kind === 'walk' ? 'Where you went' : 'Whom you found there, first'} in ${esc(SPAN)} ${l}">${f.present.kind === 'walk' ? 'you' : 'seen'} · ${esc(SPAN)} ${l}</span>`; };
+const presentLine = (f) => { const label = fileById.get(f.present.visit)?.visit?.label ?? f.present.visit, ds = heldIn(f); return `<p class="small" data-present-line>${f.present.kind === 'walk' ? 'Your own visit' : 'As you found it on your visit'}: ${esc(label)}. ${f.present.kind === 'walk' ? `Made at this hour in ${esc(SPAN)} ${ds.join(', ')}.` : `First seen in ${esc(SPAN)} ${ds[0]}; nobody but you does otherwise from one ${esc(SPAN)} to the next.`}</p>`; };
+function loopTabsHtml() {
+    const kept = VISITS.length ? keptLoops() : [];
+    if (kept.length < 2) return '';
+    const t = tabLoop(), now = state.visits.day;
+    return `<div class="loop-tabs" role="tablist" aria-label="The timeline of each ${esc(SPAN)}">${kept.map((d) => `<button type="button" role="tab" data-loop="${d}" aria-selected="${d === t}" class="${d === t ? 'on' : ''}" title="${d === now ? `This ${esc(SPAN)}: everything you know` : `What you knew by the end of ${esc(SPAN)} ${d}, and where you went in it`}">${esc(Span)} ${d}${d === now ? ' · now' : ''}</button>`).join('')}${t === now ? '' : `<span class="small muted"> as it stood at the end of ${esc(SPAN)} ${t}</span>`}</div>`;
+}
+/** The loop an observation was first to hand in: when the last of what it comes from was learned (a question it rests on: when that was solved). */
+const observationLoop = (o) => { const ls = o.from.flatMap((e) => (typeof e === 'string' ? [factById.get(e)] : list(e.any).map((x) => factById.get(x))).filter(Boolean).map(learnedIn)).concat(o.from.filter((e) => e?.solved).map((e) => state.solved[e.solved]?.loop ?? null)); return ls.length && ls.every((l) => l != null) ? Math.max(...ls) : null; };
+window.__loops = { kept: () => keptLoops(), tab: () => tabLoop(), actions: () => loops(), observations: () => Object.fromEntries((observations ?? []).map((o) => [o.id, observationLoop(o)])) };
 /** The day an entry was learned on, when it came by a visit of an earlier day than today's (else null). */
 const earlierDay = (f) => { const r = parseRef(givenAt(f)), d = r && fileById.get(r.story)?.visit ? visitedOn(r.story) : null; return d != null && d < state.visits.day ? { day: d, label: ap ? null : fileById.get(r.story).visit.label } : null; };
-const dayTag = (f) => { const e = VISITS.length ? earlierDay(f) : null; return e ? ` <span class="day-tag" title="Learned on day ${e.day}${e.label ? `: ${esc(e.label)}` : ''}">day ${e.day}</span>` : ''; };
+const dayTag = (f) => { const e = VISITS.length && !f.present ? earlierDay(f) : null; return e ? ` <span class="day-tag" title="Learned on ${esc(SPAN)} ${e.day}${e.label ? `: ${esc(e.label)}` : ''}">${esc(SPAN)} ${e.day}</span>` : ''; };
 if (!delivered(state.story)) state.story = MAIN;
 /** A paragraph's reference as the player sees it: "¶3" in the main story, "Rudd ¶2" in a file. */
 const paraTag = (x) => { const p = parseRef(x); if (!p) return '¶?'; return p.story === MAIN ? `¶${p.n}` : `${fileById.get(p.story)?.short ?? p.story} ¶${p.n}`; };
@@ -559,7 +612,7 @@ const chainsOfAssertion = (x) => (x.mark ? [x.from ? hypothesisChain(...x.from.s
 /** How far the player trusts a narrator's narration (by default the case's trust, certain unless it says otherwise). */
 const narrationLevel = (id) => { const n = data.narrators.find((x) => x.id === id); return n ? state.trust.links[linkKey(narrationLink(n))] ?? narrationLink(n).base : DEFAULT_LEVEL; };
 /** Told by the paragraph read to, and modelled (a chain reaches the reader, or a telling). */
-const visible = (f) => seen(givenAt(f)) && levelOfFact(f) != null;
+const visible = (f) => seen(givenAt(f)) && (!f.present || presentHolds(f)) && levelOfFact(f) != null;
 /** Counts as evidence: trusted as likely or confirmed. */
 const accepted = (f) => counts(levelOfFact(f));
 /** Drawn: everything told, but what is ruled out when the setting hides it. */
@@ -675,7 +728,7 @@ const REASON_MARK = '<span class="can-reason" title="You can reason from this: o
 function eventRow(f, clashing, tag = 'li') {
     const lvl = levelOfFact(f);
     const cls = ['event', `t-${levelCls(lvl)}`, VISITS.length && earlierDay(f) ? 'earlier-day' : '', linkingQ && (isLinked(f.id, linkingQ) || isTried(f.id, linkingQ)) ? 'link-done' : '', f.reasoned ? 'reasoned' : '', isTimeEvent(f) ? 'time-event' : '', clashing.has(f.id) ? 'clash' : '', state.sel === f.id ? 'sel' : ''].filter(Boolean).join(' ');
-    return `<${tag} class="${cls}" data-fact="${esc(f.id)}"${f.reasoned ? ' title="Your reasoning"' : ''}>${dot(lvl)}<span class="ph">${phrase(f)}${whenNote(f.time ?? {})}${f.likely ? ' <span class="small muted">(likely)</span>' : ''}</span>${canReason(f) ? ` ${REASON_MARK}` : ''} ${paraSpan(givenAt(f))}${dayTag(f)}${linkingQ ? ` ${linkButton('link-row', f.id, linkingQ, '+ relevant', 'linked ✓', 'tried ✗')}` : ''}${assertsHtml(f)}</${tag}>`;
+    return `<${tag} class="${cls}" data-fact="${esc(f.id)}"${f.reasoned ? ' title="Your reasoning"' : ''}>${dot(lvl)}<span class="ph">${phrase(f)}${whenNote(f.time ?? {})}${f.likely ? ' <span class="small muted">(likely)</span>' : ''}</span>${canReason(f) ? ` ${REASON_MARK}` : ''} ${f.present ? presentTag(f) : paraSpan(givenAt(f))}${dayTag(f)}${linkingQ ? ` ${linkButton('link-row', f.id, linkingQ, '+ relevant', 'linked ✓', 'tried ✗')}` : ''}${assertsHtml(f)}</${tag}>`;
 }
 
 /** A circled possibility as an entry of the world model: the question's entry with the possibility filled in. */
@@ -719,7 +772,7 @@ function questionRows(q, clashing, tag = 'li') {
 const movesOnly = (f) => !state.onlyMoves || canReason(f);
 const movesOnlyQ = (q) => !state.onlyMoves || q.possibilities.some((p) => (p.goal || p.need || q.presupposes || hypAction(hypothesisKey(q.id, p.value))) && markOf(q, p.value) === 'circled');
 function eventList(filter, clashing, qFilter = () => true) {
-    const shown = allFacts().filter((f) => visible(f) && filter(f) && drawn(f));
+    const shown = allFacts().filter((f) => tabShows(f) && filter(f) && drawn(f));
     const at = new Map();
     for (const f of shown) {
         const a = anchorOf(f.time ?? {});
@@ -786,7 +839,7 @@ function sourceOf(f) {
     return best.origin ?? '?';
 }
 function eventGrid(clashing) {
-    const shown = allFacts().filter((f) => visible(f) && movesOnly(f) && drawn(f));
+    const shown = allFacts().filter((f) => tabShows(f) && movesOnly(f) && drawn(f));
     const colOf = (f) => (state.view === 'source' ? sourceOf(f) : placeColumn(placeOf(f))) ?? '—';
     const at = new Map();
     for (const f of shown) { const a = anchorOf(f.time ?? {}); at.set(a, [...(at.get(a) ?? []), f]); }
@@ -1387,7 +1440,7 @@ function descriptionHtml(q) {
         .map((es) => `<li class="muted">Part of something not yet complete: ${es.map((e) => `${phrase(e)} ${paraSpan(givenAt(e))}`).join('; ')}</li>`).join('');
     const off = state.links.filter((l) => l.q === q.id).map((l) => factOf(l.entry)).filter((e) => untrusted(e, q.id))
         .map((e) => `<li class="muted untrusted-note">Linked, but it does not count until you trust it as likely: ${phrase(e)} ${paraSpan(givenAt(e))}${recordWhy(e)} ${quickTrust(e, [LIKELY_LEVEL])}</li>`).join('');
-    const items = mine.map((x) => `<li>${esc(x.says)}${list(x.obs.against).length && !autoQ(q.id) ? ` <span class="small muted">against: ${list(x.obs.against).map((v) => esc(entityById.has(v) ? nameOf(v) : v)).join(', ')}</span>` : ''} <span class="para">${esc(from(x))}</span></li>`).join('');
+    const items = mine.map((x) => `<li>${esc(x.says)}${list(x.obs.against).length && !autoQ(q.id) ? ` <span class="small muted">against: ${list(x.obs.against).map((v) => esc(entityById.has(v) ? nameOf(v) : v)).join(', ')}</span>` : ''} <span class="para">${esc(from(x))}</span>${VISITS.length && observationLoop(x.obs) != null ? ` <span class="day-tag" data-obs-loop="${observationLoop(x.obs)}" title="What this rests on was first all to hand in ${esc(SPAN)} ${observationLoop(x.obs)}">${esc(SPAN)} ${observationLoop(x.obs)}</span>` : ''}</li>`).join('');
     const d = givenAway(q) ? described(observations, q.id, observed.filled) : null;
     const verdict = d?.any ? `<p class="small">${d.done ? 'Your description had everything it needed.' : `Your description lacked: ${d.missing.map(esc).join('; ')}.`}</p>` : '';
     const noteHtml_ = notes.length ? `<div class="small muted">Your notes: ${notes.map((e) => phrase(e)).join('; ')}</div>` : '';
@@ -1562,7 +1615,7 @@ function render() {
     document.getElementById('depth').value = String(state.depth);
     document.getElementById('depth-label').hidden = state.view !== 'place';
     document.querySelector('.world-main').classList.toggle('wide', state.view !== 'list');
-    document.getElementById('timeline').innerHTML = linkingBar() + (state.view === 'list' ? eventList(movesOnly, clashing, movesOnlyQ) : eventGrid(clashing));
+    document.getElementById('timeline').innerHTML = loopTabsHtml() + linkingBar() + (state.view === 'list' ? eventList(movesOnly, clashing, movesOnlyQ) : eventGrid(clashing));
     untriedCounts();
     if (state.view !== 'list' && visibleEl(document.getElementById('timeline'))) packGrid();
     renderTabs({ cards: cards.count, questions: listedQuestions().length, clashes: clashes.length + against.length + strains.filter((s) => !state.held.includes(s.id)).length });
@@ -1789,7 +1842,7 @@ function sideHtml(x, label) {
         ? `${x.claim ? `${ent(f.of)} ${f.attr === 'believes' ? 'believes' : 'says'}: ` : wordOf(f)}${x.neg ? 'not ' : ''}${pickText(qById.get(x.q), x.pick)}`
         : statePhrase(x, f);
     return `<div class="side"><h3>${label}</h3><p><a class="link" data-fact="${esc(f.id)}">${what}</a>${x.kind === 'pick' ? '' : sideTime(x.time ?? f.time)}</p>
-      <p class="quote">“${esc(f.given_quote ?? f.quote)}” ${paraSpan(givenAt(f))}</p>
+      ${f.present ? presentLine(f) : `<p class="quote">“${esc(f.given_quote ?? f.quote)}” ${paraSpan(givenAt(f))}</p>`}
       <p class="small">Trusted: <b>${levelName(levelOf(chains, state.trust))}</b>${!counts(levelOf(chains, state.trust)) ? '' : r.links.length || r.people.length ? '; <span class="resolving">marked</span>: ruling it out alone stops this side counting' : '; no single link stops it counting: it has independent chains'}.</p>
       <p class="small quick-trust">${quickTrust(f, [CONFIRMED, LIKELY_LEVEL, UNLIKELY, RULED_OUT])}</p>
       ${stmtHtml(chains, r)}<ul class="chains">${chains.map((c) => chainHtml(c, r)).join('')}</ul>${peopleHtml(chains, r)}</div>`;
@@ -2211,7 +2264,7 @@ function leftHtml() {
     const part = (title, items, none) => `<h4>${title}</h4>${items.length ? `<ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>` : `<p class="small muted">${none}</p>`}`;
     return `<details class="q-box left-box" id="left-box"${state.leftOpen ? ' open' : ''}><summary>Left to try: ${((story, k) => (story && !k ? 'the story to read on' : `${story ? 'the story to read on · ' : ''}${n(k, 'paper')} to read`))(papers.some((p) => p.id === MAIN && !p.held), papers.filter((p) => !p.held && p.id !== MAIN).length)}${VISITS.length && !ap ? ` · ${n(unmadeVisits().length, 'visit')} not made` : ''} · ${n(moves.length, 'move')}${linkQs.length ? ' · <span data-untried-total></span> links' : ''} · ${n(unmarked.length, 'answer')}${unsure.length ? ` · ${unsure.length} uncertain` : ''}</summary>
       ${part('Reading', papers.map((p) => `<a class="link" data-story="${esc(p.id)}">${esc(p.title)}</a> <span class="small muted">${p.at} of ${p.last} read${p.held ? '; nothing to read now: it is held until a question is answered (see the notice), and is not counted above' : ''}</span>`), 'Everything you have is read.')}
-      ${VISITS.length && !ap ? part('Visits not made yet', unmadeVisits().map((f) => `${esc(f.visit.label)} <span class="small muted">${units(f.visit.cost ?? 1)}; the day is under the story</span>`), 'You have been everywhere you know of.') : ''}
+      ${VISITS.length && !ap ? part('Visits not made yet', unmadeVisits().map((f) => `${esc(f.visit.label)} <span class="small muted">${units(f.visit.cost ?? 1)}; the ${esc(SPAN)} is under the story</span>`), 'You have been everywhere you know of.') : ''}
       ${part('Reasoning moves on offer', moves, 'None on offer that you have not made.')}
       ${linkQs.length ? part('Links not tried yet', linkQs.map((q) => `<a class="link" data-left-linking="${esc(q.id)}" title="Link to this question, showing only what is not tried yet">${esc(qLabel(q))}</a> <span class="small muted" data-untried-n="${esc(q.id)}"></span>`), '') : ''}
       ${part('Questions with no answer circled', unmarked.map((q) => `<a class="link" data-q="${esc(q.id)}">${esc(qLabel(q))}</a>`), 'Every open question has an answer circled.')}
@@ -2493,10 +2546,10 @@ function renderDetail(clashing) {
         const chains = chainsOf(f);
         const content = CLAIM_ATTRS.has(f.attr) && list(f.asserts).length ? claimChains(f.id) : [];
         el.innerHTML = `<h2>${phrase(f)}</h2>
-          <p class="quote">“${esc(f.given_quote ?? f.quote)}” ${paraSpan(givenAt(f))}</p>
+          ${f.present ? presentLine(f) : `<p class="quote">“${esc(f.given_quote ?? f.quote)}” ${paraSpan(givenAt(f))}</p>`}
           <p class="small">When: ${timeLabel(anchorOf(f.time ?? {}))}${whenNote(f.time ?? {})}. Trusted: <b>${levelName(levelOfFact(f))}</b>.${recordNote(f) ? ` <span class="muted">(${recordNote(f).replace(/^o/, 'O')}.)</span>` : ''}</p>
           ${restsOn(f) && factById.has(restsOn(f)) && visible(factById.get(restsOn(f))) ? `<p class="small" data-seen-from>Rests on ${f.seen_from ? 'where its witness was' : 'what its witness knew it by'}: ${dot(levelOfFact(factById.get(restsOn(f))))}<a class="link" data-fact="${esc(restsOn(f))}">${phrase(factById.get(restsOn(f)))}</a>. It is trusted no further than that.</p>` : ''}
-          ${clockNote(f)}${VISITS.length && earlierDay(f) ? `<p class="small" data-earlier-day>Learned on day ${earlierDay(f).day}${earlierDay(f).label ? `, by a visit: ${esc(earlierDay(f).label)}` : ', when its paper came'}. It is day ${state.visits.day} now; what you learned then still stands.</p>` : ''}
+          ${clockNote(f)}${VISITS.length && earlierDay(f) ? `<p class="small" data-earlier-day>Learned ${isDay ? 'on' : 'in'} ${esc(SPAN)} ${earlierDay(f).day}${earlierDay(f).label ? `, by a visit: ${esc(earlierDay(f).label)}` : ', when its paper came'}. It is ${esc(SPAN)} ${state.visits.day} now; what you learned then still stands.</p>` : ''}
           ${f.attr === 'tells' ? toldHtml(f)
             : `<h3>How it reaches you</h3>${stmtHtml(chains)}<ul class="chains">${chains.map((c) => chainHtml(c)).join('')}</ul>`}
           ${content.length ? `<h3>What it asserts reaches you</h3>${stmtHtml(content)}<ul class="chains">${content.map((c) => chainHtml(c)).join('')}</ul>${assertsHtml(f)}` : ''}
@@ -2595,7 +2648,7 @@ function judge() {
             const marks = { [pick]: 'circled' };
             for (const o of shownPossibilities(q)) if (o.value !== pick && (o.proposed || markOf(q, o.value))) marks[o.value] = 'crossed';
             state.marks = { ...state.marks, [q.id]: marks };
-            state.solved = { ...state.solved, [q.id]: { pick, marks, n: Object.keys(state.solved).length + 1 } };
+            state.solved = { ...state.solved, [q.id]: { pick, marks, n: Object.keys(state.solved).length + 1, ...(VISITS.length ? { loop: state.visits.day } : {}) } };
             solvedNews = [...solvedNews, q.id];
             if (linkingQ === q.id) linkingQ = null;   // a solved question needs no more links: the linking ends, so the next link is not made to it unawares
             confirmed[q.id] = confirmBy(q.id);
@@ -2684,7 +2737,7 @@ function renderGate() {
         : open.length ? `<p class="small">${open.length} question${open.length === 1 ? '' : 's'} raised so far ${open.length === 1 ? 'is' : 'are'} not solved, and none has all its evidence on the page: read the papers you have to their ends.</p>` : ''}`;
     el.innerHTML = `${rest.length ? `<p><b>Before ¶${state.para + 1}</b>, the story gives away the answer to ${rest.length === 1 ? 'this question' : `these ${rest.length} questions`}. ${rule}</p>
       <ul>${rest.map((q) => `<li>${qLink(q)} <span class="small muted">(${count(q)})</span></li>`).join('')}</ul>` : ''}${farHtml}
-      ${VISITS.length && unmadeVisits().length ? `<p class="small" data-unmade-visits>Visits you have not made: ${unmadeVisits().map((f) => esc(f.visit.label)).join('; ')}. The day is under the story.</p>` : ''}
+      ${VISITS.length && unmadeVisits().length ? `<p class="small" data-unmade-visits>Visits you have not made: ${unmadeVisits().map((f) => esc(f.visit.label)).join('; ')}. The ${esc(SPAN)} is under the story.</p>` : ''}
       ${unreadPapers().length ? `<p class="small">Papers not read to their end: ${unreadPapers().map((p) => `${esc(p.title)} (${p.at} of ${p.last})`).join('; ')}. Their tabs are in the Story panel.</p>` : ''}
       ${rest.some((q) => gateState(q) === 'evidence') ? '<p class="small">One event can be evidence for more than one question: one you have linked to another question may be needed for this one too.</p>' : ''}
       <p>${AUTOPLAY === null ? '<button type="button" class="quiet" data-hint>Hint</button> ' : ''}<button type="button" class="quiet" data-gate-hide>Hide</button></p>`;
@@ -2944,6 +2997,8 @@ document.addEventListener('click', (e) => {
         if (again) (again.closest('#tabbed .panel-body') ?? window).scrollBy(0, again.getBoundingClientRect().top - top);
         return;
     }
+    const lt = e.target.closest('[data-loop]');
+    if (lt) { loopTab = Number(lt.dataset.loop); render(); return; }
     const vb = e.target.closest('[data-visit]');
     if (vb) { visit(vb.dataset.visit); return; }
     if (e.target.closest('[data-day-end]')) { endDay(); return; }

@@ -539,6 +539,12 @@ for (const o of observationList) {
 // solved (essential observations); "question X is solved" names no loop; there are no more papers to earn than
 // questions besides the goal; every question can be reached with every paper, and a placement can be drawn.
 const mode = deliveryMode(caseData);
+// The present, typed (engine/present.js): the clock's times, in order and one more than the day's units; what a
+// visit says it is (a place, people; nobody found at two places).
+{
+    const { presentErrors } = await import('../engine/present.js'), { timeOrder } = await import('../engine/world.js');
+    for (const m of presentErrors(caseData, new Map(allEntities.map((e) => [e.id, e])), new Map(times.map((t) => [t.id, t])), timeOrder(times).lt, read('world/facts.json').facts)) err('case.json', m);
+}
 if (!['paragraph', 'earned'].includes(mode)) err('case.json', `delivery mode ${mode}: paragraph or earned`);
 if (mode === 'earned') {
     const d = caseData.delivery;

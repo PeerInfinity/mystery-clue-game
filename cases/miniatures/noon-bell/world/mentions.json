@@ -1,0 +1,106 @@
+{
+ "entities": {
+  "vane": [
+   "Hester Vane"
+  ],
+  "aldous": [
+   "Mr. Aldous"
+  ],
+  "crabb": [
+   "Silas Crabb",
+   "Crabb"
+  ],
+  "parrow": [
+   "Ned Parrow",
+   "Parrow"
+  ],
+  "thrale": [
+   "Amos Thrale",
+   "Thrale"
+  ],
+  "wren": [
+   "Tobias Wren",
+   "Wren"
+  ],
+  "harle": [
+   "Job Harle"
+  ],
+  "orme": [
+   "Mrs. Orme"
+  ],
+  "dace": [
+   "Mrs. Dace"
+  ],
+  "will": [
+   "my Will",
+   "her Will"
+  ],
+  "keeper": [
+   "the Keeper"
+  ],
+  "carrow": [
+   "Carrow"
+  ],
+  "mill": [
+   "Greywater Mill"
+  ],
+  "counting_house": [
+   "the counting-house"
+  ],
+  "lodge": [
+   "the gate lodge",
+   "the lodge"
+  ],
+  "engine_house": [
+   "the engine-house",
+   "his engine-house"
+  ],
+  "wheatsheaf": [
+   "the Wheatsheaf"
+  ],
+  "market": [
+   "the market"
+  ],
+  "dace_house": [
+   "Mrs. Dace's in Tanner's Row"
+  ],
+  "dace_yard": [
+   "my yard",
+   "the yard"
+  ],
+  "wash_house": [
+   "the wash-house"
+  ],
+  "coal_hole": [
+   "the coal-hole"
+  ],
+  "thrale_room": [
+   "his room"
+  ],
+  "bristol": [
+   "Bristol"
+  ],
+  "felby": [
+   "Felby"
+  ],
+  "box": [
+   "the wages box",
+   "the box"
+  ],
+  "counting_door": [
+   "the counting-house door"
+  ],
+  "window": [
+   "the barred window over the yard",
+   "the window over the yard"
+  ],
+  "keys": [
+   "The second keys",
+   "the second keys",
+   "The second set"
+  ],
+  "letter": [
+   "a letter"
+  ]
+ }
+}

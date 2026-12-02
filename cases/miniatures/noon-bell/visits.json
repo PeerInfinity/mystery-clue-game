@@ -1,0 +1,51 @@
+{
+  "story": "noon-bell", "case": "cases/miniatures/noon-bell", "version": "810585a5fea9",
+  "unit": "hour", "day": 4,
+  "visits": [
+    {"id":"counting","label":"Look over the counting-house","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"counting","title":"The counting-house"},"act":{"of":"vane","at":"counting_house","with":[]}},
+    {"id":"lodge","label":"Ask Tobias Wren at the gate lodge about the second keys","cost":1,"after":[],"needs":{"read":["counting"],"solved":[]},"paper":{"id":"lodge","title":"The gate lodge"},"act":{"of":"vane","at":"lodge","with":["wren"]},"window":{"from":0,"to":2,"fact":"f.wren_lodge"}},
+    {"id":"engine","label":"Ask Job Harle at the engine-house","cost":1,"after":[],"needs":{"read":["lodge"],"solved":[]},"paper":{"id":"engine","title":"The engine-house"},"act":{"of":"vane","at":"engine_house","with":["harle"]}},
+    {"id":"wheatsheaf","label":"Ask Mrs. Orme at the Wheatsheaf","cost":1,"after":[],"needs":{"read":["lodge"],"solved":[]},"paper":{"id":"wheatsheaf","title":"The Wheatsheaf"},"act":{"of":"vane","at":"wheatsheaf","with":["orme"]}},
+    {"id":"dace","label":"Call on Mrs. Dace, Thrale's landlady, in Tanner's Row","cost":1,"after":[],"needs":{"read":[],"solved":["q.who"]},"paper":{"id":"dace","title":"Mrs. Dace's door"},"act":{"of":"vane","at":"dace_house","with":["dace"]},"window":{"from":2,"to":4,"fact":"f.dace_home"}},
+    {"id":"market","label":"Find Mrs. Dace at the market, and tell her what waits on her mat","cost":1,"after":[],"needs":{"read":["dace"],"solved":[]},"paper":{"id":"market","title":"The market"},"act":{"of":"vane","at":"market","with":["dace"]},"window":{"from":0,"to":2,"fact":"f.dace_market"}},
+    {"id":"yard","label":"Bring Mr. Aldous to Mrs. Dace's yard","cost":1,"after":[["lodge","market"]],"needs":{"read":["market"],"solved":[]},"paper":{"id":"yard","title":"Mrs. Dace's yard"},"act":{"of":"vane","at":"dace_yard","with":["aldous","dace"]},"window":{"from":2,"to":4,"fact":"f.dace_home"}}
+  ],
+  "questions": [
+    {"id":"q.how","ways":[{"papers":["counting"],"requires":[]}]},
+    {"id":"q.who","ways":[{"papers":["counting","engine","lodge","wheatsheaf"],"requires":["q.how"]}]},
+    {"id":"q.where","ways":[{"papers":["market","yard"],"requires":["q.who"]}]}
+  ],
+  "goal": {"question":"q.where","papers":[["market","yard"]],"ways":[{"papers":["market","yard"],"requires":["q.who"]}]},
+  "span": "loop",
+  "clock": [{"id":"t.sat_eight","label":"Saturday, eight o'clock"},{"id":"t.sat_nine","label":"Saturday, nine o'clock"},{"id":"t.sat_ten","label":"Saturday, ten o'clock"},{"id":"t.sat_eleven","label":"Saturday, eleven o'clock"},{"id":"t.sat_noon","label":"Saturday, noon"}],
+  "entities": [
+    {"id":"vane","kind":"person","name":"Hester Vane"},
+    {"id":"counting_house","kind":"place","name":"the counting-house"},
+    {"id":"lodge","kind":"place","name":"the gate lodge"},
+    {"id":"wren","kind":"person","name":"Tobias Wren"},
+    {"id":"engine_house","kind":"place","name":"the engine-house"},
+    {"id":"harle","kind":"person","name":"Job Harle"},
+    {"id":"wheatsheaf","kind":"place","name":"the Wheatsheaf"},
+    {"id":"orme","kind":"person","name":"Mrs. Orme"},
+    {"id":"dace_house","kind":"place","name":"Mrs. Dace's house"},
+    {"id":"dace","kind":"person","name":"Mrs. Dace"},
+    {"id":"market","kind":"place","name":"the market"},
+    {"id":"dace_yard","kind":"place","name":"Mrs. Dace's yard"},
+    {"id":"aldous","kind":"person","name":"Mr. Aldous"}
+  ],
+  "observations": [
+    {"id":"o.window","q":"q.how","essential":true,"papers":["counting"],"requires":[]},
+    {"id":"o.locks","q":"q.how","essential":true,"papers":["counting"],"requires":[]},
+    {"id":"o.who_how","q":"q.who","essential":true,"papers":[],"requires":["q.how"]},
+    {"id":"o.aldous_keys","q":"q.who","essential":true,"papers":["counting"],"requires":[]},
+    {"id":"o.keys","q":"q.who","essential":true,"papers":["lodge"],"requires":[]},
+    {"id":"o.three","q":"q.who","essential":true,"papers":["lodge"],"requires":[]},
+    {"id":"o.crabb","q":"q.who","essential":true,"papers":["engine"],"requires":[]},
+    {"id":"o.parrow","q":"q.who","essential":true,"papers":["wheatsheaf"],"requires":[]},
+    {"id":"o.where_who","q":"q.where","essential":true,"papers":[],"requires":["q.who"]},
+    {"id":"o.thrale_yard","q":"q.where","essential":true,"papers":["market"],"requires":[]},
+    {"id":"o.not_room","q":"q.where","essential":false,"papers":["market"],"requires":[]},
+    {"id":"o.cobweb","q":"q.where","essential":true,"papers":["yard"],"requires":[]},
+    {"id":"o.copper","q":"q.where","essential":true,"papers":["yard"],"requires":[]}
+  ]
+}

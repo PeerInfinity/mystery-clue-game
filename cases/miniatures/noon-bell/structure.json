@@ -1,0 +1,27 @@
+{
+  "story": "noon-bell",
+  "mechanic": "A time loop by the rules of finding 175: the offer and its goal open the story, the present is typed (each visit says where it is and whom it finds), three visits have windows that follow from somebody's whereabouts, one person is convinced by being told what has not happened yet, and the closing visit needs the porter's word and the landlady's from the same loop. Three questions rest on one another; the last is answered only by the closing visit.",
+  "note": "Spoilers. Written 2026-12-02, the first case to the rules of the time loop stories.",
+  "goal": "q.where",
+  "frame": [
+    {"id": "fr.box", "says": "The wages box was locked in the press and the counting-house door locked on Friday at seven; on Saturday at eight the press stood open and empty. The Keeper offers the four hours from eight until noon, as often as needed, until the box stands on the manager's desk with the proof gathered in the one morning.", "facts": ["f.vane_role", "f.box_in", "f.door_locked", "f.box_gone", "f.offer", "f.terms", "f.wren_lodge"]}
+  ],
+  "questions": [
+    {"id": "q.how", "asks": "How was the counting-house got into?", "answer": "by the door, with a key", "others": ["by the window"], "gate": 3, "needs": [["c.window", "c.locks"]], "rules_out": {"by the window": "c.window: its bars were sound and the dust unbroken"}},
+    {"id": "q.who", "asks": "Who took the wages box?", "answer": "Amos Thrale", "others": ["Silas Crabb", "Ned Parrow"], "gate": 3, "requires": ["q.how"], "needs": [["c.aldous_keys", "c.keys", "c.three", "c.crabb", "c.parrow"]], "rules_out": {"Silas Crabb": "c.crabb: he was at the boiler from half past eight until eleven, and the keys were hung back between nine and ten", "Ned Parrow": "c.parrow: he sat in the Wheatsheaf from nine until eleven"}},
+    {"id": "q.where", "asks": "Where is the wages box now?", "answer": "in the wash-house copper", "others": ["in Thrale's room", "in the coal-hole"], "gate": 3, "requires": ["q.who"], "needs": [["c.thrale_yard", "c.cobweb", "c.copper"]], "rules_out": {"in Thrale's room": "c.thrale_yard: his landlady looked, and he took nothing to his room", "in the coal-hole": "c.cobweb: a cobweb whole across its hatch"}}
+  ],
+  "clues": [
+    {"id": "c.window", "source": "Hester Vane, in the counting-house", "says": "The window's four bars were sound and the dust unbroken along its sill.", "facts": ["f.window_sound"]},
+    {"id": "c.locks", "source": "Hester Vane, in the counting-house", "says": "The locks of the door and the press were whole: opened with their keys.", "facts": ["f.locks_whole"]},
+    {"id": "c.aldous_keys", "source": "Mr. Aldous, in the counting-house", "says": "There are two sets of keys; his own never left his watch-chain, and the second hangs in the gate lodge.", "facts": ["f.aldous_keys", "f.second_keys"]},
+    {"id": "c.keys", "source": "Tobias Wren, at the gate lodge", "says": "The second keys were off their nail at nine on Friday night and hung there again at ten.", "facts": ["f.keys_gone", "f.keys_back"]},
+    {"id": "c.three", "source": "Tobias Wren, at the gate lodge", "says": "From eight till nine only Crabb, Parrow and Thrale were in the lodge, and nobody else all evening; Thrale lodges with Mrs. Dace.", "facts": ["f.three", "f.thrale_lodges"]},
+    {"id": "c.crabb", "source": "Job Harle, at the engine-house", "says": "Crabb stood at the boiler from half past eight until eleven.", "facts": ["f.crabb_boiler"]},
+    {"id": "c.parrow", "source": "Mrs. Orme, at the Wheatsheaf", "says": "Parrow sat in her taproom from nine until eleven.", "facts": ["f.parrow_inn"]},
+    {"id": "c.letter", "source": "Mrs. Dace, at her door", "says": "She was at the market until ten and came home to a letter from her son, alive at Bristol, signed by a name only the two of them know.", "facts": ["f.dace_market", "f.dace_home", "f.letter", "f.will_alive", "f.signed"]},
+    {"id": "c.thrale_yard", "source": "Mrs. Dace, at the market", "says": "Told what her letter says before she has read it, she believes; Thrale came into her yard at ten on Friday night with something heavy, and took nothing to his room.", "facts": ["f.dace_believes", "f.thrale_yard", "f.not_room"]},
+    {"id": "c.cobweb", "source": "Hester Vane, in Mrs. Dace's yard", "says": "The hatch of the coal-hole had a cobweb whole across it.", "facts": ["f.cobweb"]},
+    {"id": "c.copper", "source": "Hester Vane, in Mrs. Dace's yard", "says": "The wages box stood in the wash-house copper, under a lid tied down with new string.", "facts": ["f.box_copper"]}
+  ]
+}

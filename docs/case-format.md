@@ -178,7 +178,37 @@ in a visit's file on an earlier day is marked "day N" on the timeline, and its d
 undone, as reading cannot. In the true path: `{do: "visit", file, day?}` (`day`: made on that day, where a visit is
 made again) and `{do: "day", n}` (day n begins); the hints give these in the path's order. The shape follows an
 Action Nodes node of Archipelago-CC (a time cost, alternative sets of prior actions, once a day), so that a case can
-later be given to that substrate; windows of time are not in it yet.
+later be given to that substrate.
+
+**The present, typed** (since 2026-12-02; `engine/present.js`; `docs/authored-stories.md`, findings 175 to 177). For a
+story of loops, whose rules are finding 175's. All of it is optional, and a case without it plays as before.
+- `delivery.span`: what the case calls one run of its day (default `day`; a story of loops says `loop`): the word of
+  the day's box, the marks and the tabs.
+- `delivery.clock`: time ids, one more than the day has units: unit u runs from `clock[u]` to `clock[u + 1]`. They are
+  ordinary times of `times.json` (each dated by the story, so the main story names every hour of the day).
+- `visit.act: {at: <place>, with?: [<person>, ...], of?: <who goes; default the first narrator>}`: what the visit is.
+  From it and the clock the page has an entry for where the goer was ("walk") and one for each person found there
+  ("met"), for every unit the visit could begin at; their ids are `walk:<file>@<unit>` and
+  `met:<file>:<person>@<unit>`, their account the goer's own eyes. A walk entry holds in the loop the visit was made
+  in at that unit; a met entry from the first loop it was seen in, in every later one (nobody but the goer does
+  otherwise from one loop to the next). They carry no quote: the row says "you · loop 2" or "seen · loop 1", and the
+  detail names the visit. A name on them shows as any name does, once the story has used it: so the paper that
+  must be read before a visit is offered should name its place and its people.
+- `visit.window: {from?, to?, fact?}`: the visit can begin only from `from` and before `to` (times of the clock).
+  `fact` names the entry the window follows from (somebody's whereabouts, a thing that happens): its own time gives
+  what `from` and `to` leave out, so the case says it once. Before the window opens the visit waits, and the wait
+  is spent with it; once it has shut the visit says "too late". The validator: the clock's times in order, a place
+  and people in `act`, a window that leaves a unit to begin at, and nobody found at two places (unless one is within
+  the other, or the two visits' hours cannot meet).
+- The loops kept for viewing: a row of tabs above the timeline, one for each loop in which a visit was made for the
+  first time and one for the present loop. The present loop's tab is everything known. An earlier loop's shows what
+  was known by its end and where the goer went in it; choosing it changes only what is drawn (the evidence, the
+  marks and the moves are the present's).
+- The loop each observation was first to hand in (the last of what it comes from learned; a question it rests on:
+  when that was solved, which a solved question now keeps, `solved[q].loop`): a mark on the observation where the
+  question lists what is shown, and `window.__loops.observations()` for the checks.
+- "All the evidence in one loop" needs nothing new: a closing visit whose `after` names the visits of the evidence.
+- In an Archipelago no entry of the present holds yet: the host does not say when each visit was made.
 
 **Played in an Archipelago** (the page's half, since 2026-11-24; `ui/bridge.js`). A case whose papers are earned can
 be played in a frame of the Archipelago-CC web client, which gives the page `?iframeId=<id>` (and `hostOrigin`), or in
@@ -271,7 +301,11 @@ sent as for any case. `mystery:state` may carry `loop` (the host's loop, from 1)
 of the day it came on, for the "day N" mark. The case's name and version come from `<case>/visits.json`, the export
 of `node scripts/export-visits.mjs <dir>`: `{story, case, version, unit, day, visits: [{id, label, cost, after, needs,
 paper}], questions: [{id, ways}], goal: {question, papers, ways}}`, a hash of the rest as its version, held to the case
-by a test. `ways` are a question's alternative ways to its answer, `[{papers, requires}]`: the papers a way needs held
+by a test. A case with a typed present (above) has more, and only such a case, so that the others' versions stand:
+each visit's `act: {of, at, with}` and `window: {from, to, fact}` (units of the day: it can begin at u when from <= u
+< to; going early waits), `span`, `clock: [{id, label}]` (the named time each unit begins at), `entities: [{id, kind,
+name}]` (those the acts name) and `observations: [{id, q, essential, papers, requires}]` (the papers an observation's
+entries are told in and the questions it rests on, so that a host can say in which loop it was first to hand). `ways` are a question's alternative ways to its answer, `[{papers, requires}]`: the papers a way needs held
 and the questions it needs solved first, by the case's own logic (`engine/delivery.js` `caseLogic`); `goal.papers` is
 the earlier, flat form of the goal's, kept for a host that reads it. The goal is the question the case's `structure.json` names
 (`goal`), else the first the story answers. A question that rests on another has an essential observation

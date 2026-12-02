@@ -1,0 +1,108 @@
+// The present of a case with visits, typed (docs/case-format.md, "The present, typed"; docs/authored-stories.md,
+// finding 177). A visit may say what it is (`visit.act: {at: <place>, with?: [<person>, ...], of?: <who goes>}`), and
+// the case names the times of the day's units (`delivery.clock`: time ids, one more than the day has units, so unit u
+// runs from `clock[u]` to `clock[u + 1]`). From the two come timeline entries: where the one who goes was ("walk"),
+// and where the people met were, as that one saw them ("met"). They are worked out for every unit a visit could start
+// at; which of them hold is the page's to say, from the record of each loop (`loopActions`).
+const list = (x) => (x == null ? [] : Array.isArray(x) ? x : [x]);
+
+export const WALK_ACCOUNT = 'acct.present';
+
+/** The case's clock (time ids, day + 1 of them), or null when it names none. */
+export const clockOf = (header) => (Array.isArray(header.delivery?.clock) ? header.delivery.clock : null);
+
+/** The visits that say what they are: [{file, cost, from, of, at, with}]. `of` defaults to the first narrator. */
+export function typedVisits(header) {
+    const who = header.narrators?.[0]?.id ?? null;
+    return (header.files ?? []).filter((f) => f.visit?.act).map((f) => ({ file: f.id, cost: f.visit.cost ?? 1, from: f.delivered ?? 1, of: f.visit.act.of ?? who, at: f.visit.act.at, with: list(f.visit.act.with) }));
+}
+
+/**
+ * When each visit can begin, in units of the day: Map file → `{from, to, fact}` (a visit may begin at unit u when
+ * from <= u < to; one with no window: the whole day). A window is `visit.window: {from?, to?, fact?}`, `from` and `to`
+ * times of the clock; `fact` names the entry it follows from (somebody's whereabouts, a thing that happens), whose
+ * own time gives what `from` and `to` leave out. Going early waits, and the wait is spent.
+ */
+export function visitWindows(header, facts = []) {
+    const clock = clockOf(header) ?? [], day = Number(header.delivery?.day) || 0, byId = new Map(facts.map((f) => [f.id, f]));
+    const unit = (t, dflt) => { const i = t == null ? -1 : clock.indexOf(t); return i < 0 ? dflt : i; };
+    return new Map((header.files ?? []).filter((f) => f.visit).map((f) => {
+        const w = f.visit.window ?? {}, t = byId.get(w.fact)?.time ?? {};
+        return [f.id, { from: unit(w.from ?? t.from ?? t.at, 0), to: unit(w.to ?? t.to, day), fact: w.fact ?? null }];
+    }));
+}
+
+export const walkId = (file, u) => `walk:${file}@${u}`;
+export const metId = (file, person, u) => `met:${file}:${person}@${u}`;
+
+/**
+ * The entries of the present and the account they are told in (the goer's own eyes): `{facts, accounts}`, both empty
+ * when the case names no clock or no visit says what it is. Each fact: `{id, of, attr: 'location', value, time: {from,
+ * to}, para (the paragraph of the main story from which the visit is offered), present: {kind: 'walk' | 'met', visit, at}}`.
+ */
+export function presentEntries(header, caseFacts = []) {
+    const clock = clockOf(header), day = Number(header.delivery?.day) || 0, visits = typedVisits(header), windows = visitWindows(header, caseFacts);
+    if (!clock || !visits.length) return { facts: [], accounts: [] };
+    const facts = [], by = new Map();
+    for (const v of visits) for (let u = windows.get(v.file).from; u + v.cost <= day && u < windows.get(v.file).to; u++) {
+        const time = { from: clock[u], to: clock[u + v.cost] }, para = v.from;
+        const add = (f) => { facts.push(f); by.set(v.of, [...(by.get(v.of) ?? []), f.id]); };
+        add({ id: walkId(v.file, u), of: v.of, attr: 'location', value: v.at, time, para, present: { kind: 'walk', visit: v.file, at: u } });
+        for (const p of v.with) add({ id: metId(v.file, p, u), of: p, attr: 'location', value: v.at, time, para, present: { kind: 'met', visit: v.file, at: u } });
+    }
+    const accounts = [...by].map(([who, ids], i) => ({ id: i ? `${WALK_ACCOUNT}.${who}` : WALK_ACCOUNT, label: 'Where I went, and whom I found there', origin: who, how: 'saw', facts: ids }));
+    return { facts, accounts };
+}
+
+/**
+ * A loop's visits with the unit each began at: `[{visit, at}]`, from the visits in the order made, what each takes
+ * and the unit each can begin from (`fromOf`; going early waits). Each begins when the one before it ends, or when
+ * its window opens.
+ */
+export function loopActions(made, costOf, fromOf = () => 0) {
+    let u = 0;
+    return list(made).map((id) => { const a = { visit: id, at: Math.max(u, fromOf(id)) }; u = a.at + costOf(id); return a; });
+}
+
+/**
+ * What is wrong with a case's typed present (for the validator): messages. `entities`: Map id → entity; `times`: the
+ * time ids in order (`lt(a, b)`).
+ */
+export function presentErrors(header, entityById, timeById, lt, facts = []) {
+    const out = [], clock = clockOf(header), day = Number(header.delivery?.day) || 0, visits = typedVisits(header), windows = visitWindows(header, facts);
+    const factIds = new Set(facts.map((f) => f.id));
+    for (const f of (header.files ?? []).filter((x) => x.visit?.window)) {
+        const w = f.visit.window, got = windows.get(f.id), cost = f.visit.cost ?? 1;
+        if (!clock) { out.push(`visit ${f.id}: a window, and the case names no \`delivery.clock\``); continue; }
+        for (const k of ['from', 'to']) if (w[k] != null && !clock.includes(w[k])) out.push(`visit ${f.id}: window.${k}: ${w[k]} is no time of the clock`);
+        if (w.fact != null && !factIds.has(w.fact)) out.push(`visit ${f.id}: window.fact: no fact ${w.fact}`);
+        if (!(got.from < got.to) || got.from + cost > day) out.push(`visit ${f.id}: its window leaves no unit it can begin at`);
+    }
+    if (header.delivery?.clock != null && !clock) out.push('delivery.clock: a list of time ids');
+    if (clock) {
+        if (clock.length !== day + 1) out.push(`delivery.clock: ${clock.length} times for a day of ${day} (one more than its units)`);
+        clock.forEach((t, i) => {
+            if (!timeById.has(t)) out.push(`delivery.clock: no time ${t}`);
+            else if (i && timeById.has(clock[i - 1]) && !lt(clock[i - 1], t)) out.push(`delivery.clock: ${t} is not after ${clock[i - 1]}`);
+        });
+    }
+    if (visits.length && !clock) out.push('a visit says what it is (`act`), and the case names no `delivery.clock` to date it by');
+    const where = new Map();
+    // One place within the other (a yard of a house) is one place to be found at.
+    const up = (id) => { const out = []; for (let x = id; x != null && !out.includes(x); x = entityById.get(x)?.within) out.push(x); return out; };
+    const nested = (a, b) => up(a).includes(b) || up(b).includes(a);
+    for (const v of visits) {
+        if (!entityById.has(v.of)) out.push(`visit ${v.file}: act.of: no entity ${v.of}`);
+        if (entityById.get(v.at)?.kind !== 'place') out.push(`visit ${v.file}: act.at: ${v.at} is no place`);
+        for (const p of v.with) {
+            if (entityById.get(p)?.kind !== 'person') out.push(`visit ${v.file}: act.with: ${p} is no person`);
+            // Nobody but the goer acts differently from loop to loop, and a visit can be made at any hour: so one
+            // found at two places would be at both at once.
+            // (Where the two visits' hours cannot meet, by their windows, they can.)
+            const span = { from: windows.get(v.file).from, to: Math.min(day, windows.get(v.file).to - 1 + v.cost) };
+            for (const o of where.get(p) ?? []) if (!nested(o.at, v.at) && o.from < span.to && span.from < o.to) out.push(`visit ${v.file}: ${p} is found at ${v.at} and, by visit ${o.file} at hours that can meet, at ${o.at}`);
+            where.set(p, [...(where.get(p) ?? []), { file: v.file, at: v.at, ...span }]);
+        }
+    }
+    return out;
+}

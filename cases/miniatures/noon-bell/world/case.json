@@ -1,0 +1,21 @@
+{
+  "id": "noon_bell",
+  "title": "The Noon Bell",
+  "author": "written for this project (a time loop by the rules of finding 175: an offer with its goal, a typed present, windows, and a closing visit that needs the morning's evidence)",
+  "story": "../story.txt",
+  "delivery": {"day": 4, "unit": "hour", "span": "loop", "clock": ["t.sat_eight", "t.sat_nine", "t.sat_ten", "t.sat_eleven", "t.sat_noon"]},
+  "files": [
+    {"id": "counting", "title": "The counting-house", "short": "Counting-house", "text": "../files/counting.txt", "delivered": 2, "visit": {"label": "Look over the counting-house", "cost": 1, "act": {"at": "counting_house"}}},
+    {"id": "lodge", "title": "The gate lodge", "short": "Lodge", "text": "../files/lodge.txt", "delivered": 2, "visit": {"label": "Ask Tobias Wren at the gate lodge about the second keys", "cost": 1, "act": {"at": "lodge", "with": ["wren"]}, "needs": {"read": ["counting"]}, "window": {"fact": "f.wren_lodge"}}},
+    {"id": "engine", "title": "The engine-house", "short": "Engine-house", "text": "../files/engine.txt", "delivered": 2, "visit": {"label": "Ask Job Harle at the engine-house", "cost": 1, "act": {"at": "engine_house", "with": ["harle"]}, "needs": {"read": ["lodge"]}}},
+    {"id": "wheatsheaf", "title": "The Wheatsheaf", "short": "Wheatsheaf", "text": "../files/wheatsheaf.txt", "delivered": 2, "visit": {"label": "Ask Mrs. Orme at the Wheatsheaf", "cost": 1, "act": {"at": "wheatsheaf", "with": ["orme"]}, "needs": {"read": ["lodge"]}}},
+    {"id": "dace", "title": "Mrs. Dace's door", "short": "Mrs. Dace", "text": "../files/dace.txt", "delivered": 2, "visit": {"label": "Call on Mrs. Dace, Thrale's landlady, in Tanner's Row", "cost": 1, "act": {"at": "dace_house", "with": ["dace"]}, "needs": {"solved": ["q.who"]}, "window": {"fact": "f.dace_home"}}},
+    {"id": "market", "title": "The market", "short": "Market", "text": "../files/market.txt", "delivered": 2, "visit": {"label": "Find Mrs. Dace at the market, and tell her what waits on her mat", "cost": 1, "act": {"at": "market", "with": ["dace"]}, "needs": {"read": ["dace"]}, "window": {"fact": "f.dace_market"}}},
+    {"id": "yard", "title": "Mrs. Dace's yard", "short": "Yard", "text": "../files/yard.txt", "delivered": 2, "visit": {"label": "Bring Mr. Aldous to Mrs. Dace's yard", "cost": 1, "act": {"at": "dace_yard", "with": ["aldous", "dace"]}, "after": [["lodge", "market"]], "needs": {"read": ["market"]}, "window": {"fact": "f.dace_home"}}}
+  ],
+  "narrators": [
+    {"id": "vane", "name": "Hester Vane", "kind": "first-person"}
+  ],
+  "subtitle": "Hester Vane's timeline",
+  "source": {"written": "2026-12-02", "word_count": 1200}
+}

@@ -286,7 +286,10 @@ async function play(m) {
             if (BRIDGE) {
                 await ev(m.do === 'visit' ? `window.__stub.give(${J(m.file)})` : `window.__stub.loop(${m.n})`);
                 await sleep(150);
-                if (!made(m, await save())) return fail(m, 'the page did not take it from the host');
+                // (A visit made again in a later loop: its paper is held already, and the host does not yet say when a
+                // visit is made, so there is nothing for the page to take.)
+                const again = m.do === 'visit' && (await save()).visits?.first?.[m.file] != null && (await save()).visits.first[m.file] < (await save()).visits.day;
+                if (!again && !made(m, await save())) return fail(m, 'the page did not take it from the host');
                 break;
             }
         case 'way': case 'got': case 'route': case 'link': {

@@ -301,3 +301,7 @@ body.link-only-new #timeline .event.link-done { display: none; }
 /* In an Archipelago, away from the office of the case (the lock): the moves are greyed, the reading is not. */
 #ap-lock { position: sticky; top: 0; z-index: 30; margin: 0; padding: 5px 12px; background: var(--chip); border-bottom: 2px solid var(--accent); font-family: var(--sans); }
 body.ap-locked :is([data-link-entry], [data-linking], [data-left-linking], [data-move-s], [data-move-a], [data-move-m], [data-move-c], [data-move-b], [data-hold], [data-unhold], [data-drop], [data-withdraw], [data-way], [data-way-clear], [data-got], [data-route-add], [data-route-back], [data-mark-q], [data-set-trust], [data-agree], [data-stop], [data-compare], [data-account], #undo, .link-trust, .narration-trust, .person-trust, .story-tab.shut) { opacity: 0.45; cursor: not-allowed; }
+/* The loops, each with its own timeline (finding 177): a row of tabs above the timeline. */
+.loop-tabs { font-family: var(--sans); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; margin: 0 0 8px; }
+.loop-tabs button { font-size: 0.85em; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px 6px 0 0; background: none; color: inherit; cursor: pointer; }
+.loop-tabs button.on { font-weight: 600; border-bottom-color: transparent; background: var(--panel, rgba(127, 127, 127, 0.12)); }

@@ -14,6 +14,8 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { caseLogic } from '../engine/delivery.js';
+import { parseRef } from '../engine/refs.js';
+import { clockOf, typedVisits, visitWindows } from '../engine/present.js';
 
 const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
 /** A question's ways to its answer, each the papers held and the questions solved first: the logic's own where two ways rest on different questions, else each set of papers with what the question requires. */
@@ -35,12 +37,34 @@ export function exportVisits(dir) {
         questions: logic.questions.map((q) => ({ id: q.id, ways: waysOf(q) })),
         goal: { question: goal.id, papers: logic.questions.find((q) => q.id === goal.id).sets.map((s) => [...s].sort()), ways: waysOf(logic.questions.find((q) => q.id === goal.id)) },
     };
+    // The present, typed (engine/present.js; finding 177), for a case that has it (so that the export, and the version,
+    // of a case without it is what it was): what the case calls one run of the day, the named time each unit begins at
+    // (one more than the day's units: unit u runs from `clock[u]` to `clock[u + 1]`), each visit's `act` (who goes, to
+    // what place, whom they find there), the entities those name, and each observation with the papers its entries are
+    // told in and the questions it rests on (so that a host can say in which loop it was first all to hand).
+    const typed = typedVisits(header), clock = clockOf(header);
+    if (typed.length && clock) {
+        const times = new Map(R('times.json').times.map((t) => [t.id, t])), entities = new Map(R('entities.json').entities.map((e) => [e.id, e]));
+        const facts = new Map(R('facts.json').facts.map((f) => [f.id, f])), visitIds = new Set(files.map((f) => f.id));
+        const paperOf = (id) => { const r = parseRef(facts.get(id)?.given_at ?? facts.get(id)?.para); return r && visitIds.has(r.story) ? r.story : null; };
+        body.span = header.delivery.span ?? 'day';
+        body.clock = clock.map((id) => ({ id, label: times.get(id)?.label ?? id }));
+        // `window`: the units a visit can begin at (from <= u < to), and the entry it follows from; going early waits.
+        const windows = visitWindows(header, [...facts.values()]);
+        for (const v of body.visits) { const t = typed.find((x) => x.file === v.id); if (t) v.act = { of: t.of, at: t.at, with: t.with }; const w = windows.get(v.id); if (header.files.find((f) => f.id === v.id).visit.window) v.window = w; }
+        body.entities = [...new Set(typed.flatMap((t) => [t.of, t.at, ...t.with]))].map((id) => ({ id, kind: entities.get(id)?.kind ?? null, name: entities.get(id)?.name ?? id }));
+        body.observations = R('observations.json').observations.map((o) => ({
+            id: o.id, q: o.q, essential: !!o.essential,
+            papers: [...new Set(o.from.flatMap((e) => (typeof e === 'string' ? [e] : Array.isArray(e?.any) ? e.any : [])).map(paperOf).filter(Boolean))].sort(),
+            requires: o.from.filter((e) => e?.solved).map((e) => e.solved).sort(),
+        }));
+    }
     const version = crypto.createHash('sha256').update(JSON.stringify(body)).digest('hex').slice(0, 12);
     const { story, case: c, ...rest } = body;
     return { story, case: c, version, ...rest };
 }
 /** The file as it is kept: a visit a line. */
-export const format = (d) => `{\n  "story": ${JSON.stringify(d.story)}, "case": ${JSON.stringify(d.case)}, "version": ${JSON.stringify(d.version)},\n  "unit": ${JSON.stringify(d.unit)}, "day": ${d.day},\n  "visits": [\n${d.visits.map((v) => `    ${JSON.stringify(v)}`).join(',\n')}\n  ],\n  "questions": [\n${d.questions.map((q) => `    ${JSON.stringify(q)}`).join(',\n')}\n  ],\n  "goal": ${JSON.stringify(d.goal)}\n}\n`;
+export const format = (d) => `{\n  "story": ${JSON.stringify(d.story)}, "case": ${JSON.stringify(d.case)}, "version": ${JSON.stringify(d.version)},\n  "unit": ${JSON.stringify(d.unit)}, "day": ${d.day},\n  "visits": [\n${d.visits.map((v) => `    ${JSON.stringify(v)}`).join(',\n')}\n  ],\n  "questions": [\n${d.questions.map((q) => `    ${JSON.stringify(q)}`).join(',\n')}\n  ],\n  "goal": ${JSON.stringify(d.goal)}${d.clock ? `,\n  "span": ${JSON.stringify(d.span)},\n  "clock": ${JSON.stringify(d.clock)},\n  "entities": [\n${d.entities.map((e) => `    ${JSON.stringify(e)}`).join(',\n')}\n  ],\n  "observations": [\n${d.observations.map((o) => `    ${JSON.stringify(o)}`).join(',\n')}\n  ]` : ''}\n}\n`;
 
 if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) {
     const check = process.argv.includes('--check'), dir = process.argv.slice(2).find((a) => !a.startsWith('--'));
