@@ -3130,6 +3130,33 @@ script that found each fact's paragraph from its quote; the data files are the s
     - *Open:* whether the next step is new versions of the two cases or a new case, and how such a case is
       tuned so that its evidence fits one loop under the host.
 
+176. **What Action Nodes and this game share: typed data for the timeline (2026-12-02; the user's rulings, the
+    discussion begun).**
+    - *What each side holds today.* A case has typed data about the past (entities, named times in order, facts
+      "of / attribute / value / time" with a quote, accounts by who said them); its visits carry a label, a
+      cost, `after` and `needs`, nothing typed. An Action Nodes graph made from a case (read: `before-the-poll.json`
+      on that side's branch `an-myst6`) has nodes with a name, a time cost, a limit a loop, `after` and
+      `requires`, a clock (a start and minutes a unit), the papers as items and a `mystery` block of paper and
+      question ids: no entities, places or facts. So only structure crosses today, and nothing typed.
+    - *The user's rulings.* (1) The case is the source of the typed data: the export grows, the graph is made
+      from it, the runtime sends back what was done. (2) "I want as much of the data as possible to be typed in
+      a way that can be shown on the timeline": the looper's own actions "and anything else they are aware of".
+      How the player learns of an entry and whether each source along the chain is trusted is this engine's,
+      as it is already. (3) The timeline of an earlier loop is to be viewable: "a tabbed interface, where the
+      player can view the timelines of past loops by selecting its tab"; perhaps something other than tabs, and
+      some way to trim when the loops are many, building on the record of the loops where something new
+      happened (finding 136). (4) Mystery-backed worlds first; perhaps wider later. (5) A new case is to be
+      written to the rules of finding 175.
+    - *What is to be shared, as agreed in outline:* each action as a typed entry (who, where, with whom); the
+      loop's record of actions with their times; an action's window from a typed fact of somebody's
+      whereabouts; what an action gives, by observation and not only by paper; a fact known as what an action
+      requires ("tell him what he has not told you yet").
+    - *Gaps named:* the page orders named times and Action Nodes counts units on a clock, so the present needs
+      times both can name; the timeline has no way yet to show the same hours of several loops.
+    - *The one-loop rule needs no new machinery:* `after` means "made earlier the same loop" on both sides, so a
+      closing visit ("lay it before him") whose `after` is the visits of the evidence keeps the rule, also on
+      this page played alone.
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,
