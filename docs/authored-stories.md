@@ -3118,9 +3118,17 @@ script that found each fact's paragraph from its quote; the data files are the s
       four hours of a day of three (inn, office, watchman). Before the Poll's three questions each need one
       paper of their own, so each fits a day; the three together (press-room, yard, lamplighter) cost four
       hours, so it fails too if the whole chain must be shown in one loop. (c) There is no giving up and no count of loops at the end; the page does show the day's number.
-    - *Open, for the user:* how the page should hold "all the evidence in one loop"; how a day of 24 hours and a
-      short budget go together; whether the two cases are rewritten (The Same Monday's export is pinned by a
-      preset in Archipelago-CC) or left as written before the rules; giving up and the end's count.
+    - *The user's further rulings, the same day.* (1) The loop need not be 24 hours: "We can change the length
+      of the loops to fit the story." So the three hours of the two cases break no rule. (2) The two cases stay
+      as they are; a new version of them that follows the rules, or an entirely new case, is to be made. (3)
+      Giving up is not a mechanic of the game: "The player can give up just by not playing any more." No
+      control and no count are owed for it. (4) Which things have been done in the present loop is for the
+      Action Nodes code to keep, not this page. So "all the evidence in one loop" is held by the host: this
+      page goes on keeping everything read on every day. (5) To be discussed soon, at the user's word: what
+      data Action Nodes and this game share. The user would like Action Nodes to use typed data in a form that
+      could be put on this game's timeline.
+    - *Open:* whether the next step is new versions of the two cases or a new case, and how such a case is
+      tuned so that its evidence fits one loop under the host.
 
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
