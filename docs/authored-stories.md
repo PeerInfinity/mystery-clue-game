@@ -3207,6 +3207,10 @@ script that found each fact's paragraph from its quote; the data files are the s
       made: the page now takes `record: [{loop, actions: [{visit, at}]}]` in the host's state (the same
       day; checked against the stand-in host), and the Action Nodes side has still to send it. The page does not hold the looper to "what has not happened yet" beyond what the windows do.
       A visit's label may name a place before any paper has; the entry then says "a place" until one does.
+    - *The user, the same day:* "I will eventually want to support reasoning from the new timeline entries."
+      Today they are shown and conclude nothing. The first uses in view: a whereabouts seen in the present as
+      an alibi, and what the looper could have seen from where they were. Both need the tellings and the
+      things seen on a visit dated at the hour of the visit, per loop, which is the next step proposed.
 
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
