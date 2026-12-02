@@ -348,14 +348,16 @@ function endDay() {
 // (`delivery.span`, default "day"). The record of each loop: its visits with the unit each began at.
 let loopsMemo = null;
 const loops = () => { if (loopsMemo?.log !== state.visits.log) loopsMemo = { log: state.visits.log, v: state.visits.log.map((ids) => loopActions(ids, (id) => fileById.get(id)?.visit?.cost ?? 1, (id) => WINDOWS.get(id)?.from ?? 0)) }; return loopsMemo.v; };
-/** The loops (from 1) in which an entry of the present held: that visit, begun at that unit. (In an Archipelago the day is played by the host, which does not yet say when each visit was made: none hold.) */
-const heldIn = (f) => (ap ? [] : loops()).flatMap((acts, i) => (acts.some((a) => a.visit === f.present.visit && a.at === f.present.at) ? [i + 1] : []));
+/** The record of the loops: `[{loop, actions: [{visit, at}]}]`. Playing alone it is the page's own; in an Archipelago the day is played by the host, and the record is what its states say (`record`; none until it says). */
+const loopRecord = () => (ap ? state.visits.record ?? [] : loops().map((actions, i) => ({ loop: i + 1, actions })));
+/** The loops (from 1) in which an entry of the present held: that visit, begun at that unit. */
+const heldIn = (f) => loopRecord().filter((r) => r.actions.some((a) => a.visit === f.present.visit && a.at === f.present.at)).map((r) => r.loop).sort((a, b) => a - b);
 /** An entry of the present holds: where the narrator went, in this loop; whom they found, once seen in any loop (nobody else changes). */
 const presentHolds = (f) => { const ds = heldIn(f); return f.present.kind === 'walk' ? ds.includes(state.visits.day) : ds.length > 0; };
 /** The loop an entry was first learned in: an entry of the present when it first held, a visit's when the visit was first made, any other the first. */
 const learnedIn = (f) => { if (f.present) return heldIn(f)[0] ?? null; const r = parseRef(givenAt(f)); return (r && fileById.get(r.story)?.visit ? visitedOn(r.story) : null) ?? 1; };
 /** The loops kept for viewing: those where a visit was made for the first time, and the present one. */
-const keptLoops = () => { const d = state.visits.day; return [...new Set([...Object.values(state.visits.first).filter((x) => x < d), d])].sort((a, b) => a - b); };
+const keptLoops = () => { const d = state.visits.day; return [...new Set([...Object.values(state.visits.first), ...(ap ? loopRecord().filter((r) => r.actions.length).map((r) => r.loop) : [])].filter((x) => x < d).concat(d))].sort((a, b) => a - b); };
 /** The loop whose timeline is in view (not saved: the present one, unless an earlier one is chosen). */
 let loopTab = null;
 const tabLoop = () => (loopTab != null && loopTab < state.visits.day ? loopTab : state.visits.day);
@@ -380,7 +382,7 @@ function loopTabsHtml() {
 }
 /** The loop an observation was first to hand in: when the last of what it comes from was learned (a question it rests on: when that was solved). */
 const observationLoop = (o) => { const ls = o.from.flatMap((e) => (typeof e === 'string' ? [factById.get(e)] : list(e.any).map((x) => factById.get(x))).filter(Boolean).map(learnedIn)).concat(o.from.filter((e) => e?.solved).map((e) => state.solved[e.solved]?.loop ?? null)); return ls.length && ls.every((l) => l != null) ? Math.max(...ls) : null; };
-window.__loops = { kept: () => keptLoops(), tab: () => tabLoop(), actions: () => loops(), observations: () => Object.fromEntries((observations ?? []).map((o) => [o.id, observationLoop(o)])) };
+window.__loops = { kept: () => keptLoops(), tab: () => tabLoop(), actions: () => loops(), record: () => loopRecord(), observations: () => Object.fromEntries((observations ?? []).map((o) => [o.id, observationLoop(o)])) };
 /** The day an entry was learned on, when it came by a visit of an earlier day than today's (else null). */
 const earlierDay = (f) => { const r = parseRef(givenAt(f)), d = r && fileById.get(r.story)?.visit ? visitedOn(r.story) : null; return d != null && d < state.visits.day ? { day: d, label: ap ? null : fileById.get(r.story).visit.label } : null; };
 const dayTag = (f) => { const e = VISITS.length && !f.present ? earlierDay(f) : null; return e ? ` <span class="day-tag" title="Learned on ${esc(SPAN)} ${e.day}${e.label ? `: ${esc(e.label)}` : ''}">${esc(SPAN)} ${e.day}</span>` : ''; };
@@ -3212,7 +3214,11 @@ if (ap) {
             const day = Number.isInteger(st.loop) && st.loop > 0 ? st.loop : state.visits.day, was = state.visits;
             const first = { ...was.first }, log = was.log.map((d) => [...d]); while (log.length < day) log.push([]);
             for (const id of ap.held) if (fileById.get(id)?.visit && first[id] == null) { first[id] = day; log[day - 1].push(id); }
-            if (day !== was.day || Object.keys(first).length !== Object.keys(was.first).length) { state.visits = { ...was, day, first, log }; save(); if (!r.fresh.length && !r.resend.length) render(); }
+            // `record` (a case with a typed present): the loops the host keeps, each with its visits and the unit each began at, the whole list every time.
+            const record = Array.isArray(st.record) ? st.record.filter((x) => Number.isInteger(x?.loop) && x.loop > 0 && Array.isArray(x.actions)).map((x) => ({ loop: x.loop, actions: x.actions.filter((a) => fileById.get(a?.visit)?.visit && Number.isInteger(a.at) && a.at >= 0).map((a) => ({ visit: a.visit, at: a.at })) })) : was.record;
+            const recorded = JSON.stringify(record ?? null) !== JSON.stringify(was.record ?? null);
+            if (day !== was.day) loopTab = null;
+            if (day !== was.day || recorded || Object.keys(first).length !== Object.keys(was.first).length) { state.visits = { ...was, day, first, log, ...(record ? { record } : {}) }; save(); if (!r.fresh.length && !r.resend.length) render(); }
         }
         for (const q of r.resend) ap.link.solved(q);
         for (const q of st.solved ?? []) ap.sent.add(q);

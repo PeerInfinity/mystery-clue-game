@@ -3203,9 +3203,9 @@ script that found each fact's paragraph from its quote; the data files are the s
     - *Still written by hand:* the story, the papers, the observations and the implications. No typed rule
       concludes anything here; the typed present is shown, and does not yet reason.
     - *Known limits.* A telling in a visit's paper is dated at the loop's first hour, not at the hour of the
-      visit. In an Archipelago no entry of the present holds, since the host does not say when a visit was
-      made: the record of each loop over the bridge is the next slice, with the format's message to the Action
-      Nodes side. The page does not hold the looper to "what has not happened yet" beyond what the windows do.
+      visit. In an Archipelago the entries of the present hold only once the host says when each visit was
+      made: the page now takes `record: [{loop, actions: [{visit, at}]}]` in the host's state (the same
+      day; checked against the stand-in host), and the Action Nodes side has still to send it. The page does not hold the looper to "what has not happened yet" beyond what the windows do.
       A visit's label may name a place before any paper has; the entry then says "a place" until one does.
 
 ### On whether a miniature is any fun (experiment 2, before the user has played)
