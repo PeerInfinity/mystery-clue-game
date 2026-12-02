@@ -111,6 +111,8 @@ const errors = [...errors0, ...actionErrors, ...fileErrors];
 const err = (id, msg) => errors.push(`${id}: ${msg}`);
 const timeIds = new Set(times.map((t) => t.id));
 const factById = new Map(facts.map((f) => [f.id, f]));
+// Entries made from a visit that an observation rests on (engine/present.js) can be named as the written ones are.
+for (const f of world.present ?? []) factById.set(f.id, f);
 const qById = new Map(questions.map((q) => [q.id, q]));
 
 // Labels by paragraph (engine/shown.js): `labels` on a time point, a question or an account, `names` on an entity.

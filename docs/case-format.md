@@ -844,6 +844,20 @@ that follows from others, shown by itself the moment they all are.
   A role of a question's typed entry may wait on another question's answer: `"via": {"thing": <door>, "if":
   {"q": <question>, "pick": <answer>}}`. It is there once that question is solved so, and a table rule that
   rests on it has `{solved: <question>}` among its premises.
+- **A key borrowed and put back** (2026-12-02; finding 180). A key that lies at a place is typed on the entries of
+  its own whereabouts: `of: <the key>`, `attr: "location"`, `value: <place>`, `key: <the lock>`, each at a time
+  point. Where the deed needs a key of that lock and the key is there, then gone (`neg`), then there again within
+  the deed's window, the table rules out an answer who was elsewhere while it was taken or while it was put back
+  (`t.borrowed.<n>`, likely), and a true statement that nobody but people among the answers (or a narrator, or
+  the one whose statement it is) was at that place while it was taken rules "something else" out
+  (`t.closed.<question>.borrowed`, likely). Each entry must be what an observation of the question comes from.
+- **A state seen is the answer** (2026-12-02; finding 180). Where the right answer's typed form (`asserts`) is one
+  state and a true entry under an observation of the question says that state of the same subject (for a
+  whereabouts, a place within the answer's place too), the table concludes the answer (`t.so.<observation>`):
+  certain where the entry holds through the answer's whole stretch, likely for part of it.
+- **An observation from an entry made from a visit** (2026-12-02; finding 180). `from` may name an entry of the
+  typed present by its id (`met:<visit>:<person>@<unit>`, `walk:<visit>@<unit>`; "The present, typed"). Its paper
+  is the visit's.
 - **Could not have done it** (2026-11-23; finding 121). `cannot: [<act>]` on an entry of a person: the kinds
   of deed (acts of the table) they could not have done. Under a "who" question whose act is one of them, the
   suspect table marks means against, and the table rules that answer out (`t.cannot.<n>`).

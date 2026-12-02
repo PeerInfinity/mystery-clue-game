@@ -355,3 +355,46 @@ test('the key in one hand throughout rules the others out as likely; a key lent,
     assert.deepEqual(held([has, f('f.lent', { of: 'b', attr: 'carrying', value: 'key', key: 'door', time: { at: 't2' } })]), [], 'somebody else had it too');
     assert.deepEqual(held([{ ...has, value: 'a key of the door' }]), [], 'a key that is no thing may be one of several');
 });
+
+test('a key borrowed and put back: an answer elsewhere while it was put back is ruled out as likely, and nobody else at its place closes the list', async () => {
+    const { tableRules } = await import('./implications.js');
+    const { setCaseActions } = await import('./actions.js');
+    setCaseActions({});
+    const t = (id, after) => ({ id, ...(after ? { after } : {}) });
+    const f = (id, x) => ({ id, para: 1, quote: 'x', ...x }), o = (id, ...from) => ({ id, q: 'q', from, says: id });
+    const base = {
+        times: [t('t0'), t('t1', 't0'), t('t2', 't1'), t('t3', 't2'), t('t4', 't3')], joins: {}, moves: [], narrators: [{ id: 'n' }],
+        accounts: [{ id: 'acct.w', origin: 'w', how: 'saw', facts: ['f.none'] }],
+        entities: [{ id: 'n', kind: 'person' }, { id: 'a', kind: 'person' }, { id: 'b', kind: 'person' }, { id: 'w', kind: 'person' }, { id: 'room', kind: 'place' }, { id: 'lodge', kind: 'place' }, { id: 'inn', kind: 'place' }, { id: 'door', kind: 'object' }, { id: 'key', kind: 'object' }, { id: 'thing', kind: 'object' }],
+        questions: [{ id: 'q', label: 'Who?', entry: { of: '?', attr: 'action', act: 'take_locked', item: 'thing', where: 'room', via: 'door', time: { from: 't0', to: 't4' } }, possibilities: [{ value: 'something else', via: 'always' }, { value: 'a' }, { value: 'b' }], answer: 'a' }],
+    };
+    const key = (id, at, neg) => f(id, { of: 'key', attr: 'location', value: 'lodge', key: 'door', ...(neg ? { neg: true } : {}), time: { at } });
+    const there = key('f.there', 't1'), gone = key('f.gone', 't2', true), back = key('f.back', 't3');
+    const inn = f('f.inn', { of: 'b', attr: 'location', value: 'inn', time: { from: 't2', to: 't4' } });
+    const none = f('f.none', { of: '*', every: 'person', but: ['a', 'b', 'w'], attr: 'location', value: 'lodge', neg: true, time: { from: 't1', to: 't2' } });
+    const obs = [o('o.keys', 'f.there', 'f.gone', 'f.back'), o('o.inn', 'f.inn'), o('o.none', 'f.none')];
+    const got = (facts) => tableRules({ ...base, facts }, obs).filter((r) => /borrowed/.test(r.id)).map((r) => [r.id, r.rules_out, r.strength]);
+    assert.deepEqual(got([there, gone, back, inn, none]), [['t.borrowed.2', ['b'], 'likely'], ['t.closed.q.borrowed', ['something else'], 'likely']]);
+    assert.deepEqual(got([there, gone, back, { ...inn, time: { from: 't3', to: 't4' } }]), [], 'elsewhere for part of the stretch only');
+    assert.deepEqual(got([there, back, inn, none]), [], 'a key never seen gone was not borrowed');
+    assert.deepEqual(got([there, gone, back, { ...none, but: ['a', 'b', 'w', 'n', 'x'] }]), [], 'one it excepts is no answer, narrator or teller');
+    assert.deepEqual(got([gone, back, none]), [], 'when it was taken is not known: the list stays open');
+});
+
+test('a state seen is the answer that says it: certain through the whole stretch, likely for part of it', async () => {
+    const { tableRules } = await import('./implications.js');
+    const { setCaseActions } = await import('./actions.js');
+    setCaseActions({});
+    const t = (id, after) => ({ id, ...(after ? { after } : {}) });
+    const base = {
+        times: [t('t0'), t('t1', 't0'), t('t2', 't1')], joins: {}, moves: [], accounts: [], narrators: [{ id: 'n' }],
+        entities: [{ id: 'n', kind: 'person' }, { id: 'yard', kind: 'place' }, { id: 'shed', kind: 'place', within: 'yard' }, { id: 'room', kind: 'place' }, { id: 'box', kind: 'object' }],
+        questions: [{ id: 'q', label: 'Where?', possibilities: [{ value: 'something else', via: 'always' }, { value: 'in the yard', asserts: [{ of: 'box', attr: 'location', value: 'yard', time: { from: 't0', to: 't2' } }] }, { value: 'in the room', asserts: [{ of: 'box', attr: 'location', value: 'room', time: { from: 't0', to: 't2' } }] }], answer: 'in the yard' }],
+    };
+    const seen = (value, time, x = {}) => [{ id: 'f.seen', para: 1, quote: 'x', of: 'box', attr: 'location', value, time, ...x }];
+    const so = (facts) => tableRules({ ...base, facts }, [{ id: 'o.seen', q: 'q', from: ['f.seen'], says: 'seen' }]).filter((r) => r.id.startsWith('t.so')).map((r) => [r.concludes, r.strength ?? 'certain']);
+    assert.deepEqual(so(seen('yard', { from: 't0', to: 't2' })), [['in the yard', 'certain']]);
+    assert.deepEqual(so(seen('shed', { from: 't1', to: 't2' })), [['in the yard', 'likely']], 'a place within it, for part of the stretch');
+    assert.deepEqual(so(seen('room', { from: 't0', to: 't2' })), [], 'another place concludes nothing');
+    assert.deepEqual(so(seen('yard', { from: 't0', to: 't2' }, { truth: false })), [], 'a false statement concludes nothing');
+});

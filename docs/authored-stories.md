@@ -3268,6 +3268,44 @@ script that found each fact's paragraph from its quote; the data files are the s
       closed (how); an observation that rests on an entry made from a visit.
     - *Checked:* the tests, the validator and every page check on the case.
 
+180. **Three rules from typed data, and The Noon Bell typed with them (2026-12-02; the user agreed to the plan of
+    finding 179: the borrowed key, then observations from the entries of a visit, and "a state seen" certain
+    through the whole stretch and likely for part of it).** Spoilers.
+    - *A key borrowed and put back* (`t.borrowed.<n>`, `t.closed.<question>.borrowed`; `engine/implications.js`).
+      The deed needs a key of a lock (a typed act with `via`), and a key of it that lies at a place is seen
+      there, then gone, then there again, within the deed's window. A lying key is typed on the entries of its
+      own whereabouts (`key: <the lock>`, as on `carrying`). It was likely the key used, so the doer was at
+      that place while it was taken (between the first two sightings) and while it was put back (between the
+      last two): an answer elsewhere through either stretch is ruled out, and a true statement that nobody but
+      people among the answers was at the place while it was taken rules "something else" out. Likely only:
+      another key may have been used (the manager's own never left him, and he is no answer). The one whose
+      statement "nobody but these" is, is taken as accounted for, as the narrator is: the porter excepts
+      himself. This last is new and holds in this rule only.
+    - *What the case needed for it.* The porter now says the keys hung on their nail at eight (one sentence
+      added to his paper, one entry): before, nothing said when they were taken, and the written rule took it
+      for granted. "Only these three" became a statement about everyone (not at the lodge from eight till
+      nine, but the three and the porter). The main question's entry is a typed act (taking out of a locked
+      place, by the door once "how" is solved so).
+    - *A state seen is the answer that says it* (`t.so.<observation>`). The right answer's typed form is one
+      state, and a true entry under an observation of the question says that state (a place within the
+      answer's place says the place). Certain where the entry holds through the answer's whole stretch, likely
+      for part of it. No other case's rules changed by it (measured before and after on every case).
+    - *An observation that rests on an entry made from a visit.* An observation's `from` may name a made entry
+      by its id (`met:<visit>:<person>@<unit>`, `walk:<visit>@<unit>`); the checks load the made entries an
+      observation names, the validator knows them, the export gives the visit's paper for them, and the page
+      links them as any entry. The Noon Bell's fourth question has one: "between eight and nine I found Thrale
+      in Tanner's Row", which rules "in the shed" out by the table with nothing written for it. One id is one
+      hour; a visit that can be made at several hours needs `{any: [...]}` of them, and no shorter form exists
+      yet.
+    - *Measured after:* 3 of the case's 4 answers follow from the typed data (who, by elimination, as likely;
+      where, as likely; the morning), and 5 of 6 wrong answers are ruled out. "How" is not typed: the window's
+      bars and the whole locks are free text.
+    - *The written rules stay*, and where one concludes, the table does not conclude on less: on the page the
+      certain written way is still the way, and the typed rules add ways and rule-outs beside it.
+    - *The export:* `visits.json` version `46eeb747552c` (was `e716b50b1127`): one more observation. The
+      Archipelago side was told.
+    - *Checked:* the tests (two new, one for each rule), the validator, every page check on the case.
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,

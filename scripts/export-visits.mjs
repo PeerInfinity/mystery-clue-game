@@ -46,7 +46,7 @@ export function exportVisits(dir) {
     if (typed.length && clock) {
         const times = new Map(R('times.json').times.map((t) => [t.id, t])), entities = new Map(R('entities.json').entities.map((e) => [e.id, e]));
         const facts = new Map(R('facts.json').facts.map((f) => [f.id, f])), visitIds = new Set(files.map((f) => f.id));
-        const paperOf = (id) => { const r = parseRef(facts.get(id)?.given_at ?? facts.get(id)?.para); return r && visitIds.has(r.story) ? r.story : null; };
+        const paperOf = (id) => { const made = /^(?:walk|met):([^:@]+)/.exec(id)?.[1]; if (made) return visitIds.has(made) ? made : null; const r = parseRef(facts.get(id)?.given_at ?? facts.get(id)?.para); return r && visitIds.has(r.story) ? r.story : null; };
         body.span = header.delivery.span ?? 'day';
         body.clock = clock.map((id) => ({ id, label: times.get(id)?.label ?? id }));
         // `window`: the units a visit can begin at (from <= u < to), and the entry it follows from; going early waits.

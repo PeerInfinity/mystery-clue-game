@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { provenance as derive, showChain } from '../engine/world.js';
+import { presentEntries } from '../engine/present.js';
 
 export { showChain };
 const list = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
@@ -21,13 +22,19 @@ const list = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 export function loadWorld(dir) {
     const read = (f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
     const w = read('world/entities.json');
+    // Entries of the present made from a visit (engine/present.js) that an observation rests on are part of the
+    // world the checks read; the others are the page's, one for each hour a visit could be made at.
+    const caseFacts = read('world/facts.json').facts, made = presentEntries(read('world/case.json'), caseFacts);
+    const named = new Set(JSON.stringify(fs.existsSync(path.join(dir, 'world/observations.json')) ? read('world/observations.json').observations.map((o) => o.from) : []).match(/"(walk|met):[^"]+"/g)?.map((x) => JSON.parse(x)) ?? []);
+    const present = made.facts.filter((f) => named.has(f.id));
     return {
+        present,
         entities: w.entities,
         moves: w.moves ?? [],
         joins: w.joins ?? {},
         times: read('world/times.json').times,
-        facts: read('world/facts.json').facts,
-        accounts: read('world/accounts.json').accounts,
+        facts: [...caseFacts, ...present],
+        accounts: [...read('world/accounts.json').accounts, ...made.accounts.map((a) => ({ ...a, facts: a.facts.filter((id) => named.has(id)) })).filter((a) => a.facts.length)],
         questions: read('world/questions.json').questions,
         narrators: read('world/case.json').narrators,
         room: fs.existsSync(path.join(dir, 'world/room.json')) ? read('world/room.json') : null,

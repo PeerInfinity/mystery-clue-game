@@ -275,6 +275,24 @@ export function tableRules(data, observations) {
             else if (aims.length && sets.every((ids) => alibis(data, told.filter((x) => ids.includes(x.fact)), aims).length > 0)) out.push({ id: `t.${o.id.replace(/^o\./, '')}.${n}`, q: q.id, from: [o.id], says: `${o.says}: had one of the answers been the aim, something would have been done toward it${unless.length ? ', unless its doer was mistaken about where it was' : ''}`, rules_out: [p.value], strength: LIKELY, table: true, ...(unless.length ? { unless } : {}) });
         }
     });
+    // A state seen is the answer that says it (2026-12-02; finding 180): the right answer's typed form is one state,
+    // and a true entry an observation of the question comes from says that state of the same subject (a place
+    // within the answer's place says the place too). Certain where the entry holds through the answer's whole
+    // stretch; likely where it holds for part of it only (seen at ten: there since the night before, likely).
+    {
+        const pl = data.places ?? places(data), order = data.order ?? timeOrder(data.times);
+        for (const q of data.questions) for (const p of q.possibilities ?? []) {
+            const xs = isRight(q, p.value) && p.via !== 'always' ? answerStates(q, p.value) : [], x = xs[0], cx = x && coverOf(x.time);
+            if (xs.length !== 1 || !cx || x.event) continue;
+            const says = (a) => a.of === x.of && a.attr === x.attr && !!a.neg === !!x.neg && (JSON.stringify(a.value) === JSON.stringify(x.value) || (x.attr === 'location' && typeof a.value === 'string' && typeof x.value === 'string' && (x.neg ? pl.chain(x.value).includes(a.value) : pl.chain(a.value).includes(x.value))));
+            for (const o of observations) {
+                if (o.q !== q.id || o.if || !o.from.every((f) => typeof f === 'string')) continue;
+                const hits = told.filter((a) => o.from.includes(a.fact) && says(a) && coverOf(a.time)).map((a) => coverOf(a.time));
+                const through = hits.some((c) => order.le(c.start, cx.start) && order.le(cx.end, c.end)), part = hits.some((c) => overlaps(order, c, cx));
+                if (through || part) out.push({ id: `t.so.${o.id.replace(/^o\./, '')}`, q: q.id, from: [o.id], says: `${o.says}: that is one of the answers`, rules_out: [], concludes: p.value, ...(through ? {} : { strength: LIKELY }), table: true });
+            }
+        }
+    }
     // A paper that speaks of what was not yet so on its date (2026-11-22; finding 120): an answer that has a thing made
     // at a time (`asserts: {of, attr: 'made', time: {at}}`), an entry of the thing that gives that date (`dated`), an
     // entry of it that speaks of something (`speaks_of: {of, attr?, value?}`), and an entry of that something which
@@ -340,6 +358,49 @@ export function tableRules(data, observations) {
             const from = [...conds.map((k) => ({ solved: k.q })), ...new Set(obs.map((o) => o.id))], n = q.possibilities.findIndex((p) => p.value === r.pick);
             if (out.some((t) => t.q === q.id && t.rules_out[0] === r.pick && JSON.stringify(t.from) === JSON.stringify(from))) continue;
             out.push({ id: `t.${cell.req.cannot ? 'cannot' : cell.req.undone ? 'want' : 'key'}.${n}`, q: q.id, from, says: `${[...new Set(obs)].map((o) => o.says).join('; ')}: one of the answers ${cell.req.cannot ? 'could not have done it' : cell.req.undone ? 'had said they wanted what it undid' : 'had no key for it'}`, rules_out: [r.pick], ...(cell.req.cannot ? {} : { strength: LIKELY }), table: true });
+        }
+        // A key borrowed and put back (2026-12-02; finding 180): the deed needs a key of a lock, and a key of it that
+        // lies at a place (an entry of the key's own whereabouts with `key: <the lock>`) was seen there, then gone,
+        // then there again, all within the deed's window. It was likely the key used: whoever did the deed took it
+        // from that place between the first two sightings and put it back between the last two. An answer who was
+        // elsewhere through either stretch is ruled out, and a true statement that nobody but people among the
+        // answers was at the place while it was taken rules "something else" out (the narrator and the one whose
+        // statement it is are taken as accounted for). Likely only: another key may have been used.
+        {
+            const solved = Object.fromEntries(conds.map((k) => [k.q, k.pick]));
+            const act = answerAction(q, picks[0].value, isEntity, solved);
+            const pl = data.places ?? places(data), order = data.order ?? timeOrder(data.times), w = coverOf(act?.time);
+            const keys = !act || act.of !== picks[0].value || !w ? [] : (pointImplications(act, undefined, { ...ctx, places: pl, solved }).entries ?? []).filter((r) => r.role === 'requires' && r.of === act.of && r.key).map((r) => r.key);
+            const point = (f) => f.time?.at ?? null, inW = (t) => t != null && order.le(w.start, t) && order.le(t, w.end);
+            const lying = (data.facts ?? []).filter((f) => f.truth !== false && f.attr === 'location' && keys.includes(f.key) && isEntity(f.of) && typeof f.value === 'string');
+            const answers = new Set(q.possibilities.map((p) => p.value)), narrators = new Set((data.narrators ?? []).map((x) => x.id));
+            const teller = (f) => (data.accounts ?? []).find((a) => (a.facts ?? []).includes(f.id))?.origin;
+            for (const K of new Set(lying.map((f) => f.of))) {
+                const mine = lying.filter((f) => f.of === K), gone = mine.find((f) => f.neg && inW(point(f)));
+                if (!gone) continue;
+                const L = gone.value, there = mine.filter((f) => !f.neg && f.value === L && inW(point(f)));
+                const before = there.filter((f) => order.lt(point(f), point(gone))).sort((a, b) => (order.lt(point(a), point(b)) ? 1 : -1))[0];
+                const back = there.filter((f) => order.lt(point(gone), point(f))).sort((a, b) => (order.lt(point(a), point(b)) ? -1 : 1))[0];
+                const stretches = [before && { facts: [before, gone], time: { from: point(before), to: point(gone) }, did: 'taken' }, back && { facts: [gone, back], time: { from: point(gone), to: point(back) }, did: 'put back' }].filter(Boolean);
+                for (const p of picks) {
+                    const mark = markAssertions(data, { [q.id]: { [p.value]: 'circled' } })[0] ?? { id: p.value };
+                    for (const st of stretches) {
+                        const away = alibis(data, told, [{ mark, of: p.value, places: [L], time: st.time, label: '' }]);
+                        const obs = away.length ? [...st.facts.map((f) => f.id), ...away.map((k) => k.a.fact)].map((f) => obsOf(q.id, f)) : [null];
+                        if (obs.some((o) => !o)) continue;
+                        const n = q.possibilities.indexOf(p), uniq = [...new Set(obs)];
+                        if (out.some((t) => t.id === `t.borrowed.${n}`)) continue;
+                        out.push({ id: `t.borrowed.${n}`, q: q.id, from: [...conds.map((k) => ({ solved: k.q })), ...uniq.map((o) => o.id)], says: `${uniq.map((o) => o.says).join('; ')}: one of the answers was elsewhere while the key was ${st.did}`, rules_out: [p.value], strength: LIKELY, table: true });
+                    }
+                }
+                const open = (q.possibilities ?? []).filter((p) => p.via === 'always' && !isRight(q, p.value)).map((p) => p.value), k = before && coverOf({ from: point(before), to: point(gone) });
+                if (!open.length || !k) continue;
+                const none = (data.facts ?? []).find((f) => { const c = f.truth !== false && f.of === '*' && f.neg && f.attr === 'location' && list(f.every).includes('person') && pl.chain(L).includes(f.value) && coverOf(f.time); return !!c && order.le(c.start, k.start) && order.le(k.end, c.end) && list(f.but).every((b) => answers.has(b) || narrators.has(b) || b === teller(f)); });
+                const obs = none ? [before.id, gone.id, none.id].map((f) => obsOf(q.id, f)) : [null];
+                if (obs.some((o) => !o)) continue;
+                const uniq = [...new Set(obs)];
+                out.push({ id: `t.closed.${q.id.replace(/^q\./, '')}.borrowed`, q: q.id, from: [...conds.map((c) => ({ solved: c.q })), ...uniq.map((o) => o.id)], says: `${uniq.map((o) => o.says).join('; ')}: nobody else could have taken the key`, rules_out: open, strength: LIKELY, table: true });
+            }
         }
         // The list of answers closed (2026-11-24; finding 133): a true statement about everyone ("nobody but X and Y")
         // that denies what the deed needs of its doer, a key or its place through the whole window, to all but people

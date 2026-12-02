@@ -16,7 +16,7 @@
     {"id": "c.window", "source": "Hester Vane, in the counting-house", "says": "The window's four bars were sound and the dust unbroken along its sill.", "facts": ["f.window_sound"]},
     {"id": "c.locks", "source": "Hester Vane, in the counting-house", "says": "The locks of the door and the press were whole: opened with their keys.", "facts": ["f.locks_whole"]},
     {"id": "c.aldous_keys", "source": "Mr. Aldous, in the counting-house", "says": "There are two sets of keys; his own never left his watch-chain, and the second hangs in the gate lodge.", "facts": ["f.aldous_keys", "f.second_keys"]},
-    {"id": "c.keys", "source": "Tobias Wren, at the gate lodge", "says": "The second keys were off their nail at nine on Friday night and hung there again at ten.", "facts": ["f.keys_gone", "f.keys_back"]},
+    {"id": "c.keys", "source": "Tobias Wren, at the gate lodge", "says": "The second keys hung on their nail at eight on Friday night, were off it at nine, and hung there again at ten.", "facts": ["f.keys_there", "f.keys_gone", "f.keys_back"]},
     {"id": "c.three", "source": "Tobias Wren, at the gate lodge", "says": "From eight till nine only Crabb, Parrow and Thrale were in the lodge, and nobody else all evening; Thrale lodges with Mrs. Dace.", "facts": ["f.three", "f.thrale_lodges"]},
     {"id": "c.crabb", "source": "Job Harle, at the engine-house", "says": "Crabb stood at the boiler from half past eight until eleven.", "facts": ["f.crabb_boiler"]},
     {"id": "c.parrow", "source": "Mrs. Orme, at the Wheatsheaf", "says": "Parrow sat in her taproom from nine until eleven.", "facts": ["f.parrow_inn"]},

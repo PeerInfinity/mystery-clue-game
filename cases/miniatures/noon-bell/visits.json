@@ -1,5 +1,5 @@
 {
-  "story": "noon-bell", "case": "cases/miniatures/noon-bell", "version": "e716b50b1127",
+  "story": "noon-bell", "case": "cases/miniatures/noon-bell", "version": "4439c5c04f4c",
   "unit": "hour", "day": 4,
   "visits": [
     {"id":"counting","label":"Look over the counting-house","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"counting","title":"The counting-house"},"act":{"of":"vane","at":"counting_house","with":[]}},
@@ -57,6 +57,7 @@
     {"id":"o.copper","q":"q.where","essential":true,"papers":["yard"],"requires":[]},
     {"id":"o.claim","q":"q.morning","essential":true,"papers":["thrale"],"requires":[]},
     {"id":"o.away","q":"q.morning","essential":true,"papers":["row"],"requires":[]},
+    {"id":"o.found","q":"q.morning","essential":false,"papers":["row"],"requires":[]},
     {"id":"o.empty","q":"q.morning","essential":false,"papers":["looms"],"requires":[]}
   ]
 }

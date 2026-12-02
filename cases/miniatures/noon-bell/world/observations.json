@@ -4,7 +4,7 @@
     {"id": "o.locks", "q": "q.how", "from": ["f.locks_whole"], "says": "the locks of the door and of the press were whole: they were opened with their keys", "essential": true},
     {"id": "o.who_how", "q": "q.who", "from": [{"solved": "q.how"}], "says": "the counting-house was got into by the door, with a key", "essential": true},
     {"id": "o.aldous_keys", "q": "q.who", "from": ["f.aldous_keys"], "says": "Mr. Aldous's own keys never left his watch-chain", "essential": true},
-    {"id": "o.keys", "q": "q.who", "from": ["f.keys_gone", "f.keys_back"], "says": "the second keys were off their nail in the lodge at nine on Friday night, and hung there again at ten", "essential": true},
+    {"id": "o.keys", "q": "q.who", "from": ["f.keys_there", "f.keys_gone", "f.keys_back"], "says": "the second keys hung on their nail in the lodge at eight on Friday night, were off it at nine, and hung there again at ten", "essential": true},
     {"id": "o.three", "q": "q.who", "from": ["f.three"], "says": "only Crabb, Parrow and Thrale were in the lodge before nine, and nobody else all evening", "essential": true},
     {"id": "o.crabb", "q": "q.who", "from": ["f.crabb_boiler"], "says": "Crabb stood at the boiler from half past eight until eleven, and never left it", "essential": true, "against": ["crabb"]},
     {"id": "o.parrow", "q": "q.who", "from": ["f.parrow_inn"], "says": "Parrow sat in the Wheatsheaf from nine until eleven", "essential": true, "against": ["parrow"]},
@@ -15,6 +15,7 @@
     {"id": "o.copper", "q": "q.where", "from": ["f.box_copper"], "says": "the wages box stood in the wash-house copper, under a lid tied down with new string", "essential": true},
     {"id": "o.claim", "q": "q.morning", "from": [{"doubted": "f.thrale_tells"}], "says": "Thrale said he was at his desk from before eight, and that cannot stand", "essential": true},
     {"id": "o.away", "q": "q.morning", "from": ["f.thrale_door"], "says": "at a quarter past eight Thrale let himself in at Mrs. Dace's yard door", "essential": true, "against": ["he was in the shed"]},
+    {"id": "o.found", "q": "q.morning", "from": ["met:row:thrale@0"], "says": "between eight and nine I found Thrale in Tanner's Row", "against": ["he was in the shed"]},
     {"id": "o.empty", "q": "q.morning", "from": ["f.shed_empty"], "says": "before nine Thrale's stool stood empty, and he was not in the weaving shed", "against": ["he was in the shed"]}
   ]
 }
