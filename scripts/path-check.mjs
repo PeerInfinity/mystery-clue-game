@@ -446,6 +446,11 @@ if (BRIDGE && !EARNED && !failures && STOP >= 1e9) {
         if (has !== J(sent)) { failures++; console.log(`FAIL the bridge: the page's record of the loops is not the host's: ${has}`); }
         else if (walks !== sent.at(-1).actions.length) { failures++; console.log(`FAIL the bridge: ${walks} of the last loop's ${sent.at(-1).actions.length} visits are on the timeline`); }
         else console.log(`  the bridge: the host's record of ${sent.length} loops is the page's, and the last loop's ${walks} visits are on the timeline`);
+        // The tabs are the page's own: a loop is one only where some visit is first made in it (and the present one), though the host's record holds every loop.
+        const firsts = new Map(); for (const r of sent) for (const a of r.actions) if (!firsts.has(a.visit)) firsts.set(a.visit, r.loop);
+        const now = (await save()).visits.day, wantTabs = [...new Set([...firsts.values()].filter((x) => x < now).concat(now))].sort((x, y) => x - y), tabs = await ev('JSON.stringify(window.__loops.kept())');
+        if (tabs !== J(wantTabs)) { failures++; console.log(`FAIL the bridge: the loop tabs are ${tabs}, and the loops with a first visit are ${J(wantTabs)}`); }
+        else console.log(`  the bridge: the loop tabs are the loops with a first visit (${wantTabs.join(', ')}), of ${sent.length} in the record`);
     }
 }
 await dump();

@@ -352,7 +352,21 @@ const loops = () => { if (loopsMemo?.log !== state.visits.log) loopsMemo = { log
 /** The record of the loops: `[{loop, actions: [{visit, at}]}]`. Playing alone it is the page's own; in an Archipelago the day is played by the host, and the record is what its states say (`record`; none until it says). */
 const loopRecord = () => (ap ? state.visits.record ?? [] : loops().map((actions, i) => ({ loop: i + 1, actions })));
 /** The loops (from 1) in which an entry of the present held: that visit, begun at that unit. */
-const heldIn = (f) => loopRecord().filter((r) => r.actions.some((a) => a.visit === f.present.visit && a.at === f.present.at)).map((r) => r.loop).sort((a, b) => a - b);
+// (Indexed once per record: a host that keeps every loop sends a long one, and this is asked of every entry at every drawing.)
+let heldMemo = null;
+const heldIndex = () => {
+    const rec = loopRecord(), key = ap ? state.visits.record : state.visits.log;
+    if (!heldMemo || heldMemo.key !== key) {
+        const at = new Map(), first = new Map();
+        for (const r of [...rec].sort((x, y) => x.loop - y.loop)) for (const a of r.actions) {
+            const k = `${a.visit}@${a.at}`; if (!at.has(k)) at.set(k, []); if (at.get(k).at(-1) !== r.loop) at.get(k).push(r.loop);
+            if (!first.has(a.visit)) first.set(a.visit, r.loop);
+        }
+        heldMemo = { key, at, first };
+    }
+    return heldMemo;
+};
+const heldIn = (f) => heldIndex().at.get(`${f.present.visit}@${f.present.at}`) ?? [];
 /** An entry of the present holds: where the narrator went, in this loop; whom they found, once seen in any loop (nobody else changes). */
 const presentHolds = (f) => { const ds = heldIn(f); return f.present.kind === 'walk' ? ds.includes(state.visits.day) : ds.length > 0; };
 /** The loop an entry was first learned in: an entry of the present when it first held, a visit's when the visit was first made, any other the first. */
@@ -371,8 +385,16 @@ function redate(t = state.visits.day) {
         Object.assign(f.time, time);
     }
 }
-/** The loops kept for viewing: those where a visit was made for the first time, and the present one. */
-const keptLoops = () => { const d = state.visits.day; return [...new Set([...Object.values(state.visits.first), ...(ap ? loopRecord().filter((r) => r.actions.length).map((r) => r.loop) : [])].filter((x) => x < d).concat(d))].sort((a, b) => a - b); };
+/**
+ * The loops kept for viewing: those where a visit was made for the first time, and the present one. In an Archipelago
+ * the page works them out itself, as alone: the host's record holds every loop played, and a loop is a tab only where
+ * it is the first with some visit in it (a visit the record has not: the loop its paper came in).
+ */
+const keptLoops = () => {
+    const d = state.visits.day, made = ap ? heldIndex().first : new Map();
+    const firsts = [...made.values(), ...Object.entries(state.visits.first).filter(([id]) => !made.has(id)).map(([, l]) => l)];
+    return [...new Set(firsts.filter((x) => x < d).concat(d))].sort((a, b) => a - b);
+};
 /** The loop whose timeline is in view (not saved: the present one, unless an earlier one is chosen). */
 let loopTab = null;
 const tabLoop = () => (loopTab != null && loopTab < state.visits.day ? loopTab : state.visits.day);

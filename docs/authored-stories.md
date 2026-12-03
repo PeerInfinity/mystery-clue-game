@@ -3390,6 +3390,20 @@ script that found each fact's paragraph from its quote; the data files are the s
     - *Unchanged:* hand marking, the structure's needs, the export (`6c2ede66fbc0`). No other case's table
       rules changed.
     - *Checked:* the tests (one new, the three rules), the validator, every page check on the case.
+184. **In an Archipelago the loop tabs are the page's own (2026-12-02; asked by the Archipelago-CC side after the
+    user ruled there: "For now, let's just keep every loop. If that's a problem, then we can discuss what to remove
+    later").** The host's `record` now carries every loop played, not only those where something new happened.
+    - *What was wrong with it:* the page took every loop of the record that had a visit as a tab, so a long run
+      would have had a tab per loop.
+    - *Now:* a loop is a tab where some visit is first made in it, by the record, and the present loop is one;
+      the same as playing alone. A visit the record does not hold counts from the loop its paper came in.
+    - *What else assumed a short record:* nothing in what is shown. Which entries hold, "seen in loop N", the
+      hour a visit's statements are dated at and the loop an observation was to hand in all read the earliest or
+      the latest loop that has the visit, and are right with every loop kept. Two costs grow with the record:
+      the save (the page keeps the last record; about forty bytes a visit) and the search of it at each drawing,
+      which is now an index built once per record.
+    - *Checked:* the path check played against the stand-in host asks that the tabs are the loops with a first
+      visit; every page check on The Noon Bell.
 
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
