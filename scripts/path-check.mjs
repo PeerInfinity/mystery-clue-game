@@ -451,6 +451,10 @@ if (BRIDGE && !EARNED && !failures && STOP >= 1e9) {
         const now = (await save()).visits.day, wantTabs = [...new Set([...firsts.values()].filter((x) => x < now).concat(now))].sort((x, y) => x - y), tabs = await ev('JSON.stringify(window.__loops.kept())');
         if (tabs !== J(wantTabs)) { failures++; console.log(`FAIL the bridge: the loop tabs are ${tabs}, and the loops with a first visit are ${J(wantTabs)}`); }
         else console.log(`  the bridge: the loop tabs are the loops with a first visit (${wantTabs.join(', ')}), of ${sent.length} in the record`);
+        // Every observation has the loop it was first to hand in (a statement disbelieved: the loop it was heard in), none later than the present.
+        const obsLoops = await ev('window.__loops.observations()'), off = Object.entries(obsLoops).filter(([, l]) => !(Number.isInteger(l) && l >= 1 && l <= now)).map(([id]) => id);
+        if (off.length) { failures++; console.log(`FAIL the bridge: no loop within 1..${now} for ${off.join(', ')}`); }
+        else console.log(`  the bridge: each of the ${Object.keys(obsLoops).length} observations has its loop`);
     }
 }
 await dump();

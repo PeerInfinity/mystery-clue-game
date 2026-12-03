@@ -418,7 +418,18 @@ function loopTabsHtml() {
     return `<div class="loop-tabs" role="tablist" aria-label="The timeline of each ${esc(SPAN)}">${kept.map((d) => `<button type="button" role="tab" data-loop="${d}" aria-selected="${d === t}" class="${d === t ? 'on' : ''}" title="${d === now ? `This ${esc(SPAN)}: everything you know` : `What you knew by the end of ${esc(SPAN)} ${d}, and where you went in it`}">${esc(Span)} ${d}${d === now ? ' · now' : ''}</button>`).join('')}${t === now ? '' : `<span class="small muted"> as it stood at the end of ${esc(SPAN)} ${t}</span>`}</div>`;
 }
 /** The loop an observation was first to hand in: when the last of what it comes from was learned (a question it rests on: when that was solved). */
-const observationLoop = (o) => { const ls = o.from.flatMap((e) => (typeof e === 'string' ? [factById.get(e)] : list(e.any).map((x) => factById.get(x))).filter(Boolean).map(learnedIn)).concat(o.from.filter((e) => e?.solved).map((e) => state.solved[e.solved]?.loop ?? null)); return ls.length && ls.every((l) => l != null) ? Math.max(...ls) : null; };
+// (A statement disbelieved counts from the loop it was heard in, and the player's own reasoning from what it rests
+// on: disbelieving and reasoning are the player's acts and have no loop of their own, so this is the earliest it could be.)
+const loopOfId = (id) => { const f = factById.get(id); return f ? learnedIn(f) : null; };
+const latest = (ls) => (ls.length && ls.every((l) => l != null) ? Math.max(...ls) : null);
+/** The loop one source of an observation was to hand in: of alternatives the earliest learned; of the player's own reasoning, when the last of what it rests on was. */
+const sourceLoop = (e) => (typeof e === 'string' ? loopOfId(e)
+    : e?.any ? (list(e.any).map(loopOfId).filter((l) => l != null).sort((a, b) => a - b)[0] ?? null)
+    : e?.solved ? state.solved[e.solved]?.loop ?? null
+    : e?.doubted ? loopOfId(e.doubted)
+    : e?.reasoned ? latest([...list(e.premises).map(sourceLoop), ...list(e.of).map(loopOfId)])
+    : null);
+const observationLoop = (o) => latest(o.from.map(sourceLoop));
 window.__loops = { kept: () => keptLoops(), tab: () => tabLoop(), actions: () => loops(), record: () => loopRecord(), observations: () => Object.fromEntries((observations ?? []).map((o) => [o.id, observationLoop(o)])) };
 /** The day an entry was learned on, when it came by a visit of an earlier day than today's (else null). */
 const earlierDay = (f) => { const r = parseRef(givenAt(f)), d = r && fileById.get(r.story)?.visit ? visitedOn(r.story) : null; return d != null && d < state.visits.day ? { day: d, label: ap ? null : fileById.get(r.story).visit.label } : null; };

@@ -3404,6 +3404,17 @@ script that found each fact's paragraph from its quote; the data files are the s
       which is now an index built once per record.
     - *Checked:* the path check played against the stand-in host asks that the tabs are the loops with a first
       visit; every page check on The Noon Bell.
+185. **An observation that rests on a statement disbelieved has its loop (2026-12-03; a bug the Archipelago-CC
+    side found playing The Noon Bell).** The loop an observation was first to hand in was worked out only from
+    entries, alternatives and questions solved, so one whose only source is a statement disbelieved had none.
+    - *Now:* a statement disbelieved counts from the loop it was heard in, and the player's own reasoning from
+      the last of what it rests on. Disbelieving and reasoning are the player's acts and the page keeps no loop
+      for them, so this is the earliest the observation could be to hand, not when the player made it.
+    - *Also:* of alternatives, the earliest learned counts; before, one alternative not yet learned left the
+      observation with no loop.
+    - *Not done:* keeping the loop in which trust was changed, which would give the exact loop of the doubt.
+    - *Checked:* the path check played against the stand-in host asks that every observation has a loop no
+      later than the present one; every page check on The Noon Bell.
 
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
