@@ -3412,7 +3412,10 @@ script that found each fact's paragraph from its quote; the data files are the s
       for them, so this is the earliest the observation could be to hand, not when the player made it.
     - *Also:* of alternatives, the earliest learned counts; before, one alternative not yet learned left the
       observation with no loop.
-    - *Not done:* keeping the loop in which trust was changed, which would give the exact loop of the doubt.
+    - *Ruled (the user, 2026-12-03):* the loop in which trust was changed is not to be kept. "I would prefer to
+      track only observations with the loop they happened in, not decisions about what to trust. Those decisions
+      don't really happen in a loop, they are reasoning that can change at any time." So the loop the statement
+      was heard in stands.
     - *Checked:* the path check played against the stand-in host asks that every observation has a loop no
       later than the present one; every page check on The Noon Bell.
 
