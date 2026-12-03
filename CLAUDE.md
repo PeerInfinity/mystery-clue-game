@@ -15,6 +15,8 @@
 - `docs/authored-stories.md` — the direction since 2026-11-10: new stories written for this system, clues as case
   files, a pluggable spine, the order of experiments, what each miniature showed, the mechanics to add and the
   user's rulings on them (spoilers).
+- `docs/time-loop-premise.md` — the rules every time loop story follows, what they mean for a story and a game, and
+  where the cases stand against them (spoilers); `docs/time-loop-prologue.md` tells the same rules in-world.
 - `v2/docs/logic-audit.md`, `v2/docs/reading-annotated.md`, `v2/pipeline/README.md` — about Silver Blaze and the
   pipeline, archived with them: the audit of each gated answer, the careful reader's thoughts (the spec for the
   player's moves), and the process for setting up a new story.

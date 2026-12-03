@@ -3092,24 +3092,11 @@ script that found each fact's paragraph from its quote; the data files are the s
 
 175. **The rules of the time loop stories (2026-12-02; the user's ruling).** The user: "I want the time loop
     stories that we create to follow these rules", of the chat kept at `docs/chats/time-loop-premise.md`. The
-    rules, as the user settled them there:
-    - It is common knowledge in the world that an entity can make time loops. It offers one to a person whose
-      problem can only be solved by living the same day again with what was learnt before. The entity decides
-      what counts as solved, and the person knows the goal from the offer.
-    - A loop lasts 24 hours and then begins again. One person in the world loops at a time; where the day starts
-      and ends moves as the entity picks people in other places.
-    - The loop ends when the problem is solved or the person gives up. Giving up returns the person to the
-      moment of the offer, remembering only how many loops were tried. Declining is giving up after none; a
-      declined offer passes to somebody else.
-    - Skills gained on the way are a fair reward, and the time lived a fair cost.
-    - There is no rule about cheating: the person finds some things cannot be done in the loop. This is also the
-      story's reason for the short list of things a game offers.
-    - Other people know that looping exists and are not told who loops; they can work it out.
-    - The entity is neither kind nor cruel. It finds the loops interesting to watch, its standards for a problem
-      worth a loop are unclear, and no mistake of its is confirmed.
-    - What is learnt is kept from loop to loop, but to solve the case officially all the evidence it needs must
-      be gathered in one loop.
-    - Simple mystery puzzles first; later games may raise numbers from loop to loop.
+    rules are set out, each with its reason, in `docs/time-loop-premise.md` (2026-12-03), and told as the stories
+    would tell them in `docs/time-loop-prologue.md`. In short: looping is common knowledge; an entity offers a
+    loop for a problem only a loop can solve and states the goal; one person loops at a time; giving up returns
+    the person to the offer with only the count of loops; some things cannot be done in a loop; all the evidence
+    for the official answer must be gathered in one loop.
     - *Where the two cases with visits stand against them* (The Same Monday, Before the Poll; neither changed
       yet). (a) Each tells a loop of three hours that nobody else knows of and nobody offered ("nobody the wiser
       but myself"): against the offer, the stated goal, the common knowledge and the 24 hours. (b) The page
