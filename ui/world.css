@@ -53,6 +53,10 @@ body.world-page { display: block; height: auto; }
 .lvl-ruled-out { background: var(--bad); border-color: var(--bad); }
 .ent { color: var(--ink); text-decoration: underline dotted var(--muted); cursor: pointer; }
 .ent:hover { color: var(--accent); }
+/* A word of the glossary: a faint dashed line, less than a name has (dotted): the names are what the timeline is made of. */
+.gword { color: inherit; text-decoration: underline dashed color-mix(in srgb, var(--muted) 45%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: help; }
+.gword:hover { text-decoration-color: var(--muted); }
+.gloss-line { margin-top: -0.3em; }
 .chains, .people { list-style: none; margin: 0; padding: 0; font-size: 13px; }
 .chains li { margin: 4px 0; line-height: 1.8; }
 .link-step { white-space: nowrap; }

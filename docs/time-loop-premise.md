@@ -3,7 +3,8 @@
 The rules every time loop story of this project follows, and what they mean for a story and for a game. The user
 settled them on 2026-12-02 (finding 175 of `docs/authored-stories.md` holds the dated rulings). The chat they were
 worked out in is kept as it was at `docs/chats/time-loop-premise.md`. The same rules told as the stories would tell
-them are in `docs/time-loop-prologue.md`. This document has spoilers for The Noon Bell.
+them are in `docs/time-loop-prologue.md` (the voice of the older stories) and `docs/time-loop-prologue-modern.md`
+(plain modern English). This document has spoilers for The Noon Bell.
 
 ## The premise
 

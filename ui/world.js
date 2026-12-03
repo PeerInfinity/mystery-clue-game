@@ -18,6 +18,7 @@ import { derive, verdict, ways, premiseIds, derivedAssertions, impliedStates, st
 import { caseLogic, deliveryMode, endingOf, placement, newSeed, isOpen } from '../engine/delivery.js';
 import { roomHtml } from './world-room.js';
 import { CASE, PLAYER_STORE, AUTOPLAY_STORE, BRIDGE_ID, BRIDGE_MODE, bridgeStore, pageUrl } from './world-case.js';
+import { mergeGlossary, glossarySpans, wordsIn } from '../engine/glossary.js';
 import { connect, reconcile, stubHost } from './bridge.js';
 // `?autoplay`: the true path played through the page (ui/world-autoplay.js) in a save of its own, fresh each time;
 // the player's timeline is kept aside, only its layout and theme borrowed. `?autoplay=fast`: no pauses (the check).
@@ -49,6 +50,9 @@ const observations = await get(`${W}/observations.json`).then((x) => x.observati
 // an experiment. Used when Settings has the answers marked from the evidence.
 // (null: the case has no file of rules; an empty list: its rules are all the table's, from the typed forms.)
 const writtenRules = await get(`${W}/implications.json`).then((x) => x.implications ?? []).catch(() => null);
+// The glossary (engine/glossary.js): words a reader of today may not know. The shared list, and the case's own.
+const GLOSSARY = mergeGlossary(await get('engine/glossary.json').then((x) => x.words ?? []).catch(() => []), await get(`${W}/glossary.json`).then((x) => x.words ?? []).catch(() => []));
+const glossByWord = new Map(GLOSSARY.map((e) => [e.word, e]));
 let implications = writtenRules ?? [];   // with the rules from the answers' typed forms, once the world is read (below)
 const data = {
     entities: w.entities, moves: w.moves ?? [], joins: w.joins ?? {}, times: times.times, facts: facts.facts,
@@ -2409,13 +2413,20 @@ function storyTabsHtml() {
     return `<div class="story-tabs" role="tablist">${tab(MAIN, 'The story')}${shown.map((f) => tab(f.id, f.title)).join('')}</div>${waiting ? `<p class="small muted story-waiting">${waiting === 1 ? 'One more paper' : `${waiting} more papers`} may come as the story goes on.</p>` : ''}`;
 }
 // --- The story's names, and the Cards.
-/** A paragraph of the story: its text, its names linked to their cards, its _italics_ as such. */
+// The glossary's words in a paragraph (worked out once), and the line that explains those a piece of text uses.
+const glossMemo = new Map();
+const glossAt = (sid, i) => { const k = `${sid}:${i}`; if (!glossMemo.has(k)) glossMemo.set(k, GLOSSARY.length ? glossarySpans(stories.get(sid)[i], GLOSSARY) : []); return glossMemo.get(k); };
+const glossLine = (text) => { const ws = GLOSSARY.length ? wordsIn(text, GLOSSARY) : []; return ws.length ? `<p class="small gloss-line" data-gloss-line><span class="muted">Words:</span> ${ws.map((e) => `<a class="gword" data-word="${esc(e.word)}">${esc(e.word)}</a>: ${esc(e.means)}`).join(' ')}</p>` : ''; };
+const wordDetail = (word) => `<h2>${esc(word)}</h2><p data-gloss-means>${esc(glossByWord.get(word).means)}</p><p class="small muted">A word explained for a reader of today. It says what the word means and nothing about the case.</p>`;
+/** A paragraph of the story: its text, its names linked to their cards, its _italics_ as such, the glossary's words marked. */
 function paraHtml(sid, i) {
     const p = stories.get(sid)[i];
     const links = namedBy.get(sid).spans[i].filter((x) => x.kind === 'entity' && entityById.has(x.ids[0])).sort((a, b) => a.start - b.start);
     const italic = [];
     for (const m of p.matchAll(/_([^_]+)_/g)) italic.push([m.index, m.index + m[0].length]);
-    const cuts = new Set([0, p.length, ...links.flatMap((x) => [x.start, x.end]), ...italic.flat()]);
+    // A word of the glossary, where it is no part of a name (a name's own words are explained on its card).
+    const words = glossAt(sid, i).filter((g) => !links.some((x) => g.start < x.end && x.start < g.end) && !italic.some(([x, y]) => g.start < y && x < g.end && !(g.start >= x && g.end <= y)));
+    const cuts = new Set([0, p.length, ...links.flatMap((x) => [x.start, x.end]), ...italic.flat(), ...words.flatMap((g) => [g.start, g.end])]);
     const at = [...cuts].sort((a, b) => a - b);
     let out = '';
     for (let k = 0; k + 1 < at.length; k++) {
@@ -2425,6 +2436,8 @@ function paraHtml(sid, i) {
         if (italic.some(([x, y]) => a >= x && b <= y)) seg = `<em>${seg}</em>`;
         const link = links.find((x) => a >= x.start && b <= x.end);
         if (link) seg = `<a class="ent" data-ent="${esc(link.ids[0])}">${seg}</a>`;
+        const word = link ? null : words.find((g) => a >= g.start && b <= g.end);
+        if (word) seg = `<a class="gword" data-word="${esc(word.word)}" title="${esc(glossByWord.get(word.word).means)}">${seg}</a>`;
         out += seg;
     }
     return out;
@@ -2460,7 +2473,7 @@ function entityDetail(id, clashing) {
     const refOf = (sid, i) => (sid === MAIN ? i : `${sid}:${i}`);
     spots.sort((a, b) => byRead(refOf(a[0], a[1]), refOf(b[0], b[1])));
     const said = spots.map(([sid, i, x]) => `<li>${sentenceAt(sid, i, x)} ${paraSpan(refOf(sid, i))}</li>`).join('');
-    return `<h2>${esc(nameOf(id))}</h2>
+    return `<h2>${esc(nameOf(id))}</h2>${glossLine(nameOf(id))}
       ${sourceLinks(id).length ? `<p class="small">As a source: ${personStep(id)}</p>${recordLine(id)}` : ''}
       ${qs.length ? `<h3>Questions about it</h3><ul class="card-qs">${qs.map((q) => `<li><a class="link" data-q="${esc(q.id)}">${esc(qLabel(q))}</a> ${paraSpan(q.raised ?? q.answer_given_at)}</li>`).join('')}</ul>` : ''}
       ${spots.length ? `<details class="mentions" id="mentions-box"${state.mentionsOpen ? ' open' : ''}><summary>Where the story mentions it (${spots.length})</summary><ul class="said">${said}</ul></details>` : ''}
@@ -2601,7 +2614,7 @@ function renderDetail(clashing) {
         const chains = chainsOf(f);
         const content = CLAIM_ATTRS.has(f.attr) && list(f.asserts).length ? claimChains(f.id) : [];
         el.innerHTML = `<h2>${phrase(f)}</h2>
-          ${f.present ? presentLine(f) : `<p class="quote">“${esc(f.given_quote ?? f.quote)}” ${paraSpan(givenAt(f))}</p>`}
+          ${f.present ? presentLine(f) : `<p class="quote">“${esc(f.given_quote ?? f.quote)}” ${paraSpan(givenAt(f))}</p>${glossLine(f.given_quote ?? f.quote)}`}
           <p class="small">When: ${timeLabel(anchorOf(f.time ?? {}))}${whenNote(f.time ?? {})}. Trusted: <b>${levelName(levelOfFact(f))}</b>.${recordNote(f) ? ` <span class="muted">(${recordNote(f).replace(/^o/, 'O')}.)</span>` : ''}</p>
           ${restsOn(f) && factById.has(restsOn(f)) && visible(factById.get(restsOn(f))) ? `<p class="small" data-seen-from>Rests on ${f.seen_from ? 'where its witness was' : 'what its witness knew it by'}: ${dot(levelOfFact(factById.get(restsOn(f))))}<a class="link" data-fact="${esc(restsOn(f))}">${phrase(factById.get(restsOn(f)))}</a>. It is trusted no further than that.</p>` : ''}
           ${clockNote(f)}${VISITS.length && earlierDay(f) ? `<p class="small" data-earlier-day>Learned ${isDay ? 'on' : 'in'} ${esc(SPAN)} ${earlierDay(f).day}${earlierDay(f).label ? `, by a visit: ${esc(earlierDay(f).label)}` : ', when its paper came'}. It is ${esc(SPAN)} ${state.visits.day} now; what you learned then still stands.</p>` : ''}
@@ -2617,6 +2630,7 @@ function renderDetail(clashing) {
         return;
     }
     if (sel?.startsWith('src:')) { el.innerHTML = noteHtml() + sourceDetail(sel.slice(4)); return; }
+    if (sel?.startsWith('word:') && glossByWord.has(sel.slice(5))) { el.innerHTML = wordDetail(sel.slice(5)); return; }
     if (sel && entityById.has(sel)) {
         el.innerHTML = entityDetail(sel, clashing);
         return;
@@ -3090,6 +3104,8 @@ document.addEventListener('click', (e) => {
     if (src) { select(`src:${src.dataset.src}`, e); return; }
     const a = e.target.closest('[data-ent]');
     if (a) { select(a.dataset.ent, e); return; }
+    const gw = e.target.closest('[data-word]');
+    if (gw) { select(`word:${gw.dataset.word}`, e); return; }
     const f = e.target.closest('[data-fact]');
     if (f && !e.target.closest('select')) select(f.dataset.fact, e);
 });

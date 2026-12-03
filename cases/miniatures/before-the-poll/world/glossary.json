@@ -1,0 +1,12 @@
+{
+  "words": [
+    {"word": "agent", "means": "In an election, the person who runs a candidate's campaign."},
+    {"word": "bill", "forms": ["bills"], "means": "A printed notice or poster."},
+    {"word": "poll", "means": "The voting in an election."},
+    {"word": "press", "means": "A printing press: the machine that prints sheets from set type."},
+    {"word": "press-room", "means": "The room of a printer's shop where the press stands."},
+    {"word": "proof", "forms": ["proofed"], "means": "A first printed copy, made to check for mistakes before the rest are printed."},
+    {"word": "shoot the bolt", "forms": ["bolt shot"], "means": "To slide the bolt of a door across, so that it is fastened from the inside."},
+    {"word": "stone", "means": "In a printer's shop, the flat table on which pages of type are laid out."}
+  ]
+}

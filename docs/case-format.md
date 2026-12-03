@@ -26,6 +26,7 @@ else. Every JSON file is one object per line inside its list.
 | `world/questions.json` | yes | The questions, their possibilities and answers. |
 | `world/strains.json` | no | Likely clashes; without it the page shows none. |
 | `world/room.json` | no | The arrangement of a room: openings and a sealed place. Without it the page has no room panel. See "The arrangement of a room". |
+| `world/glossary.json` | no | The case's own words explained for a reader of today, added to the shared list. See "The glossary". |
 | `world/observations.json` | no | What an entry shows about a question once the player links them. Without it the page offers no links. See "Observations". |
 | `world/implications.json` | no | An experiment: what the statements shown imply when put together, and which answers that rules out or concludes. Used when Settings has the answers marked from the evidence. |
 | `world/actions.json` | no | The case's own action types, `{id, label, requires, effects}` in the action table's rule shape, and `ramifies` (what a goal's state brings with it); the generic ones are the engine's (see "Typed states and actions"). |
@@ -323,6 +324,32 @@ the earlier, flat form of the goal's, kept for a host that reads it. The goal is
 `?bridge=stub` puts a stand-in host in the page's own window (the placement of `?seed=`), for the checks;
 `scripts/fixtures/bridge-host.html?case=<dir>&seed=<n>` frames the page with the same stand-in, across two windows,
 to try it by eye. The real host is a module of the web client and is not built yet.
+
+## The glossary
+
+Words of the stories' time that a reader of today may not know, each with its plain meaning (finding 186 of
+`docs/authored-stories.md`; `engine/glossary.js`).
+
+- **Two lists.** `engine/glossary.json` is shared by every case: words with one sense wherever they are met
+  ("constable", "counting-house"). A case's `world/glossary.json` holds its own: words whose sense depends on the
+  story ("press" is a cupboard in one case and a printing press in another). Both are `{"words": [...]}`, one
+  entry per line.
+- **An entry** is `{word, forms?, means}`. `forms` lists the other shapes the word takes in the text (plurals,
+  possessives, a verb's other parts). `means` is a sentence or two.
+- **A case's entry with the same `word` as a shared one takes its place.** With `"means": null` it leaves the
+  shared one out of that case.
+- **Matching.** A word is found whole and whatever its capitals; not inside a longer word, and not as one part
+  of a hyphened one ("press" is not found in "press-room"). Where two entries overlap the longer wins.
+- **What a meaning may say.** What the word means, as a dictionary would, and nothing about the case: not what
+  the thing is for in this story, not where it stands, not who uses it. A meaning is on the page before the
+  story has said anything, so it is held to the rule of the reading layer by being about the word alone.
+- **On the page.** A word of the glossary has a dashed underline in the story, its meaning as its tooltip; a click
+  opens the meaning in the details panel. A word inside a name is not marked there (the name is a link to its
+  card): the card lists the words of its name with their meanings, and an entry's details list those of its
+  quote.
+- **Checked.** The validator: each of a case's own entries is a word of its text, with a meaning. A test: each
+  shared entry is a word of some case's text. The path check: a marked word opens its meaning.
+- **A case's version does not move** when its glossary changes.
 
 ## The world model as data (`world/`)
 

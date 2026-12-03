@@ -547,6 +547,11 @@ const mode = deliveryMode(caseData);
     const { presentErrors } = await import('../engine/present.js'), { timeOrder } = await import('../engine/world.js');
     for (const m of presentErrors(caseData, new Map(allEntities.map((e) => [e.id, e])), new Map(times.map((t) => [t.id, t])), timeOrder(times).lt, read('world/facts.json').facts)) err('case.json', m);
 }
+// The glossary (engine/glossary.js): the case's own entries are words of its text, each with a meaning (or left out).
+if (fs.existsSync(path.join(dir, 'world/glossary.json'))) {
+    const { glossaryErrors } = await import('../engine/glossary.js');
+    for (const m of glossaryErrors(read('world/glossary.json').words, [...story, ...[...stories.values()].flat()].filter((p) => typeof p === 'string'), { own: true })) err('glossary.json', m);
+}
 if (!['paragraph', 'earned'].includes(mode)) err('case.json', `delivery mode ${mode}: paragraph or earned`);
 if (mode === 'earned') {
     const d = caseData.delivery;

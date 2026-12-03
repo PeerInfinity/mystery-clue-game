@@ -457,6 +457,17 @@ if (BRIDGE && !EARNED && !failures && STOP >= 1e9) {
         else console.log(`  the bridge: each of the ${Object.keys(obsLoops).length} observations has its loop`);
     }
 }
+// The glossary: a word of it met in the story is marked there, and opens its meaning in the details panel.
+if (!failures && STOP >= 1e9) {
+    const marked = await ev(`document.querySelectorAll('#story a.gword[data-word]').length`);
+    if (marked) {
+        const word = await ev(`document.querySelector('#story a.gword[data-word]').dataset.word`);
+        await click('#story a.gword[data-word]');
+        const got = await ev(`({ h: document.querySelector('#detail h2')?.textContent, m: document.querySelector('#detail [data-gloss-means]')?.textContent ?? '' })`);
+        if (got.h !== word || !got.m.trim()) { failures++; console.log(`FAIL the glossary: "${word}" did not open its meaning (${J(got)})`); }
+        else console.log(`  the glossary: ${marked} words marked in the story in view; "${word}" opens its meaning`);
+    }
+}
 await dump();
 if (early.length) console.log(`${early.length} move(s) allowed before their paragraph`);
 console.log(`${failures ? `${failures} failure(s)` : 'all moves played'} in ${Math.round((Date.now() - t0) / 1000)} s`);

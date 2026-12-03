@@ -3405,6 +3405,27 @@ script that found each fact's paragraph from its quote; the data files are the s
       was heard in stands.
     - *Checked:* the path check played against the stand-in host asks that every observation has a loop no
       later than the present one; every page check on The Noon Bell.
+186. **The stories are to be easy for a reader of today; a glossary, for the ones already written (2026-12-03;
+    the user's ruling).** The user: the stories so far "are set in an old period, with that period's voice, which
+    makes it harder to read for a modern reader. I don't remember us making this decision on purpose, it just
+    happened somehow. Possibly a result of starting with the Sherlock Holmes stories. I would prefer for the
+    stories to be easier to understand for a modern reader."
+    - *Ruled:* the stories already written stay as they are for now. Words in them that a reader of today may
+      not know get glossary entries, shown in the details panel. A new story does not take a period voice by
+      default.
+    - *Chosen, of the alternatives laid out:* a shared list with a case's own entries added (not a list per
+      case, and not a field on each entity, since most of the hard words name no entity of the case); shown in
+      the details panel and marked in the story text (not in the panel only, where a reader cannot tell which
+      words have an entry); meanings held to what the word means, never what the thing is for in the case.
+    - *Built:* `engine/glossary.js`, the shared list (`engine/glossary.json`, 32 words) and the own lists of
+      the three loop cases (The Noon Bell 7, The Same Monday 6, Before the Poll 8). Words with more than one
+      sense in the stories ("press", "copper", "hands", "bill", "pilot") are in the cases' own lists. The
+      format is in `docs/case-format.md`, "The glossary".
+    - *Not done yet:* the own lists of the other cases. Their shared words are marked already.
+    - *Also:* the shared prologue has a second telling in plain modern English
+      (`docs/time-loop-prologue-modern.md`); the first is kept.
+    - *Checked:* the tests (five new), the validator on every case, the path check on the three cases, every
+      page check on The Noon Bell.
 
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 

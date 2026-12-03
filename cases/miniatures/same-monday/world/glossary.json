@@ -1,0 +1,10 @@
+{
+  "words": [
+    {"word": "lead-line", "forms": ["lead-lines"], "means": "A rope with a lead weight, let down from a ship to measure the depth of the water."},
+    {"word": "packet", "forms": ["packet's"], "means": "A ship that sails on a regular route at set times, carrying mail and passengers."},
+    {"word": "pilot", "forms": ["pilot's", "pilot-house"], "means": "A person who steers ships in and out of a harbour, knowing its waters."},
+    {"word": "soundings", "means": "Measurements of the depth of the water, as marked on a chart."},
+    {"word": "tally", "means": "A small tag fixed to a thing to show what it is or whose it is."},
+    {"word": "tide book", "means": "The book in which the times and heights of the tides are written."}
+  ]
+}
