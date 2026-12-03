@@ -47,8 +47,9 @@ const room = await get(`${W}/room.json`).catch(() => null);
 const observations = await get(`${W}/observations.json`).then((x) => x.observations ?? []).catch(() => null);
 // What the statements shown imply when put together (world/implications.json; engine/implications.js): optional,
 // an experiment. Used when Settings has the answers marked from the evidence.
-const writtenRules = await get(`${W}/implications.json`).then((x) => x.implications ?? []).catch(() => []);
-let implications = writtenRules;   // with the rules from the answers' typed forms, once the world is read (below)
+// (null: the case has no file of rules; an empty list: its rules are all the table's, from the typed forms.)
+const writtenRules = await get(`${W}/implications.json`).then((x) => x.implications ?? []).catch(() => null);
+let implications = writtenRules ?? [];   // with the rules from the answers' typed forms, once the world is read (below)
 const data = {
     entities: w.entities, moves: w.moves ?? [], joins: w.joins ?? {}, times: times.times, facts: facts.facts,
     accounts: accounts.accounts, questions: questions.questions, narrators: header.narrators, room,
@@ -66,7 +67,7 @@ document.querySelector('h1 .subtitle').textContent = header.subtitle ?? 'the tim
 for (const a of document.querySelectorAll('a[href="guide.html"]')) a.href = `guide.html${pageUrl().slice(2)}`;
 data.order = timeOrder(data.times);
 data.places = places(data);
-if (writtenRules.length && observations) implications = withTable(writtenRules, data, observations);
+if (writtenRules && observations) implications = withTable(writtenRules, data, observations);
 const prov = provenance(data);
 const allAssertions = assertions(data);
 const assertionById = new Map(allAssertions.map((x) => [x.id, x]));

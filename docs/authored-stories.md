@@ -3330,6 +3330,35 @@ script that found each fact's paragraph from its quote; the data files are the s
     - *Checked:* the tests (one new), the validator, every page check on the case; no other case's table
       rules changed.
 
+182. **The Noon Bell with no written rules: its answers marked from the typed data alone (2026-12-02; the user,
+    offered this or the older cases first: "I want to start with 2").** Spoilers.
+    - *Done.* `world/implications.json` is an empty list: all ten written rules are gone, and with the answers
+      marked from the evidence every answer follows by the table's rules. The page took a case with a file of
+      rules and no rule in it as a case without rules; it now reads an empty list as "the table's rules only"
+      (no file: no rules, as before).
+    - *What changed for the player who has the answers marked from the evidence.*
+      - How: the two ways in and the barred window (2 statements). The whole locks are in no way to the answer:
+        "with a key" is in the answer's words and nothing typed carries it.
+      - Who: the keys' three sightings, the two alibis, "only these three", and "how" solved (5). The answer is
+        now marked as likely, not certain: the rule allows that another key was used. The manager's own keys
+        feed nothing.
+      - Where: the box seen in the copper, alone (1; it was 4). The answers say where the box is from ten until
+        noon on Saturday, the hours it is seen in, so the sighting holds through the whole stretch and the
+        answer is certain. (They said "since Friday at ten"; the sighting then held for part only, and the
+        answer was likely.) Friday's quarter of an hour in the yard, the room and the cobweb feed nothing.
+      - The morning: any one of the sighting at the yard door, the entry made from the visit to the Row, and
+        the empty stool (1; it was 2). Thrale's statement need not be disbelieved first; once the answer
+        follows, the page sets it against his statement by itself.
+    - *Not changed.* A player who marks answers by hand is asked for the same statements as before (the
+      `essential` observations: 2, 6, 4 and 2), so the story's structure, the true path and the export
+      (`6c2ede66fbc0`) are as they were. The eight observations that feed no rule are support.
+    - *What it shows.* The typed rules ask for less than the author did, in three of four questions, and are
+      weaker in one. Each difference is a thing not typed yet: that a lock not forced was opened with a key;
+      that a thing carried into a place and a thing found there are one; that a statement shown false is
+      itself evidence.
+    - *Checked:* the tests, the validator, every page check on the case (the true path by hand and with the
+      answers from the evidence, the autoplay, the hints, the bridge).
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,

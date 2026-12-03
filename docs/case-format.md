@@ -749,6 +749,8 @@ that follows from others, shown by itself the moment they all are.
   observation or of another implication (so they make a tree; of any question), or `{any: [ids]}` for any one of
   several, or `{solved: q}`. Two implications with the same conclusion are two ways to it. `rules_out` crosses those
   answers of `q` out; `concludes` is its answer.
+- A file with an empty list (`"implications": []`) is a case whose rules are all the table's, made from the typed
+  forms (since 2026-12-02; finding 182); no file is a case without rules.
 - With Settings "Answers: marked from the evidence" (`?answers=evidence` for one visit), a question that has
   implications is not marked by the player. An answer is crossed out when an implication that holds rules it out,
   and circled when one concludes it or when every other answer is ruled out; the question is solved when its answer
