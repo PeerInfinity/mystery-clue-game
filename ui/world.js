@@ -563,6 +563,7 @@ function phrase(f) {
             return `${x ? stepText(x) : E} <b>in order that</b> ${f.serves ? phrase(f.serves) : esc(f.value)}${cond}`;
         }
         case 'name': return `${E} is called ${v}`;
+        case 'lock': return `${E}: its lock ${f.neg ? '<b>not</b> ' : ''}${v}${d}`;
         case 'ways_in': return `The ways into ${ent(f.of)}: ${[f.value].flat().map((x) => ent(x)).join(', ')}, and no other${d}`;
         case 'closed_to': return `${E} closed to ${esc(SIZE_WORD[f.value] ?? f.value)}${d}`;
         case 'passes': return `${E} lets ${esc(SIZE_WORD[f.value] ?? f.value)} through${d}`;

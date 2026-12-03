@@ -6,7 +6,7 @@
     {"id": "acct.harle", "label": "What Job Harle says of the boiler", "origin": "harle", "how": "saw", "facts": ["f.crabb_boiler"]},
     {"id": "acct.orme", "label": "What Mrs. Orme says of her taproom", "origin": "orme", "how": "saw", "facts": ["f.parrow_inn"]},
     {"id": "acct.dace", "label": "What Mrs. Dace says of her morning and her letter", "origin": "dace", "how": "saw", "facts": ["f.dace_market", "f.dace_home", "f.letter", "f.will_alive", "f.signed"]},
-    {"id": "acct.dace_yard", "label": "What Mrs. Dace says of her lodger", "origin": "dace", "how": "saw", "facts": ["f.thrale_yard", "f.not_room"]},
+    {"id": "acct.dace_yard", "label": "What Mrs. Dace says of her lodger", "origin": "dace", "how": "saw", "facts": ["f.thrale_yard", "f.thrale_heavy", "f.not_room"]},
     {"id": "acct.marlow", "label": "What Peg Marlow says of the overlooker's hours", "origin": "marlow", "how": "saw", "facts": ["f.thrale_by_nine"]},
     {"id": "acct.thrale", "label": "Where Amos Thrale says he has been this morning", "origin": "thrale", "how": "saw", "facts": ["f.thrale_claim"]}
   ]

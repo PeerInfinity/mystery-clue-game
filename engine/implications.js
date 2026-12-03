@@ -310,7 +310,11 @@ export function tableRules(data, observations) {
             });
             const open = q.possibilities.filter((p) => p.via === 'always' && !isRight(q, p.value)).map((p) => p.value);
             const all = (data.facts ?? []).find((f) => f.truth !== false && f.of === q.entry.into && f.attr === 'ways_in' && list(f.value).every((v) => ways.some((p) => p.way === v)) && from1(f));
-            if (open.length && all) out.push({ id: `t.closed.${q.id.replace(/^q\./, '')}.ways`, q: q.id, from: [from1(all).id], says: `${from1(all).says}: there is no other way in`, rules_out: open, table: true });
+            // An answer that says the way was opened with a key (`key: true`) leaves "the same way, forced" among
+            // "something else": that is out only once a true entry says its lock was not forced (`attr: "lock"`,
+            // `value: "forced"`, `neg`), seen at or after the window's end (2026-12-02; finding 183).
+            const whole = ways.filter((p) => p.key).map((p) => (data.facts ?? []).find((f) => { const c = f.truth !== false && f.of === p.way && f.attr === 'lock' && f.value === 'forced' && f.neg && coverOf(f.time); return !!c && order.le(w.end, c.end) && !!from1(f); }));
+            if (open.length && all && whole.every(Boolean)) { const obs = [...new Set([all, ...whole].map((f) => from1(f)))]; out.push({ id: `t.closed.${q.id.replace(/^q\./, '')}.ways`, q: q.id, from: obs.map((o) => o.id), says: `${obs.map((o) => o.says).join('; ')}: there is no other way in`, rules_out: open, table: true }); }
         }
     }
     // A paper that speaks of what was not yet so on its date (2026-11-22; finding 120): an answer that has a thing made
@@ -502,6 +506,43 @@ export function tableRules(data, observations) {
                 });
             }
         }
+    }
+    // Brought there and found there (2026-12-02; finding 183; the user: only where there is one thing of each kind).
+    // The right answer is a thing at a place over a stretch. Somebody is told to have come to that place, or one
+    // it lies in, carrying a thing nobody names (`carrying`, `unnamed: true`) at or before the stretch begins, and
+    // the thing is seen there later, to the stretch's end. Where that is the only unnamed thing brought to the
+    // place and the only named thing found in it, they are one: it has been there since it was brought. The rule
+    // says so as a typed statement too (the thing at that place when it was brought).
+    {
+        const pl = data.places ?? places(data), order = data.order ?? timeOrder(data.times), factsT = (data.facts ?? []).filter((f) => f.truth !== false);
+        const obsOf1 = (qid, f) => observations.find((o) => o.q === qid && !o.if && o.from.every((x) => typeof x === 'string') && o.from.includes(f.id));
+        const at = (f) => f.time?.at ?? f.time?.from ?? null, inside = (v, P) => typeof v === 'string' && pl.chain(v).includes(P);
+        const whereAt = (who, t) => factsT.find((f) => { const c = f.of === who && f.attr === 'location' && !f.neg && coverOf(f.time); return !!c && order.le(c.start, t) && order.le(t, c.end); });
+        for (const q of data.questions) for (const p of q.possibilities ?? []) {
+            const xs = isRight(q, p.value) && p.via !== 'always' ? answerStates(q, p.value) : [], x = xs[0], cx = x && coverOf(x.time);
+            if (xs.length !== 1 || !cx || x.attr !== 'location' || x.neg || kindOf(x.of) === 'person') continue;
+            const brought = factsT.filter((f) => f.attr === 'carrying' && f.unnamed && !f.neg && at(f) != null).map((f) => ({ f, where: whereAt(f.of, at(f)) })).filter((b) => b.where && inside(x.value, b.where.value));
+            for (const b of brought) {
+                const P = b.where.value, t0 = at(b.f);
+                if (!order.le(t0, cx.start) || brought.filter((o) => inside(o.where.value, P) || inside(P, o.where.value)).length !== 1) continue;
+                const found = factsT.filter((f) => f.attr === 'location' && !f.neg && kindOf(f.of) === 'object' && inside(f.value, P) && at(f) != null && order.lt(t0, at(f)));
+                const seen = found.find((f) => { const c = f.of === x.of && inside(f.value, x.value) && coverOf(f.time); return !!c && order.le(cx.end, c.end); });
+                if (!seen || new Set(found.map((f) => f.of)).size !== 1) continue;
+                const obs = [b.f, b.where, seen].map((f) => obsOf1(q.id, f));
+                if (obs.some((o) => !o)) continue;
+                const uniq = [...new Set(obs)];
+                out.push({ id: `t.brought.${q.id.replace(/^q\./, '')}`, q: q.id, from: uniq.map((o) => o.id), says: `${uniq.map((o) => o.says).join('; ')}: one thing was brought there and one thing is found there, so it is the same, and has been there since`, rules_out: [], concludes: p.value, asserts: [{ of: x.of, attr: 'location', value: P, time: { at: t0 } }], table: true });
+            }
+        }
+    }
+    // A question of whether a statement is so (`entry.claim: <the statement's entry>`; 2026-12-02; finding 183): what
+    // the table makes of it waits until the statement is judged, where the question has an observation of the
+    // statement disbelieved (`{doubted: <its telling>}`). That observation is a premise of each of its rules.
+    for (const q of data.questions) {
+        if (!q.entry?.claim) continue;
+        const tells = new Set((data.facts ?? []).filter((f) => f.attr === 'tells' && (data.accounts ?? []).some((a) => a.id === f.value && (a.facts ?? []).includes(q.entry.claim))).map((f) => f.id));
+        const o = observations.find((k) => k.q === q.id && k.from.some((x) => x && typeof x === 'object' && tells.has(x.doubted)));
+        if (o) for (const t of out) if (t.q === q.id && !t.from.includes(o.id)) t.from = [...t.from, o.id];
     }
     return out;
 }

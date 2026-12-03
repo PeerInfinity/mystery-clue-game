@@ -10,7 +10,7 @@
     {"id": "o.crabb", "q": "q.who", "from": ["f.crabb_boiler"], "says": "Crabb stood at the boiler from half past eight until eleven, and never left it", "essential": true, "against": ["crabb"]},
     {"id": "o.parrow", "q": "q.who", "from": ["f.parrow_inn"], "says": "Parrow sat in the Wheatsheaf from nine until eleven", "essential": true, "against": ["parrow"]},
     {"id": "o.where_who", "q": "q.where", "from": [{"solved": "q.who"}], "says": "Amos Thrale took the wages box", "essential": true},
-    {"id": "o.thrale_yard", "q": "q.where", "from": ["f.thrale_yard"], "says": "Thrale came into Mrs. Dace's yard at ten on Friday night with something heavy under his coat, and was a quarter of an hour there", "essential": true},
+    {"id": "o.thrale_yard", "q": "q.where", "from": ["f.thrale_yard", "f.thrale_heavy"], "says": "Thrale came into Mrs. Dace's yard at ten on Friday night with something heavy under his coat, and was a quarter of an hour there", "essential": true},
     {"id": "o.not_room", "q": "q.where", "from": ["f.not_room"], "says": "he took nothing to his room", "against": ["in Thrale's room"]},
     {"id": "o.cobweb", "q": "q.where", "from": ["f.cobweb"], "says": "the hatch of the coal-hole had a cobweb whole across it", "essential": true, "against": ["in the coal-hole"]},
     {"id": "o.copper", "q": "q.where", "from": ["f.box_copper"], "says": "the wages box stood in the wash-house copper, under a lid tied down with new string", "essential": true},

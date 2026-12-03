@@ -866,6 +866,18 @@ that follows from others, shown by itself the moment they all are.
   of the place (`value`: the openings, a list), each the way of one of the answers, rules "something else" out
   (`t.closed.<question>.ways`). Each entry must be what an observation of the question comes from. It needs no
   `world/room.json`.
+- **Opened with a key** (2026-12-02; finding 183). `key: true` beside `way` on an answer: the list of ways is closed
+  only once a true entry says that way's lock was not forced (`attr: "lock"`, `value: "forced"`, `neg: true`), at
+  or after the window's end, under an observation of the question.
+- **Brought there and found there** (2026-12-02; finding 183). An entry of somebody carrying a thing nobody names:
+  `attr: "carrying"`, `unnamed: true`, at a time point, with an entry of where that person was then. Where the
+  right answer's typed form is a thing at a place over a stretch that begins no earlier, the thing is seen at
+  the place to the stretch's end, and that is the only unnamed thing brought to the place (or one it lies in) and
+  the only named thing found in it, the table concludes the answer (`t.brought.<question>`, certain) and asserts
+  the thing at that place when it was brought.
+- **Whether a statement is so** (2026-12-02; finding 183). `entry.claim: <the statement's entry>` on a question:
+  where the question has an observation of that statement disbelieved (`{doubted: <its telling>}`), the
+  observation is a premise of every table rule of the question.
 - **Could not have done it** (2026-11-23; finding 121). `cannot: [<act>]` on an entry of a person: the kinds
   of deed (acts of the table) they could not have done. Under a "who" question whose act is one of them, the
   suspect table marks means against, and the table rules that answer out (`t.cannot.<n>`).

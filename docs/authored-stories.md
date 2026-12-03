@@ -3359,6 +3359,38 @@ script that found each fact's paragraph from its quote; the data files are the s
     - *Checked:* the tests, the validator, every page check on the case (the true path by hand and with the
       answers from the evidence, the autoplay, the hints, the bridge).
 
+183. **The three things finding 182 showed were not typed, typed (2026-12-02; the user: "I want to fix the things
+    you listed as missing in this story. For things being the same, that rule should only apply if there is only
+    one thing in that category").** Spoilers.
+    - *A lock not forced was opened with a key.* An answer that says a way was opened with a key (`key: true`
+      beside its `way`) leaves "the same way, forced" among "something else". The rule that closes the list of
+      ways now also needs, for each such answer, a true entry that the way's lock was not forced (`attr:
+      "lock"`, `value: "forced"`, `neg`), seen at or after the deed's window. The whole locks are that entry
+      (they were free text), and "how" rests on three statements again: the two ways, the window, the locks.
+    - *Brought there and found there* (`t.brought.<question>`). The right answer is a thing at a place over a
+      stretch. Somebody came to that place, or one it lies in, carrying a thing nobody names (`carrying` with
+      `unnamed: true`) when the stretch begins, and the thing is seen there later, to the stretch's end. They
+      are taken as one thing only where that is the one unnamed thing brought to the place and the one named
+      thing found in it (the user's condition, read as: one thing in each of the two kinds the rule compares;
+      nothing is tagged by the author). Then it has been there since it was brought: the answer is certain,
+      and the rule puts "the box at Mrs. Dace's yard at ten on Friday" on the timeline as reasoned. In the
+      case, "something heavy under his coat" is an entry of its own, and the answers of "where" say "since
+      Friday at ten" again: the sighting alone makes the answer likely, and with Friday's coming in, certain.
+    - *A question of whether a statement is so* (`entry.claim: <the statement's entry>`). What the table makes
+      of such a question waits until the statement is judged: where the question has an observation of the
+      statement disbelieved, that observation is a premise of each of its rules. The fourth question names
+      Thrale's statement, so each of its three ways is again a sighting and his statement set down as false.
+    - *What a statement shown false is evidence of* is not typed: no question here asks why he lied. The rule
+      makes the judging of the statement part of the answer; it does not conclude anything from the lie.
+    - *After, with the answers from the evidence:* how 3 statements; who 5, likely (unchanged); where 1 as
+      likely or 2 as certain; the morning 2, three ways. Two observations still feed nothing: that Thrale took
+      the box (in "where": the rule identifies the thing by its being the only one, not by who carried it),
+      and the cobweb (free text; the coal-hole is ruled out by the box being seen elsewhere). In "who", "how
+      solved" is a premise by the typed entry itself and the manager's keys feed nothing.
+    - *Unchanged:* hand marking, the structure's needs, the export (`6c2ede66fbc0`). No other case's table
+      rules changed.
+    - *Checked:* the tests (one new, the three rules), the validator, every page check on the case.
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,

@@ -414,3 +414,36 @@ test('which way in: a way closed to a person through the window is ruled out, an
     assert.deepEqual(got([{ ...bars, time: { at: 't2' } }]), [], 'closed at one moment only');
     assert.deepEqual(got([{ ...two, value: ['door', 'window', 'chimney'] }]), [], 'a way that is no answer leaves the list open');
 });
+
+test('an unforced lock, a thing brought and found, and a question that waits on a statement judged', async () => {
+    const { tableRules } = await import('./implications.js');
+    const t = (id, after) => ({ id, ...(after ? { after } : {}) });
+    const f = (id, x) => ({ id, para: 1, quote: 'x', ...x }), o = (id, q, ...from) => ({ id, q, from, says: id });
+    const base = {
+        times: [t('t0'), t('t1', 't0'), t('t2', 't1')], joins: {}, moves: [], narrators: [{ id: 'n' }],
+        accounts: [{ id: 'acct.a', origin: 'a', how: 'saw', facts: ['f.claim'] }],
+        entities: [{ id: 'n', kind: 'person' }, { id: 'a', kind: 'person' }, { id: 'room', kind: 'place' }, { id: 'yard', kind: 'place' }, { id: 'shed', kind: 'place', within: 'yard' }, { id: 'door', kind: 'object' }, { id: 'window', kind: 'object' }, { id: 'box', kind: 'object' }, { id: 'sack', kind: 'object' }],
+    };
+    // The lock: "by the door, with a key" leaves "the door, forced" open until the lock is seen whole.
+    const how = { id: 'q', label: 'How?', entry: { of: '?', attr: 'action', into: 'room', time: { from: 't0', to: 't1' } }, possibilities: [{ value: 'something else', via: 'always' }, { value: 'by the door, with a key', way: 'door', key: true }, { value: 'by the window', way: 'window' }], answer: 'by the door, with a key' };
+    const two = f('f.two', { of: 'room', attr: 'ways_in', value: ['door', 'window'] }), whole = f('f.whole', { of: 'door', attr: 'lock', value: 'forced', neg: true, time: { at: 't1' } });
+    const closed = (facts) => tableRules({ ...base, questions: [how], facts }, [o('o.two', 'q', 'f.two'), o('o.whole', 'q', 'f.whole')]).filter((r) => r.id === 't.closed.q.ways').map((r) => r.from);
+    assert.deepEqual(closed([two]), [], 'the ways named, and the lock not looked at');
+    assert.deepEqual(closed([two, whole]), [['o.two', 'o.whole']]);
+    // Brought and found: one unnamed thing brought to the place, one named thing found in it.
+    const where = { id: 'q', label: 'Where?', possibilities: [{ value: 'something else', via: 'always' }, { value: 'in the shed', asserts: [{ of: 'box', attr: 'location', value: 'shed', time: { from: 't0', to: 't2' } }] }], answer: 'in the shed' };
+    const came = f('f.came', { of: 'a', attr: 'location', value: 'yard', time: { at: 't0' } }), heavy = f('f.heavy', { of: 'a', attr: 'carrying', value: 'something heavy', unnamed: true, time: { at: 't0' } });
+    const seen = f('f.seen', { of: 'box', attr: 'location', value: 'shed', time: { from: 't1', to: 't2' } });
+    const obs = [o('o.came', 'q', 'f.came', 'f.heavy'), o('o.seen', 'q', 'f.seen'), o('o.sack', 'q', 'f.sack')];
+    const brought = (facts) => tableRules({ ...base, questions: [where], facts }, obs).filter((r) => r.id.startsWith('t.brought')).map((r) => [r.from, r.concludes, r.strength ?? 'certain', r.asserts[0].value]);
+    assert.deepEqual(brought([came, heavy, seen]), [[['o.came', 'o.seen'], 'in the shed', 'certain', 'yard']]);
+    assert.deepEqual(brought([came, heavy, seen, f('f.sack', { of: 'sack', attr: 'location', value: 'yard', time: { at: 't1' } })]), [], 'two things found there: which was brought is not known');
+    assert.deepEqual(brought([came, heavy, seen, f('f.more', { of: 'a', attr: 'carrying', value: 'a bundle', unnamed: true, time: { at: 't0' } })]), [], 'two things brought');
+    assert.deepEqual(brought([came, { ...heavy, unnamed: undefined }, seen]), [], 'a thing that is named is no unnamed thing');
+    // A question of whether a statement is so waits on the statement disbelieved.
+    const so = { id: 'q', label: 'Was it so?', entry: { of: 'box', attr: 'condition', claim: 'f.claim', time: { from: 't0', to: 't2' } }, possibilities: [{ value: 'something else', via: 'always' }, { value: 'in the room', asserts: [{ of: 'box', attr: 'location', value: 'room', time: { from: 't0', to: 't2' } }] }, { value: 'not in the room', asserts: [{ of: 'box', attr: 'location', value: 'room', neg: true, time: { from: 't0', to: 't2' } }] }], answer: 'not in the room' };
+    const facts = [f('f.tells', { of: 'a', attr: 'tells', value: 'acct.a', to: 'n', time: { at: 't2' } }), f('f.claim', { of: 'box', attr: 'location', value: 'room', time: { from: 't0', to: 't2' }, truth: false }), { ...seen, time: { from: 't0', to: 't2' } }];
+    const waits = (observations) => tableRules({ ...base, questions: [so], facts }, observations).map((r) => r.from);
+    assert.ok(waits([o('o.seen', 'q', 'f.seen')]).every((from) => from.join() === 'o.seen'), 'no observation of the statement: nothing waits');
+    assert.ok(waits([o('o.seen', 'q', 'f.seen'), o('o.claim', 'q', { doubted: 'f.tells' })]).every((from) => from.includes('o.claim')));
+});
