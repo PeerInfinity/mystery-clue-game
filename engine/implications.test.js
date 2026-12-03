@@ -398,3 +398,19 @@ test('a state seen is the answer that says it: certain through the whole stretch
     assert.deepEqual(so(seen('room', { from: 't0', to: 't2' })), [], 'another place concludes nothing');
     assert.deepEqual(so(seen('yard', { from: 't0', to: 't2' }, { truth: false })), [], 'a false statement concludes nothing');
 });
+
+test('which way in: a way closed to a person through the window is ruled out, and the ways named close the list', async () => {
+    const { tableRules } = await import('./implications.js');
+    const t = (id, after) => ({ id, ...(after ? { after } : {}) });
+    const base = {
+        times: [t('t0'), t('t1', 't0'), t('t2', 't1')], joins: {}, moves: [], accounts: [], narrators: [{ id: 'n' }],
+        entities: [{ id: 'n', kind: 'person' }, { id: 'room', kind: 'place' }, { id: 'door', kind: 'object' }, { id: 'window', kind: 'object' }],
+        questions: [{ id: 'q', label: 'How?', entry: { of: '?', attr: 'action', into: 'room', time: { from: 't0', to: 't2' } }, possibilities: [{ value: 'something else', via: 'always' }, { value: 'by the door', way: 'door' }, { value: 'by the window', way: 'window' }], answer: 'by the door' }],
+    };
+    const f = (id, x) => ({ id, para: 1, quote: 'x', ...x }), obs = [{ id: 'o.bars', q: 'q', from: ['f.bars'], says: 'bars' }, { id: 'o.two', q: 'q', from: ['f.two'], says: 'two' }];
+    const bars = f('f.bars', { of: 'window', attr: 'closed_to', value: 'person', time: { from: 't0', to: 't2' } }), two = f('f.two', { of: 'room', attr: 'ways_in', value: ['door', 'window'] });
+    const got = (facts) => tableRules({ ...base, facts }, obs).filter((r) => /^t\.way|\.ways$/.test(r.id)).map((r) => [r.id, r.rules_out]);
+    assert.deepEqual(got([bars, two]), [['t.way.2', ['by the window']], ['t.closed.q.ways', ['something else']]]);
+    assert.deepEqual(got([{ ...bars, time: { at: 't2' } }]), [], 'closed at one moment only');
+    assert.deepEqual(got([{ ...two, value: ['door', 'window', 'chimney'] }]), [], 'a way that is no answer leaves the list open');
+});

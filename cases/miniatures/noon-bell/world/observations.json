@@ -1,5 +1,6 @@
 {
   "observations": [
+    {"id": "o.two_ways", "q": "q.how", "from": ["f.two_ways"], "says": "there are two ways into the counting-house, the door and the barred window"},
     {"id": "o.window", "q": "q.how", "from": ["f.window_sound"], "says": "the window's bars were sound, and the dust unbroken along its sill", "essential": true, "against": ["by the window"]},
     {"id": "o.locks", "q": "q.how", "from": ["f.locks_whole"], "says": "the locks of the door and of the press were whole: they were opened with their keys", "essential": true},
     {"id": "o.who_how", "q": "q.who", "from": [{"solved": "q.how"}], "says": "the counting-house was got into by the door, with a key", "essential": true},

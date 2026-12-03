@@ -858,6 +858,12 @@ that follows from others, shown by itself the moment they all are.
 - **An observation from an entry made from a visit** (2026-12-02; finding 180). `from` may name an entry of the
   typed present by its id (`met:<visit>:<person>@<unit>`, `walk:<visit>@<unit>`; "The present, typed"). Its paper
   is the visit's.
+- **Which way in** (2026-12-02; finding 181). A question of how a place was got into: `entry.into: <the place>`,
+  and `way: <an opening>` on each answer that is a way. An answer whose way a true entry closes to a person
+  (`closed_to`) through the entry's whole window is ruled out (`t.way.<n>`); a true entry `attr: "ways_in"`
+  of the place (`value`: the openings, a list), each the way of one of the answers, rules "something else" out
+  (`t.closed.<question>.ways`). Each entry must be what an observation of the question comes from. It needs no
+  `world/room.json`.
 - **Could not have done it** (2026-11-23; finding 121). `cannot: [<act>]` on an entry of a person: the kinds
   of deed (acts of the table) they could not have done. Under a "who" question whose act is one of them, the
   suspect table marks means against, and the table rules that answer out (`t.cannot.<n>`).

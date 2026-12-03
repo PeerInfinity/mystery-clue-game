@@ -3302,9 +3302,33 @@ script that found each fact's paragraph from its quote; the data files are the s
       bars and the whole locks are free text.
     - *The written rules stay*, and where one concludes, the table does not conclude on less: on the page the
       certain written way is still the way, and the typed rules add ways and rule-outs beside it.
-    - *The export:* `visits.json` version `46eeb747552c` (was `e716b50b1127`): one more observation. The
+    - *The export:* `visits.json` version `4439c5c04f4c` (was `e716b50b1127`): one more observation. (This
+      line first gave `46eeb747552c`, the hash of an export made before the visit's paper was listed for the new
+      observation; corrected with finding 181.) The
       Archipelago side was told.
     - *Checked:* the tests (two new, one for each rule), the validator, every page check on the case.
+
+181. **Which way in, typed: the last of The Noon Bell's four answers (2026-12-02; the user: "Please continue").**
+    Spoilers.
+    - *The rule* (`t.way.<n>`, `t.closed.<question>.ways`). A question of how a place was got into names the
+      place (`entry.into`) and gives each answer its way (`way: <an opening>` on the possibility). An answer
+      whose way a true entry closes to a person (`closed_to`, the room format's attribute) through the deed's
+      whole window is ruled out. A true entry that names the ways into the place (`ways_in`, new: a list of
+      openings), each the way of one of the answers, rules "something else" out. Certain, as the entries are.
+    - *Not the room panel.* The sealed-room format (`world/room.json`) has the ways-in table, and switches a
+      panel on with it; a room file without a sealed place would break the page. The rule reads the entries
+      and the question only, so the case has no room file and no panel.
+    - *The case.* "There are two ways into the counting-house" (the first paragraph) is an entry now. The
+      barred window is "closed to a person" from Friday at seven until Saturday at eight, with the bars and
+      the unbroken dust as its detail; it was a free-text condition dated at the visit's hour. It says what
+      held through the night, so it no longer takes the visit's hour.
+    - *Measured:* all 4 answers follow from the typed data and all 6 wrong answers are ruled out (this
+      morning: 0 and 0). "With a key" in the first answer is still only the written rule's (the whole locks
+      are free text): the table concludes "by the door" as the way left.
+    - *The export:* `visits.json` version `6c2ede66fbc0` (was `4439c5c04f4c`): one more observation. The
+      Archipelago side was told, with the correction above.
+    - *Checked:* the tests (one new), the validator, every page check on the case; no other case's table
+      rules changed.
 
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 

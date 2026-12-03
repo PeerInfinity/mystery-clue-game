@@ -293,6 +293,26 @@ export function tableRules(data, observations) {
             }
         }
     }
+    // Which way in (2026-12-02; finding 181): a question of how a place was got into, each answer a way (`way: <an
+    // opening>` on the possibility; `entry.into: <the place>`). An answer whose way a true entry closes to a person
+    // (`closed_to`) through the deed's whole window is ruled out; a true entry that names the ways into the place
+    // (`ways_in`), each the way of one of the answers, rules "something else" out. Certain, as the entries are; each
+    // must be what an observation of the question comes from.
+    {
+        const order = data.order ?? timeOrder(data.times);
+        for (const q of data.questions) {
+            const ways = (q.possibilities ?? []).filter((p) => p.way != null), w = coverOf(q.entry?.time);
+            if (!ways.length || !q.entry?.into || !w) continue;
+            const from1 = (f) => observations.find((o) => o.q === q.id && !o.if && o.from.every((x) => typeof x === 'string') && o.from.includes(f.id));
+            ways.forEach((p) => {
+                const shut = (data.facts ?? []).find((f) => { const c = f.truth !== false && f.of === p.way && f.attr === 'closed_to' && !f.neg && ['person', 'small', 'air'].includes(f.value) && coverOf(f.time); return !!c && order.le(c.start, w.start) && order.le(w.end, c.end) && !!from1(f); });
+                if (shut && !isRight(q, p.value)) out.push({ id: `t.way.${q.possibilities.indexOf(p)}`, q: q.id, from: [from1(shut).id], says: `${from1(shut).says}: nobody came in that way`, rules_out: [p.value], table: true });
+            });
+            const open = q.possibilities.filter((p) => p.via === 'always' && !isRight(q, p.value)).map((p) => p.value);
+            const all = (data.facts ?? []).find((f) => f.truth !== false && f.of === q.entry.into && f.attr === 'ways_in' && list(f.value).every((v) => ways.some((p) => p.way === v)) && from1(f));
+            if (open.length && all) out.push({ id: `t.closed.${q.id.replace(/^q\./, '')}.ways`, q: q.id, from: [from1(all).id], says: `${from1(all).says}: there is no other way in`, rules_out: open, table: true });
+        }
+    }
     // A paper that speaks of what was not yet so on its date (2026-11-22; finding 120): an answer that has a thing made
     // at a time (`asserts: {of, attr: 'made', time: {at}}`), an entry of the thing that gives that date (`dated`), an
     // entry of it that speaks of something (`speaks_of: {of, attr?, value?}`), and an entry of that something which

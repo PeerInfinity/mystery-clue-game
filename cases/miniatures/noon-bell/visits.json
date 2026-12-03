@@ -1,5 +1,5 @@
 {
-  "story": "noon-bell", "case": "cases/miniatures/noon-bell", "version": "4439c5c04f4c",
+  "story": "noon-bell", "case": "cases/miniatures/noon-bell", "version": "6c2ede66fbc0",
   "unit": "hour", "day": 4,
   "visits": [
     {"id":"counting","label":"Look over the counting-house","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"counting","title":"The counting-house"},"act":{"of":"vane","at":"counting_house","with":[]}},
@@ -42,6 +42,7 @@
     {"id":"aldous","kind":"person","name":"Mr. Aldous"}
   ],
   "observations": [
+    {"id":"o.two_ways","q":"q.how","essential":false,"papers":[],"requires":[]},
     {"id":"o.window","q":"q.how","essential":true,"papers":["counting"],"requires":[]},
     {"id":"o.locks","q":"q.how","essential":true,"papers":["counting"],"requires":[]},
     {"id":"o.who_how","q":"q.who","essential":true,"papers":[],"requires":["q.how"]},

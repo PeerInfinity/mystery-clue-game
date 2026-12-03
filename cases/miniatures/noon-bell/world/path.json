@@ -4,6 +4,7 @@
     {"at": 2, "do": "visit", "file": "counting", "for_q": ["q.how"], "why": "The counting-house first: how was it got into?"},
     {"at": ["counting:2"], "do": "link", "entry": "f.window_sound", "q": "q.how", "see": "dust unbroken", "for_q": ["q.how"], "why": "Four bars sound in the stone and the dust never stirred: nobody came by the window."},
     {"at": ["counting:2"], "do": "cross", "q": "q.how", "pick": "by the window", "for_q": ["q.how"], "why": "Not by the window."},
+    {"at": [1], "do": "link", "entry": "f.two_ways", "q": "q.how", "see": "two ways", "for_q": ["q.how"], "why": "Two ways in, and no third."},
     {"at": ["counting:1"], "do": "link", "entry": "f.locks_whole", "q": "q.how", "see": "neither forced", "for_q": ["q.how"], "why": "Both locks whole: they were opened with their keys."},
     {"at": ["counting:1", "counting:2"], "do": "circle", "q": "q.how", "pick": "by the door, with a key", "for_q": ["q.how"], "why": "By the door, then, and with a key."},
     {"at": ["counting:3"], "do": "link", "entry": "f.aldous_keys", "q": "q.who", "see": "watch-chain", "for_q": ["q.who"], "why": "Mr. Aldous's own set never left him: it was the second set."},
