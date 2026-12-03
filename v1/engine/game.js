@@ -297,6 +297,9 @@ export class Game {
             // The same cards every time (a hash of the id), and a larger share keeps every card a smaller one did.
             let h = 2166136261;
             for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619);
+            // Mixed (the fmix32 finaliser): unmixed, ids that differ only in a last digit fall within about 2% of
+            // each other, so a numbered family of cards was nearly always left out or kept as a whole.
+            h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
             if ((h >>> 0) / 4294967296 >= share) this.hidden.add(id);
         }
     }
