@@ -1,0 +1,21 @@
+{
+  "words": [
+    {"word":"bar","means":"A bank of sand across the mouth of a harbour, which ships can cross only when the water is high enough."},
+    {"word":"bond","means":"Goods in bond are kept locked up by the customs until the tax on them is paid. The bond store is where they are kept, and the bond ledger is the book that records them."},
+    {"word":"cast","means":"To cast an account is to add it up."},
+    {"word":"cleared outwards","means":"Given the customs' leave to sail with her cargo."},
+    {"word":"Collector","means":"The chief officer of a custom house."},
+    {"word":"Custom House","means":"The government office at a port where the taxes on goods coming in and going out are collected."},
+    {"word":"duty","forms":["duties"],"means":"A tax on goods."},
+    {"word":"fast","means":"Shut tight and locked."},
+    {"word":"hand","means":"Handwriting."},
+    {"word":"hard","means":"A firm stretch of beach where boats are pulled up."},
+    {"word":"mole","means":"A long stone pier built out into the sea to shelter a harbour."},
+    {"word":"night watch","means":"A watchman who keeps guard through the night."},
+    {"word":"press","means":"A tall cupboard."},
+    {"word":"slate","means":"A grey stone that splits into thin sheets, used for roofs."},
+    {"word":"staith","means":"A wharf where coal is loaded into ships."},
+    {"word":"Surveyor","forms":["surveyor"],"means":"An inspector: for the Board of Customs, an officer sent to examine a custom house's books."},
+    {"word":"Venn master","forms":["master of the brig"],"means":"The master of a ship is her captain."}
+  ]
+}

@@ -3417,11 +3417,19 @@ script that found each fact's paragraph from its quote; the data files are the s
       case, and not a field on each entity, since most of the hard words name no entity of the case); shown in
       the details panel and marked in the story text (not in the panel only, where a reader cannot tell which
       words have an entry); meanings held to what the word means, never what the thing is for in the case.
-    - *Built:* `engine/glossary.js`, the shared list (`engine/glossary.json`, 32 words) and the own lists of
+    - *Built:* `engine/glossary.js`, the shared list (`engine/glossary.json`, 32 words at first) and the own lists of
       the three loop cases (The Noon Bell 7, The Same Monday 6, Before the Poll 8). Words with more than one
       sense in the stories ("press", "copper", "hands", "bill", "pilot") are in the cases' own lists. The
       format is in `docs/case-format.md`, "The glossary".
-    - *Not done yet:* the own lists of the other cases. Their shared words are marked already.
+    - *The other cases, the same day (the user read the first lists: "That looks good").* Every case now has
+      its words: the shared list is 77 words, and 38 of the 43 cases have a list of their own (the others need
+      none). A variant of a story has only the entries its own text uses. Words whose sense is the story's
+      own stay in the case ("hand" for handwriting, "fast" for shut, "slate" twice with two meanings, "bond",
+      "bar"). A shared word that a case uses only inside a name is left out there by a `null` entry ("Holm
+      Lodge", "Marrow Quay"). Every match of a word with more than one sense was read in its sentence.
+    - *To watch:* "font" in The Will in the Bible is explained as the basin for a baptism. That is the word's
+      plain meaning, and it is also the knowledge that question's reasoning needs. It is kept, and said to the
+      user.
     - *Also:* the shared prologue has a second telling in plain modern English
       (`docs/time-loop-prologue-modern.md`); the first is kept.
     - *Checked:* the tests (five new), the validator on every case, the path check on the three cases, every
