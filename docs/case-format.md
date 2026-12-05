@@ -26,6 +26,7 @@ else. Every JSON file is one object per line inside its list.
 | `world/questions.json` | yes | The questions, their possibilities and answers. |
 | `world/strains.json` | no | Likely clashes; without it the page shows none. |
 | `world/room.json` | no | The arrangement of a room: openings and a sealed place. Without it the page has no room panel. See "The arrangement of a room". |
+| (in `case.json`) `prologue` | no | The shared prologue the page shows as the Story panel's first tab: the name of a text of `engine/prologues/`. See "The prologue". |
 | `world/glossary.json` | no | The case's own words explained for a reader of today, added to the shared list. See "The glossary". |
 | `world/observations.json` | no | What an entry shows about a question once the player links them. Without it the page offers no links. See "Observations". |
 | `world/implications.json` | no | An experiment: what the statements shown imply when put together, and which answers that rules out or concludes. Used when Settings has the answers marked from the evidence. |
@@ -325,6 +326,17 @@ the earlier, flat form of the goal's, kept for a host that reads it. The goal is
 `?bridge=stub` puts a stand-in host in the page's own window (the placement of `?seed=`), for the checks;
 `scripts/fixtures/bridge-host.html?case=<dir>&seed=<n>` frames the page with the same stand-in, across two windows,
 to try it by eye. The real host is a module of the web client and is not built yet.
+
+## The prologue
+
+A case's header may name a shared prologue: `"prologue": "keeper-modern"` is the text `engine/prologues/keeper-modern.txt`
+(its first paragraph the title, then the text's paragraphs). The page shows it as the first tab of the Story panel,
+"What everybody knows", marked unread until it is opened: the whole text at once, the glossary's words marked, nothing
+in it to link, and no part of the reading (Read on, from it, reads on in the story). It is the page's own in an
+Archipelago too, and no part of the export. The two texts are the rules of `docs/time-loop-premise.md` as the people
+of the stories would tell them, with no spoilers: `keeper` in the voice of the older stories (The Noon Bell),
+`keeper-modern` in plain modern English (The Closing Film). The Same Monday and Before the Poll, written before
+the rules, name none. The blind solver sees the tab as a player does; its summary says whether it opened it.
 
 ## The glossary
 

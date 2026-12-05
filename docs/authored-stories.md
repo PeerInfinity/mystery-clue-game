@@ -3472,6 +3472,23 @@ script that found each fact's paragraph from its quote; the data files are the s
       that a visit's loop follows, and allows no loop only where the visit was never made. Both loop cases
       pass, and every page check on The Closing Film.
 
+189. **The prologue is shown by the page (2026-12-05; the user's request, and the user's choice of the tab).** The
+    user wanted the prologue readable from the game page "in a way that also works for the blind runs".
+    - *Three places were put to the user:* a first tab of the Story panel; a box above the story's first
+      paragraph; a page of its own, pasted into the solver's prompt. The user chose the tab: the solver gets it as
+      a player does, at the cost that either may skip it.
+    - *Built:* a case's header names its text (`prologue`, a text of `engine/prologues/`; `docs/case-format.md`,
+      "The prologue"). The tab is "What everybody knows", unread until opened, the text whole, the glossary's
+      words marked, nothing to link, no part of the reading. The Closing Film names the modern text, The Noon
+      Bell the older one; The Same Monday and Before the Poll none (written before the rules).
+    - *The two texts moved* from `docs/` to `engine/prologues/` (one copy, the one the page shows).
+    - *The blind solver:* its summary says whether the tab was opened (`prologue_opened`). Its prompt now also
+      asks for a report of anything a sensible person in the narrator's place would plainly do that the story
+      neither allows nor gives a reason against (for the camera and telephone objections of finding 187).
+    - *Checked:* the path check opens the tab and compares its text with the file, on both cases, alone and
+      against the stand-in host; every page check on both. No export's version moved (the header field is no
+      part of it).
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,

@@ -136,7 +136,7 @@ const SYSTEM = (ANSWERS ? `In this game the setting "Answers: marked from the ev
 You see the page as text, and a numbered list of the controls you may use. Each turn you do one thing. You have no tools: do not write tool calls or XML. Reply with only a JSON object, no other text:
 {"thought": "<one or two sentences: what you are doing and why>", "notes": "<your running notes, which replace the previous ones and are all you remember besides your last actions and the thought you had for each: suspects, evidence, what is left to do; under 150 words>", "action": {"click": <number>}}
 or, for a control listed as "select", {"select": <number>, "value": "<one of its options>"}.
-If you notice something wrong, you may add one more field to that object: "report": "<what is wrong and where, in a sentence or two>". Use it for a fault in the story's logic (two things that cannot both be true and are not meant as a lie, a question that cannot be answered from what you have, an answer you were held to that the evidence does not show), a fault in the page (a control that does not do what it says, text that is unclear or misleading), or anything else the game's makers should know. A report changes nothing in the game and is not shown to you again, so make each one once, and only when you are fairly sure; being unsure of an answer is not a fault.
+If you notice something wrong, you may add one more field to that object: "report": "<what is wrong and where, in a sentence or two>". Use it for a fault in the story's logic (two things that cannot both be true and are not meant as a lie, a question that cannot be answered from what you have, an answer you were held to that the evidence does not show), a fault in the page (a control that does not do what it says, text that is unclear or misleading), or anything else the game's makers should know. A report changes nothing in the game and is not shown to you again, so make each one once, and only when you are fairly sure; being unsure of an answer is not a fault. Report also, once each, anything a sensible person in the narrator's place would plainly do or check that the story neither lets you do nor gives a reason against.
 Click a timeline entry to open it in the Detail panel; the Detail panel then offers what you can do with it (trust, "Relevant to…" links, moves). "Read on ▶" reads the next paragraph.
 
 The player's guide follows.
@@ -238,7 +238,7 @@ for (const first = turn; turn < first + MAX; turn++) {
 if (!process.env.DRY) await keep(turn);
 const final = await save();
 const keys = QUESTIONS.map((q) => ({ q: q.id, answer: q.answer, marks: final.marks?.[q.id] ?? {} }));
-const summary = { case: CASE, model, turns: turn, end, solved: Object.keys(final.solved ?? {}), reports, cost_usd: Math.round(cost * 1000) / 1000, answered, marks: keys, links: final.links ?? [], reasoning: final.reasoning ?? [], record: path.relative(ROOT, RUN) };
+const summary = { case: CASE, model, turns: turn, end, solved: Object.keys(final.solved ?? {}), prologue_opened: !!final.prologue, reports, cost_usd: Math.round(cost * 1000) / 1000, answered, marks: keys, links: final.links ?? [], reasoning: final.reasoning ?? [], record: path.relative(ROOT, RUN) };
 fs.writeFileSync(path.join(RUN, 'summary.json'), J(summary, null, 2) + '\n');
 console.log(`\n${end} after ${turn} turns, $${summary.cost_usd} (${model}); record in ${summary.record}`);
 if (!done && !process.env.DRY) console.log(`to go on: CASE=${CASE} RESUME=last MAX=${MAX} node scripts/blind-solve.mjs   (where it stands: STATUS=last)`);

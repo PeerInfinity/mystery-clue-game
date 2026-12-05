@@ -3,6 +3,7 @@
   "title": "The Closing Film",
   "author": "written for this project (a time loop by the rules of docs/time-loop-premise.md, in a modern setting and voice: an offer with its goal, a typed present, windows, and a closing visit that needs the afternoon's evidence)",
   "story": "../story.txt",
+  "prologue": "keeper-modern",
   "delivery": {"day": 5, "unit": "hour", "span": "loop", "clock": ["t.sat_one", "t.sat_two", "t.sat_three", "t.sat_four", "t.sat_five", "t.sat_six"]},
   "files": [
     {"id": "booth", "title": "The projection booth", "short": "Booth", "text": "../files/booth.txt", "delivered": 2, "visit": {"label": "Look over the projection booth", "cost": 1, "act": {"at": "booth"}}},

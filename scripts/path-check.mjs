@@ -88,6 +88,21 @@ const esc = (s) => s.replace(/["\\]/g, '\\$&');
 const LEVELS = { 'ruled out': 0, unlikely: 1, uncertain: 2, likely: 3, confirmed: 4 };
 
 let failures = 0;
+// The prologue a case's header names (docs/case-format.md, "The prologue"): a first tab of the Story panel, unread until
+// opened, the whole text shown, and Read on from it goes on with the story.
+if (header.prologue) {
+    const text = fs.readFileSync(new URL(`../engine/prologues/${header.prologue}.txt`, import.meta.url), 'utf8').trim().split(/\n\s*\n/).map((p) => p.replace(/\s+/g, ' ').trim());
+    const tab = '#story .story-tab[data-story="~prologue"]';
+    const unread = await ev(`document.querySelector(${J(tab)})?.classList.contains('unread') ?? null`);
+    await click(tab);
+    const shown = await ev(`[...document.querySelectorAll('#story p.prologue')].map((p) => p.innerText.replace(/\\s+/g, ' ').trim())`);
+    const title = await ev(`document.querySelector('#story .prologue-title')?.innerText ?? ''`);
+    const opened = (await save()).prologue === true && await ev(`!document.querySelector(${J(tab)}).classList.contains('unread')`);
+    await click('#story .story-tab[data-story="main"]');
+    const back = await ev(`!document.querySelector('#story p.prologue')`);
+    const wrong = unread !== true ? 'no unread tab at the start' : title !== text[0] ? `its title is ${J(title)}` : J(shown) !== J(text.slice(1)) ? `its text is not the file's (${shown.length} paragraphs of ${text.length - 1})` : !opened ? 'opened, it is still marked unread' : !back ? 'the story tab does not bring the story back' : null;
+    if (wrong) { failures++; console.log(`FAIL the prologue: ${wrong}`); } else console.log(`  the prologue: a tab, unread until opened, with the ${shown.length} paragraphs of ${header.prologue}.txt`);
+}
 const fail = (m, why) => { failures++; console.log(`FAIL ¶${atText(m.at)} ${m.do} ${m.q ?? m.of ?? m.a ?? m.key ?? ''}${m.pick ? ' = ' + m.pick : ''}: ${why}`); };
 
 /** Open what a move works on in the detail panel: a fact on the timeline, a question, or a likely clash's side. */

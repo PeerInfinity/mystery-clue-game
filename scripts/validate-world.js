@@ -21,6 +21,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { normalize } from '../engine/story.js';
 import { provenance, loadWorld } from './world-provenance.js';
 import { assertions, contradictions, CLAIM_ATTRS, LEVELS } from '../engine/world.js';
@@ -546,6 +547,12 @@ const mode = deliveryMode(caseData);
 {
     const { presentErrors } = await import('../engine/present.js'), { timeOrder } = await import('../engine/world.js');
     for (const m of presentErrors(caseData, new Map(allEntities.map((e) => [e.id, e])), new Map(times.map((t) => [t.id, t])), timeOrder(times).lt, read('world/facts.json').facts)) err('case.json', m);
+}
+// The prologue (docs/case-format.md, "The prologue"): a text of engine/prologues/, a title and then paragraphs.
+if (caseData.prologue != null) {
+    const f = path.join(path.dirname(fileURLToPath(import.meta.url)), '../engine/prologues', `${caseData.prologue}.txt`);
+    if (typeof caseData.prologue !== 'string' || !/^[a-z0-9-]+$/.test(caseData.prologue) || !fs.existsSync(f)) err('case.json', `prologue ${JSON.stringify(caseData.prologue)}: no such text in engine/prologues/`);
+    else if (fs.readFileSync(f, 'utf8').trim().split(/\n\s*\n/).length < 2) err('case.json', `prologue ${caseData.prologue}: a title and then paragraphs`);
 }
 // The glossary (engine/glossary.js): the case's own entries are words of its text, each with a meaning (or left out).
 if (fs.existsSync(path.join(dir, 'world/glossary.json'))) {

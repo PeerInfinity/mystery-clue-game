@@ -48,6 +48,8 @@ while (todo.length) {
 // The two full cases kept at v2/ (v2/cases/<case>/) are collected the same way.
 // The glossary every case shares (engine/glossary.js).
 files.add(path.join('engine', 'glossary.json'));
+// The shared prologues a case's header may name (docs/case-format.md, "The prologue").
+for (const f of fs.readdirSync(path.join(root, 'engine', 'prologues'))) files.add(path.join('engine', 'prologues', f));
 const worlds = [...fs.readdirSync(path.join(root, 'cases')).filter((d) => d !== 'miniatures').map((d) => path.join('cases', d)), ...fs.readdirSync(path.join(root, 'cases', 'miniatures')).map((d) => path.join('cases', 'miniatures', d)), ...fs.readdirSync(path.join(root, 'v2', 'cases')).map((d) => path.join('v2', 'cases', d))];
 for (const dir of worlds) {
     const world = path.join(dir, 'world');

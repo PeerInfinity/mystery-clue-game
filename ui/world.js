@@ -83,6 +83,11 @@ const story = paragraphs(text);
 const files = header.files ?? [];
 const fileTexts = await Promise.all(files.map((f) => get(`${W}/${f.text}`, 'text')));
 const fileById = new Map(files.map((f) => [f.id, f]));
+// The shared prologue of the time loop stories (docs/time-loop-premise.md), where the case's header names one
+// (`prologue`, a text of `engine/prologues/`): its title, then its paragraphs. A tab of the story, read whole, with
+// nothing in it to link or to count as read of the case.
+const PRO = '~prologue';
+const PROLOGUE = header.prologue ? await fetch(`engine/prologues/${header.prologue}.txt`).then((r) => (r.ok ? r.text() : null)).then((t) => (t ? paragraphs(t) : null)).catch(() => null) : null;
 const stories = new Map([[MAIN, story], ...files.map((f, i) => [f.id, paragraphs(fileTexts[i])])]);
 const storyIds = [...stories.keys()];
 const lastOf = (id) => (stories.get(id)?.length ?? 1) - 1;
@@ -265,7 +270,7 @@ const source = ap ? {
 };
 // A reply (a file with `reply: <question>`) comes when its question is solved, whatever brings the papers.
 const replyOf = new Map(files.filter((f) => f.reply != null).map((f) => [f.reply, f]));
-const delivered = (id) => id === MAIN || (fileById.has(id) && (fileById.get(id).visit ? (ap ? source.held().has(id) : state.visits?.first?.[id] != null) : fileById.get(id).reply != null ? !!state.solved?.[fileById.get(id).reply] : EARNED ? source.held().has(id) : fileById.get(id).delivered == null || seen(fileById.get(id).delivered)));
+const delivered = (id) => id === MAIN || (id === PRO && !!PROLOGUE) || (fileById.has(id) && (fileById.get(id).visit ? (ap ? source.held().has(id) : state.visits?.first?.[id] != null) : fileById.get(id).reply != null ? !!state.solved?.[fileById.get(id).reply] : EARNED ? source.held().has(id) : fileById.get(id).delivered == null || seen(fileById.get(id).delivered)));
 /** Can this question be solved now (earned papers): not solved, its papers come, what it rests on solved. Otherwise always. */
 // In an Archipelago the question is the host's, whose rules are the export's (scripts/export-rules.mjs): the logic read
 // with the case's implications, where a question has every way the evidence can settle it, not only the path's.
@@ -449,7 +454,7 @@ if (!Array.isArray(state.held)) state.held = [];
 const freshRoom = () => ({ ways: {}, got: [], route: [] });
 if (!Array.isArray(state.links)) state.links = [];
 state.room = { ...freshRoom(), ...(state.room ?? {}) };
-const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ para: state.para, log: state.log, story: state.story, hideOut: state.hideOut, greyClash: state.greyClash, autoAgree: state.autoAgree, trust: state.trust, marks: state.marks, reasoning: state.reasoning, room: state.room, links: state.links, qOrder: state.qOrder, history: state.history, view: state.view, depth: state.depth, qOpen: state.qOpen, cardsOpen: state.cardsOpen, sourcesOpen: state.sourcesOpen, hintWait: state.hintWait, gate: state.gate, layout: state.layout, panels: state.panels, theme: state.theme, onlyMoves: state.onlyMoves, held: state.held, solved: state.solved, seed: state.seed, tried: state.tried, visits: state.visits, linkRule: state.linkRule, leftList: state.leftList, leftOpen: state.leftOpen, answerRule: answerParam ?? state.answerRule })); } catch { /* not saved */ } };
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ para: state.para, log: state.log, story: state.story, prologue: state.prologue, hideOut: state.hideOut, greyClash: state.greyClash, autoAgree: state.autoAgree, trust: state.trust, marks: state.marks, reasoning: state.reasoning, room: state.room, links: state.links, qOrder: state.qOrder, history: state.history, view: state.view, depth: state.depth, qOpen: state.qOpen, cardsOpen: state.cardsOpen, sourcesOpen: state.sourcesOpen, hintWait: state.hintWait, gate: state.gate, layout: state.layout, panels: state.panels, theme: state.theme, onlyMoves: state.onlyMoves, held: state.held, solved: state.solved, seed: state.seed, tried: state.tried, visits: state.visits, linkRule: state.linkRule, leftList: state.leftList, leftOpen: state.leftOpen, answerRule: answerParam ?? state.answerRule })); } catch { /* not saved */ } };
 // `?answers=evidence` (or `hand`) sets how answers are marked, for the checks and the blind solver.
 // Not saved: the address says it for this visit only.
 let answerParam = null;
@@ -1601,7 +1606,8 @@ function render() {
     const qList = document.querySelector('#q-box ol');
     const qScroll = qList?.scrollTop ?? 0;
     // The reading controls work on the story shown in the Story panel (the main story, or a file).
-    const sid = state.story, at = reading.readTo(sid);
+    // (The prologue is no part of the reading: with it shown, the reading controls are the main story's.)
+    const sid = state.story === PRO ? MAIN : state.story, at = reading.readTo(sid);
     document.getElementById('para').value = at;
     document.getElementById('para').max = lastOf(sid);
     document.getElementById('next').disabled = at >= lastOf(sid);
@@ -1614,7 +1620,7 @@ function render() {
 
     // The story so far, the newest paragraph last and in view.
     const st = document.getElementById('story');
-    st.innerHTML = storyTabsHtml() + (at ? stories.get(sid).slice(1, at + 1).map((p, i) => `<p class="sp${i + 1 === at && reading.log.at(-1) === `${sid}:${at}` ? ' now' : ''}" data-sp="${esc(`${sid}:${i + 1}`)}">${paraSpan(sid === MAIN ? i + 1 : `${sid}:${i + 1}`)} ${paraHtml(sid, i + 1)}</p>`).join('')
+    st.innerHTML = state.story === PRO ? storyTabsHtml() + prologueHtml() : storyTabsHtml() + (at ? stories.get(sid).slice(1, at + 1).map((p, i) => `<p class="sp${i + 1 === at && reading.log.at(-1) === `${sid}:${at}` ? ' now' : ''}" data-sp="${esc(`${sid}:${i + 1}`)}">${paraSpan(sid === MAIN ? i + 1 : `${sid}:${i + 1}`)} ${paraHtml(sid, i + 1)}</p>`).join('')
         : `<p class="muted small">${esc(fileById.get(sid)?.title ?? '')}: this paper is open, and nothing of it is read yet. <button type="button" class="read-first" data-read-first>Read its first paragraph ▶</button> <span class="muted">(<b>Read on ▶</b>, above, does the same.)</span></p>`) + paperNotes() + visitsHtml();
     // Only a new paragraph scrolls the story to its end: a click elsewhere leaves it where the player put it.
     const shownKey = `${sid}:${at}`;
@@ -2400,8 +2406,14 @@ function paperNotes() {
 }
 /** Under the lock `new-reading`, away from the office: a paper not yet begun is listed and not opened. */
 const shut = (id) => locked() && ap.lock === 'new-reading' && id !== MAIN && reading.readTo(id) === 0;
+const proTab = () => (PROLOGUE ? `<button type="button" class="story-tab${state.story === PRO ? ' on' : ''}${!state.prologue ? ' unread' : ''}" data-story="${PRO}" title="${state.prologue ? 'What everybody in this story knows about time loops' : 'Not read yet: what everybody in this story knows about time loops'}">What everybody knows</button>` : '');
+/** The prologue as the Story panel shows it: its title and every paragraph, the glossary's words marked. */
+function prologueHtml() {
+    const para = (p) => { let out = '', at = 0; for (const g of GLOSSARY.length ? glossarySpans(p, GLOSSARY) : []) { out += `${esc(p.slice(at, g.start))}<a class="gword" data-word="${esc(g.word)}" title="${esc(glossByWord.get(g.word).means)}">${esc(p.slice(g.start, g.end))}</a>`; at = g.end; } return out + esc(p.slice(at)); };
+    return `<h3 class="prologue-title">${esc(PROLOGUE[0])}</h3>${PROLOGUE.slice(1).map((p) => `<p class="sp prologue">${para(p)}</p>`).join('')}<p class="small muted">This is common knowledge in the story's world. It says nothing about the case, and there is nothing in it to link.</p>`;
+}
 function storyTabsHtml() {
-    if (!files.length) return '';
+    if (!files.length && !PROLOGUE) return '';
     const tab = (id, title) => {
         const at = reading.readTo(id), last = lastOf(id);
         return `<button type="button" class="story-tab${state.story === id ? ' on' : ''}${!at ? ' unread' : ''}${shut(id) ? ' shut' : ''}" data-story="${esc(id)}" title="${shut(id) ? 'Opened in the office of the case' : at ? `Read to ¶${at} of ${last}` : 'Not read yet'}">${esc(title)} <span class="small muted">${at}/${last}</span></button>`;
@@ -2411,9 +2423,9 @@ function storyTabsHtml() {
     // Papers earned by solving questions: how each came, and nothing about how many are still out or where they are.
     if (EARNED) {
         const how = (f) => { const by = cameBy(f.id); return by === 'start' ? 'in hand from the start' : by && qById.has(by) ? `${f.reply != null ? 'the reply to' : 'brought by solving'} <a class="link" data-q="${esc(by)}">${esc(qLabel(qById.get(by)))}</a>` : ap ? 'come from the Archipelago' : ''; };
-        return `<div class="story-tabs" role="tablist">${tab(MAIN, 'The story')}${shown.map((f) => tab(f.id, f.title)).join('')}</div><details class="papers-box small"><summary>The papers (${shown.length})</summary><ul>${shown.map((f) => `<li><b>${esc(f.title)}</b>: ${how(f)}</li>`).join('')}</ul><p class="muted">${ap ? 'More papers come as the Archipelago sends them.' : 'More papers come as you solve questions.'}</p></details>`;
+        return `<div class="story-tabs" role="tablist">${proTab()}${tab(MAIN, 'The story')}${shown.map((f) => tab(f.id, f.title)).join('')}</div><details class="papers-box small"><summary>The papers (${shown.length})</summary><ul>${shown.map((f) => `<li><b>${esc(f.title)}</b>: ${how(f)}</li>`).join('')}</ul><p class="muted">${ap ? 'More papers come as the Archipelago sends them.' : 'More papers come as you solve questions.'}</p></details>`;
     }
-    return `<div class="story-tabs" role="tablist">${tab(MAIN, 'The story')}${shown.map((f) => tab(f.id, f.title)).join('')}</div>${waiting ? `<p class="small muted story-waiting">${waiting === 1 ? 'One more paper' : `${waiting} more papers`} may come as the story goes on.</p>` : ''}`;
+    return `<div class="story-tabs" role="tablist">${proTab()}${tab(MAIN, 'The story')}${shown.map((f) => tab(f.id, f.title)).join('')}</div>${waiting ? `<p class="small muted story-waiting">${waiting === 1 ? 'One more paper' : `${waiting} more papers`} may come as the story goes on.</p>` : ''}`;
 }
 // --- The story's names, and the Cards.
 // The glossary's words in a paragraph (worked out once), and the line that explains those a piece of text uses.
@@ -2769,14 +2781,14 @@ const readFile = (id, n) => {
     save(); render();
 };
 /** Read on in the story shown in the Story panel. */
-const readShown = (n) => (state.story === MAIN ? setPara(n) : readFile(state.story, n));
+const readShown = (n) => (state.story === MAIN || state.story === PRO ? setPara(n) : readFile(state.story, n));
 let flashGate = false;
 function renderGate() {
     const el = document.getElementById('gate-news');
     const qs = gateAt(state.para + 1);
     const key = qs.map((q) => q.id).join('|');
     el.hidden = !qs.length || gateHidden === key;
-    document.getElementById('next').title = state.story !== MAIN ? `Read the next paragraph of ${fileById.get(state.story)?.title ?? 'this paper'}` : qs.length ? `Before ¶${state.para + 1}: commit to an answer first` : 'Read the next paragraph';
+    document.getElementById('next').title = state.story !== MAIN && state.story !== PRO ? `Read the next paragraph of ${fileById.get(state.story)?.title ?? 'this paper'}` : qs.length ? `Before ¶${state.para + 1}: commit to an answer first` : 'Read the next paragraph';
     if (!qs.length) return;
     const count = (q) => {
         // Marked from the evidence: no count of pieces (an answer can follow more than one way, and the count is
@@ -2845,6 +2857,7 @@ function renderAnswers() {
     el.innerHTML = `<p><b>The story has answered:</b></p><ul>${answerNews.map(line).join('')}</ul><p><button type="button" class="quiet" data-answers-close>Dismiss</button></p>`;
 }
 document.getElementById('next').addEventListener('click', () => {
+    if (state.story === PRO) state.story = MAIN;   // Read on, from the prologue: on with the story
     if (state.story !== MAIN) { readFile(state.story, reading.readTo(state.story) + 1); return; }
     if (gateAt(state.para + 1).length) { gateHidden = null; flashGate = true; render(); return; }
     setPara(state.para + 1);
@@ -3075,7 +3088,7 @@ document.addEventListener('click', (e) => {
     if (vb) { visit(vb.dataset.visit); return; }
     if (e.target.closest('[data-day-end]')) { endDay(); return; }
     const tab = e.target.closest('[data-story]');
-    if (tab) { state.story = tab.dataset.story; save(); render(); return; }
+    if (tab) { state.story = tab.dataset.story; if (state.story === PRO) state.prologue = true; save(); render(); return; }
     const pa = e.target.closest('.para');
     if (pa && !e.target.closest('#story')) {
         // A paragraph number scrolls the story to that paragraph (in its own story's tab).

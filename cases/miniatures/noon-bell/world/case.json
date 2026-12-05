@@ -3,6 +3,7 @@
   "title": "The Noon Bell",
   "author": "written for this project (a time loop by the rules of finding 175: an offer with its goal, a typed present, windows, and a closing visit that needs the morning's evidence)",
   "story": "../story.txt",
+  "prologue": "keeper",
   "delivery": {"day": 4, "unit": "hour", "span": "loop", "clock": ["t.sat_eight", "t.sat_nine", "t.sat_ten", "t.sat_eleven", "t.sat_noon"]},
   "files": [
     {"id": "counting", "title": "The counting-house", "short": "Counting-house", "text": "../files/counting.txt", "delivered": 2, "visit": {"label": "Look over the counting-house", "cost": 1, "act": {"at": "counting_house"}}},
