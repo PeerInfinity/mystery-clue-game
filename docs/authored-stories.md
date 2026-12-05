@@ -3458,6 +3458,12 @@ script that found each fact's paragraph from its quote; the data files are the s
     - *The box lock.* `scripts/with-box.mjs` runs a command under the machine's lock (the user's rule of
       2026-12-04, one browser-heavy job at a time); the page checks of this case ran under it.
     - *Checked:* the validator, the tests, every page check on the case. No other case's version moved.
+    - *The camera and the telephone, answered in the text (2026-12-05; the user agreed to the plan):* the
+      manager says in passing that the one camera looks at the till, as she says of the lock; the narrator says
+      that nobody tells you over the telephone where they were, and that asking warns whoever took it. Two other
+      ways were put aside: the camera as evidence (a visit more, and the case's logic and version changed), and
+      both under the things that cannot be done (that list is for what a person plainly would do). No typed
+      data changed; the version is the same.
     - *Not done:* a blind run (it costs money and needs the user's word).
 
 188. **In an Archipelago, the loop a visit was first made in is the host's record's to say (2026-12-05; a defect
