@@ -1,0 +1,13 @@
+{
+  "accounts": [
+    {"id": "acct.okafor", "label": "What Dana Okafor sees and hears herself", "origin": "okafor", "how": "saw", "facts": ["f.okafor_role", "f.drive_in", "f.door_locked", "f.drive_gone", "f.two_ways", "f.offer", "f.terms", "f.aziz_office", "f.locks_whole", "f.hatch_sound", "f.hatch_bar", "f.calder_tells", "f.aziz_tells", "f.nolan_tells", "f.tan_tells", "f.joss_tells", "f.joss_believes", "f.joss_tells_basement", "f.tape", "f.drive_cage", "f.gw_how", "f.gw_who", "f.gw_where", "f.reyes_door", "f.box_empty", "f.sousa_tells", "f.reyes_tells", "f.gw_afternoon"]},
+    {"id": "acct.calder", "label": "What Ruth Calder says of the key cards", "origin": "calder", "how": "saw", "facts": ["f.calder_card", "f.spare_card"]},
+    {"id": "acct.aziz", "label": "What Farida Aziz says of the spare card and the office", "origin": "aziz", "how": "saw", "facts": ["f.card_there", "f.card_gone", "f.card_back", "f.three", "f.reyes_lives"]},
+    {"id": "acct.nolan", "label": "What Greg Nolan says of his bar", "origin": "nolan", "how": "saw", "facts": ["f.hart_bar"]},
+    {"id": "acct.tan", "label": "What Mei Tan says of the late session", "origin": "tan", "how": "saw", "facts": ["f.boyd_gym"]},
+    {"id": "acct.joss", "label": "What Joss Whitaker says of his afternoon and his text", "origin": "whitaker", "how": "saw", "facts": ["f.joss_pitches", "f.joss_home", "f.text", "f.nell_born", "f.named"]},
+    {"id": "acct.joss_basement", "label": "What Joss Whitaker says of his flatmate", "origin": "whitaker", "how": "saw", "facts": ["f.reyes_basement", "f.reyes_heavy", "f.not_room"]},
+    {"id": "acct.sousa", "label": "What Ana Sousa says of the usher's hours", "origin": "sousa", "how": "saw", "facts": ["f.reyes_by_two"]},
+    {"id": "acct.reyes", "label": "Where Tomas Reyes says he has been today", "origin": "reyes", "how": "saw", "facts": ["f.reyes_claim"]}
+  ]
+}

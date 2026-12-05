@@ -3435,6 +3435,31 @@ script that found each fact's paragraph from its quote; the data files are the s
     - *Checked:* the tests (five new), the validator on every case, the path check on the three cases, every
       page check on The Noon Bell.
 
+187. **The Closing Film: a second loop case, modern in setting and voice (2026-12-05; the user's request, relayed
+    by the Archipelago-CC side and confirmed here).** The user there: "A new world, at least the size of The Noon
+    Bell, and told with a modern voice." The premise, the names and the plan were put to the user in this session:
+    "I agree with this plan."
+    - *The case* (`cases/miniatures/closing-film`; spoilers). The hard drive with the only finished copy of a
+      film festival's closing film is gone from the locked projection booth of a small cinema. The Keeper offers
+      the projectionist the five hours from one until six, the goal being the drive back in the booth with the
+      proof gathered in one afternoon. She cannot call the police, open anyone's bag or locker, or go where she
+      is not let in. She is believed by telling a man what his sister will text him before the baby is born.
+    - *On The Noon Bell's plan, deliberately.* The same four questions in the same chain (how, who, where, and
+      a statement judged), the same typed rules (which way in, a borrowed key, brought and found, a question
+      that names a statement), no written rules. What is new is the story, its people, places and evidence, and
+      one visit more: the roof, a second entry that rules out the hatch. The user was offered a fifth question
+      and a structure of its own, and chose this.
+    - *Against The Noon Bell, as asked:* visits 11 (10); visits with a window 7 (7); questions 4 (4);
+      observations 19 (18); clock times 6 (5); a loop of 5 hours (4); entities in the export 19 (17). Export
+      version `81e1f901cadd`.
+    - *What follows from the typed data:* 4 of 4 answers, 6 of 6 wrong answers ruled out, as in The Noon Bell.
+    - *Modern objections met in the text:* the door's lock keeps no record, by the manager's word. Nothing is
+      said of cameras or of phoning the suspects; a blind run would show whether a reader asks.
+    - *The box lock.* `scripts/with-box.mjs` runs a command under the machine's lock (the user's rule of
+      2026-12-04, one browser-heavy job at a time); the page checks of this case ran under it.
+    - *Checked:* the validator, the tests, every page check on the case. No other case's version moved.
+    - *Not done:* a blind run (it costs money and needs the user's word).
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,

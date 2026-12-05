@@ -1,0 +1,23 @@
+{
+  "observations": [
+    {"id": "o.two_ways", "q": "q.how", "from": ["f.two_ways"], "says": "there are two ways into the booth, the door and the roof hatch"},
+    {"id": "o.hatch", "q": "q.how", "from": ["f.hatch_sound"], "says": "the roof hatch was painted shut, and the paint unbroken round its frame", "essential": true, "against": ["by the roof hatch"]},
+    {"id": "o.hatch_bar", "q": "q.how", "from": ["f.hatch_bar"], "says": "from the roof, the hatch is barred down under a padlock rusted solid", "against": ["by the roof hatch"]},
+    {"id": "o.locks", "q": "q.how", "from": ["f.locks_whole"], "says": "the locks of the booth door and of the cabinet were undamaged: they were opened the way they are meant to be", "essential": true},
+    {"id": "o.who_how", "q": "q.who", "from": [{"solved": "q.how"}], "says": "the booth was got into by the door, with a key card", "essential": true},
+    {"id": "o.calder_card", "q": "q.who", "from": ["f.calder_card"], "says": "Ruth Calder's own card was never off her lanyard", "essential": true},
+    {"id": "o.card", "q": "q.who", "from": ["f.card_there", "f.card_gone", "f.card_back"], "says": "the spare card hung on its hook in the office at ten on Friday night, was gone at eleven, and hung there again at midnight", "essential": true},
+    {"id": "o.three", "q": "q.who", "from": ["f.three"], "says": "only Tomas, Imogen and Callum came into the office between ten and eleven, and nobody else all night", "essential": true},
+    {"id": "o.hart", "q": "q.who", "from": ["f.hart_bar"], "says": "Imogen Hart was at the Tap Room from half past ten until one", "essential": true, "against": ["hart"]},
+    {"id": "o.boyd", "q": "q.who", "from": ["f.boyd_gym"], "says": "Callum Boyd was on the wall at Gridlock from eleven until one", "essential": true, "against": ["boyd"]},
+    {"id": "o.where_who", "q": "q.where", "from": [{"solved": "q.who"}], "says": "Tomas Reyes took the festival drive", "essential": true},
+    {"id": "o.reyes_basement", "q": "q.where", "from": ["f.reyes_basement", "f.reyes_heavy"], "says": "Tomas came in by the basement door at half past midnight with something heavy in a tote bag, and was a quarter of an hour down there", "essential": true},
+    {"id": "o.not_room", "q": "q.where", "from": ["f.not_room"], "says": "he brought nothing up to his room", "against": ["in Tomas's room"]},
+    {"id": "o.tape", "q": "q.where", "from": ["f.tape"], "says": "the bike room door still had the landlord's notice taped across it, the tape unbroken", "essential": true, "against": ["in the bike room"]},
+    {"id": "o.cage", "q": "q.where", "from": ["f.drive_cage"], "says": "the festival drive lay in a cool-box in the storage cage, under a new cable tie", "essential": true},
+    {"id": "o.claim", "q": "q.afternoon", "from": [{"doubted": "f.reyes_tells"}], "says": "Tomas said he was at his desk from half twelve, and that cannot stand", "essential": true},
+    {"id": "o.away", "q": "q.afternoon", "from": ["f.reyes_door"], "says": "at quarter past one Tomas let himself in at the basement door of 14 Weir Street", "essential": true, "against": ["he was at the box office"]},
+    {"id": "o.found", "q": "q.afternoon", "from": ["met:watch:reyes@0"], "says": "between one and two I found Tomas on Weir Street", "against": ["he was at the box office"]},
+    {"id": "o.empty", "q": "q.afternoon", "from": ["f.box_empty"], "says": "before two the box office was shut, and Tomas was not in the foyer", "against": ["he was at the box office"]}
+  ]
+}

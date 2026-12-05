@@ -1,0 +1,25 @@
+{
+  "id": "closing_film",
+  "title": "The Closing Film",
+  "author": "written for this project (a time loop by the rules of docs/time-loop-premise.md, in a modern setting and voice: an offer with its goal, a typed present, windows, and a closing visit that needs the afternoon's evidence)",
+  "story": "../story.txt",
+  "delivery": {"day": 5, "unit": "hour", "span": "loop", "clock": ["t.sat_one", "t.sat_two", "t.sat_three", "t.sat_four", "t.sat_five", "t.sat_six"]},
+  "files": [
+    {"id": "booth", "title": "The projection booth", "short": "Booth", "text": "../files/booth.txt", "delivered": 2, "visit": {"label": "Look over the projection booth", "cost": 1, "act": {"at": "booth"}}},
+    {"id": "roof", "title": "The roof", "short": "Roof", "text": "../files/roof.txt", "delivered": 2, "visit": {"label": "Go up on the roof and look at the hatch from outside", "cost": 1, "act": {"at": "roof"}}},
+    {"id": "office", "title": "The office", "short": "Office", "text": "../files/office.txt", "delivered": 2, "visit": {"label": "Ask Farida Aziz in the office about the spare card", "cost": 1, "act": {"at": "office", "with": ["aziz"]}, "needs": {"read": ["booth"]}, "window": {"fact": "f.aziz_office"}}},
+    {"id": "taproom", "title": "The Tap Room", "short": "Tap Room", "text": "../files/taproom.txt", "delivered": 2, "visit": {"label": "Ask Greg Nolan at the Tap Room", "cost": 1, "act": {"at": "taproom", "with": ["nolan"]}, "needs": {"read": ["office"]}}},
+    {"id": "gridlock", "title": "Gridlock", "short": "Gridlock", "text": "../files/gridlock.txt", "delivered": 2, "visit": {"label": "Ask Mei Tan at Gridlock", "cost": 1, "act": {"at": "gridlock", "with": ["tan"]}, "needs": {"read": ["office"]}}},
+    {"id": "watch", "title": "The bus shelter on Weir Street", "short": "Weir Street", "text": "../files/watch.txt", "delivered": 2, "visit": {"label": "Watch the basement door of 14 Weir Street from the bus shelter", "cost": 1, "act": {"at": "weir_street", "with": ["reyes"]}, "needs": {"solved": ["q.who"]}, "window": {"fact": "f.reyes_door"}}},
+    {"id": "foyer", "title": "The foyer", "short": "Foyer", "text": "../files/foyer.txt", "delivered": 2, "visit": {"label": "Look for Tomas Reyes in the foyer", "cost": 1, "act": {"at": "foyer", "with": ["sousa"]}, "needs": {"solved": ["q.who"]}, "window": {"fact": "f.box_empty"}}},
+    {"id": "tomas", "title": "Tomas at the box office", "short": "Tomas", "text": "../files/tomas.txt", "delivered": 2, "visit": {"label": "Ask Tomas Reyes at the box office where he has been today", "cost": 1, "act": {"at": "box_office", "with": ["reyes"]}, "needs": {"solved": ["q.who"]}, "window": {"fact": "f.reyes_by_two"}}},
+    {"id": "joss", "title": "14 Weir Street", "short": "Joss", "text": "../files/joss.txt", "delivered": 2, "visit": {"label": "Call on Joss Whitaker, Tomas's flatmate, at 14 Weir Street", "cost": 1, "act": {"at": "weir_house", "with": ["whitaker"]}, "needs": {"solved": ["q.who"]}, "window": {"fact": "f.joss_home"}}},
+    {"id": "pitches", "title": "The Canal Road pitches", "short": "Pitches", "text": "../files/pitches.txt", "delivered": 2, "visit": {"label": "Find Joss Whitaker at the Canal Road pitches, and tell him what his sister will text", "cost": 1, "act": {"at": "pitches", "with": ["whitaker"]}, "needs": {"read": ["joss"]}, "window": {"fact": "f.joss_pitches"}}},
+    {"id": "basement", "title": "The basement of 14 Weir Street", "short": "Basement", "text": "../files/basement.txt", "delivered": 2, "visit": {"label": "Bring Ruth Calder to the basement of 14 Weir Street", "cost": 1, "act": {"at": "basement", "with": ["calder", "whitaker"]}, "after": [["office", "pitches"]], "needs": {"read": ["pitches"]}, "window": {"fact": "f.joss_home"}}}
+  ],
+  "narrators": [
+    {"id": "okafor", "name": "Dana Okafor", "kind": "first-person"}
+  ],
+  "subtitle": "Dana Okafor's timeline",
+  "source": {"written": "2026-12-05", "word_count": 1550}
+}

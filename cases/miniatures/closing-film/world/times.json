@@ -1,0 +1,18 @@
+{
+  "times": [
+    {"id": "t.before", "label": "Before"},
+    {"id": "t.fri_nine", "label": "Friday, nine at night", "after": "t.before", "para": 1, "quote": "On Friday at nine at night"},
+    {"id": "t.fri_ten", "label": "Friday, ten at night", "after": "t.fri_nine", "para": "office:2", "quote": "Between ten and eleven"},
+    {"id": "t.fri_half_ten", "label": "Friday, half past ten at night", "after": "t.fri_ten", "para": "taproom:1", "quote": "at half past ten on Friday"},
+    {"id": "t.fri_eleven", "label": "Friday, eleven at night", "after": "t.fri_half_ten", "para": "office:1", "quote": "At eleven I looked up"},
+    {"id": "t.fri_midnight", "label": "Friday, midnight", "after": "t.fri_eleven", "para": "office:1", "quote": "At midnight, when I came back"},
+    {"id": "t.half_midnight", "label": "Friday night, half past midnight", "after": "t.fri_midnight", "para": "pitches:2", "quote": "at half past midnight, Friday night"},
+    {"id": "t.one_am", "label": "Friday night, one in the morning", "after": "t.half_midnight", "para": "taproom:1", "quote": "until I called time at one"},
+    {"id": "t.sat_one", "label": "Saturday, one in the afternoon", "after": "t.one_am", "para": 1, "quote": "On Saturday at one"},
+    {"id": "t.sat_two", "label": "Saturday, two o'clock", "after": "t.sat_one", "para": 2, "quote": "will get to two"},
+    {"id": "t.sat_three", "label": "Saturday, three o'clock", "after": "t.sat_two", "para": 2, "quote": "and three"},
+    {"id": "t.sat_four", "label": "Saturday, four o'clock", "after": "t.sat_three", "para": 2, "quote": "and four"},
+    {"id": "t.sat_five", "label": "Saturday, five o'clock", "after": "t.sat_four", "para": 2, "quote": "and five"},
+    {"id": "t.sat_six", "label": "Saturday, six in the evening", "after": "t.sat_five", "para": 1, "quote": "at six on Saturday"}
+  ]
+}

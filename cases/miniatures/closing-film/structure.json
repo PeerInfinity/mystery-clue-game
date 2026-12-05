@@ -1,0 +1,32 @@
+{
+  "story": "closing-film",
+  "mechanic": "A time loop by the rules of docs/time-loop-premise.md, in a modern setting and voice: the offer and its goal open the story, the present is typed (each visit says where it is and whom it finds), visits have windows that follow from somebody's whereabouts, one person is convinced by being told what has not happened yet, and the closing visit needs the cleaner's word and the flatmate's from the same loop. Three questions rest on one another; the last is answered only by the closing visit.",
+  "note": "Spoilers. Written 2026-12-05, the second case to the rules of the time loop stories and the first told in a modern voice.",
+  "goal": "q.where",
+  "frame": [
+    {"id": "fr.drive", "says": "The festival drive was locked in the booth cabinet and the booth door locked on Friday at nine; on Saturday at one the cabinet stood open and empty. The Keeper offers the five hours from one until six, as many times as needed, until the drive is back in the booth with the proof gathered in one afternoon.", "facts": ["f.okafor_role", "f.drive_in", "f.door_locked", "f.drive_gone", "f.offer", "f.terms", "f.aziz_office"]}
+  ],
+  "questions": [
+    {"id": "q.how", "asks": "How was the booth got into?", "answer": "by the door, with a key card", "others": ["by the roof hatch"], "gate": 3, "needs": [["c.hatch", "c.locks"], ["c.hatch_bar", "c.locks"]], "rules_out": {"by the roof hatch": "c.hatch or c.hatch_bar: painted shut with the paint unbroken, and barred from outside under a rusted padlock"}},
+    {"id": "q.who", "asks": "Who took the festival drive?", "answer": "Tomas Reyes", "others": ["Imogen Hart", "Callum Boyd"], "gate": 3, "requires": ["q.how"], "needs": [["c.calder_card", "c.card", "c.three", "c.hart", "c.boyd"]], "rules_out": {"Imogen Hart": "c.hart: she was at the Tap Room from half past ten until one, and the card was hung back between eleven and midnight", "Callum Boyd": "c.boyd: he was on the wall at Gridlock from eleven until one"}},
+    {"id": "q.afternoon", "asks": "Was Tomas Reyes at the box office between one and two this afternoon?", "answer": "he was not at the box office", "others": ["he was at the box office"], "gate": 3, "needs": [["c.claim", "c.door"], ["c.claim", "c.empty"]], "rules_out": {"he was at the box office": "c.door or c.empty: the narrator saw him at the basement door, or saw the box office shut, in that hour"}},
+    {"id": "q.where", "asks": "Where is the festival drive now?", "answer": "in the storage cage", "others": ["in Tomas's room", "in the bike room"], "gate": 3, "requires": ["q.who"], "needs": [["c.reyes_basement", "c.tape", "c.cage"]], "rules_out": {"in Tomas's room": "c.reyes_basement: his flatmate looked, and he brought nothing up to his room", "in the bike room": "c.tape: the landlord's tape unbroken across its door"}}
+  ],
+  "clues": [
+    {"id": "c.hatch", "source": "Dana Okafor, in the projection booth", "says": "The roof hatch was painted shut years ago and the paint ran unbroken round its frame.", "facts": ["f.hatch_sound"]},
+    {"id": "c.hatch_bar", "source": "Dana Okafor, on the roof", "says": "From outside the hatch is held down by a steel bar under a padlock rusted solid.", "facts": ["f.hatch_bar"]},
+    {"id": "c.locks", "source": "Dana Okafor, in the projection booth", "says": "The locks of the booth door and the cabinet were undamaged: opened the way they are meant to be.", "facts": ["f.locks_whole"]},
+    {"id": "c.calder_card", "source": "Ruth Calder, in the projection booth", "says": "There are two cards; her own was never off her lanyard, and the spare hangs in the office.", "facts": ["f.calder_card", "f.spare_card"]},
+    {"id": "c.card", "source": "Farida Aziz, in the office", "says": "The spare card hung on its hook at ten on Friday night, was gone at eleven, and hung there again at midnight.", "facts": ["f.card_there", "f.card_gone", "f.card_back"]},
+    {"id": "c.three", "source": "Farida Aziz, in the office", "says": "Between ten and eleven only Tomas, Imogen and Callum came into the office, and nobody else all night; Tomas shares a flat at 14 Weir Street.", "facts": ["f.three", "f.reyes_lives"]},
+    {"id": "c.hart", "source": "Greg Nolan, at the Tap Room", "says": "Imogen Hart was at his big table from half past ten until one.", "facts": ["f.hart_bar"]},
+    {"id": "c.boyd", "source": "Mei Tan, at Gridlock", "says": "Callum Boyd was on the wall from eleven until one.", "facts": ["f.boyd_gym"]},
+    {"id": "c.text", "source": "Joss Whitaker, at his door", "says": "He was at the pitches until three and came off to a text from his sister: a baby girl, with a name the parents had told nobody.", "facts": ["f.joss_pitches", "f.joss_home", "f.text", "f.nell_born", "f.named"]},
+    {"id": "c.reyes_basement", "source": "Joss Whitaker, at the pitches", "says": "Told what the text will say before it is sent, he believes; Tomas came in by the basement at half past midnight with something heavy, and brought nothing up to his room.", "facts": ["f.joss_believes", "f.reyes_basement", "f.reyes_heavy", "f.not_room"]},
+    {"id": "c.claim", "source": "Tomas Reyes, at the box office", "says": "He says he has been at his desk since half twelve and has not left the building.", "facts": ["f.reyes_tells", "f.reyes_claim"]},
+    {"id": "c.door", "source": "Dana Okafor, in the bus shelter on Weir Street", "says": "At quarter past one Tomas let himself in at the basement door of number 14 and was out again before half past.", "facts": ["f.reyes_door"]},
+    {"id": "c.empty", "source": "Dana Okafor and Ana Sousa, in the foyer", "says": "Before two the box office was shut and Tomas was not in the foyer; he opens at two and is never late.", "facts": ["f.box_empty", "f.reyes_by_two"]},
+    {"id": "c.tape", "source": "Dana Okafor, in the basement", "says": "The bike room door still had the landlord's notice taped across it, the tape unbroken.", "facts": ["f.tape"]},
+    {"id": "c.cage", "source": "Dana Okafor, in the basement", "says": "The festival drive lay in a cool-box in the storage cage, under a new cable tie.", "facts": ["f.drive_cage"]}
+  ]
+}

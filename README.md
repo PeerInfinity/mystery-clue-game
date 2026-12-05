@@ -47,6 +47,7 @@ evidence leaves.
 [The Last Ferry, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/last-ferry-typed) (The Last Ferry, its text made by a script from its data) ·
 [Before the Poll](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/before-the-poll) (three hours, six places to go, and three questions that rest on one another) ·
 [The Noon Bell](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/noon-bell) (four hours, offered as often as you need them; some doors open only at certain hours, and the proof must be gathered in one morning) ·
+[The Closing Film](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/closing-film) (a modern-day case: five hours, offered as often as you need them, to get a film festival's only finished copy back before it screens) ·
 [The Same Monday, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/same-monday-typed) (the next case, its text and scenes made by a script from its data) ·
 [The Same Monday](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/same-monday) (three hours, places to go, and a morning that begins again) ·
 [The Will in the Bible](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/will-in-the-bible) (a paper that says more than it could have known) ·

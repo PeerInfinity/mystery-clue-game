@@ -87,6 +87,10 @@ on one of them without the user's word.
 - **The Same Monday** and **Before the Poll** were written before the rules. Each tells a loop of three hours
   that nobody offered and nobody else knows of. The user ruled that they stay as written; a new version that
   follows the rules, or a new case, takes their place as the example.
+- **The Closing Film** (2026-12-05) was written to the rules too, in a modern setting and voice, on the same
+  plan as The Noon Bell: the Keeper's offer on the booth stairs, five hours from one until six, a list of things
+  that cannot be done, a flatmate convinced by being told what has not happened yet, and the proof gathered in
+  one afternoon.
 - **The Noon Bell** was written to the rules:
 
 | Rule | In the story |
