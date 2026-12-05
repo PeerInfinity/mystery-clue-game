@@ -451,10 +451,28 @@ if (BRIDGE && !EARNED && !failures && STOP >= 1e9) {
         const now = (await save()).visits.day, wantTabs = [...new Set([...firsts.values()].filter((x) => x < now).concat(now))].sort((x, y) => x - y), tabs = await ev('JSON.stringify(window.__loops.kept())');
         if (tabs !== J(wantTabs)) { failures++; console.log(`FAIL the bridge: the loop tabs are ${tabs}, and the loops with a first visit are ${J(wantTabs)}`); }
         else console.log(`  the bridge: the loop tabs are the loops with a first visit (${wantTabs.join(', ')}), of ${sent.length} in the record`);
-        // Every observation has the loop it was first to hand in (a statement disbelieved: the loop it was heard in), none later than the present.
-        const obsLoops = await ev('window.__loops.observations()'), off = Object.entries(obsLoops).filter(([, l]) => !(Number.isInteger(l) && l >= 1 && l <= now)).map(([id]) => id);
-        if (off.length) { failures++; console.log(`FAIL the bridge: no loop within 1..${now} for ${off.join(', ')}`); }
-        else console.log(`  the bridge: each of the ${Object.keys(obsLoops).length} observations has its loop`);
+        // The loop a visit was first made in is the record's to say, not the moment its paper reached the page: with
+        // the first two loops of the record changed over, a visit of the first is of the second.
+        if (sent.length >= 2 && sent[0].actions.length && sent[1].actions.length) {
+            const x = sent[0].actions.find((a) => !sent[1].actions.some((b) => b.visit === a.visit))?.visit;
+            const swapped = sent.map((r, i) => (i < 2 ? { loop: r.loop, actions: sent[1 - i].actions } : r));
+            await ev(`window.__stub.record(${J(swapped)})`); await sleep(150);
+            const moved = x ? await ev(`window.__loops.visit(${J(x)})`) : 2;
+            await ev(`window.__stub.record(${J(sent)})`); await sleep(150);
+            const back = x ? await ev(`window.__loops.visit(${J(x)})`) : 1;
+            if (moved !== 2 || back !== 1) { failures++; console.log(`FAIL the bridge: the loop of visit ${x} is ${moved} with the record's first two loops changed over, and ${back} with them back (2 and 1 by the record)`); }
+            else console.log(`  the bridge: the loop of visit ${x} follows the host's record (2 with its first two loops changed over, 1 with them back)`);
+        }
+        // Every observation has the loop it was first to hand in (a statement disbelieved: the loop it was heard in), none later
+        // than the present; one that rests on a visit never made has none.
+        const made = new Set(sent.flatMap((r) => r.actions.map((a) => a.visit))), visitFiles = new Set(header.files.filter((f) => f.visit).map((f) => f.id));
+        const factPaper = new Map(JSON.parse(fs.readFileSync(path.join(WORLD, 'facts.json'), 'utf8')).facts.map((f) => [f.id, String(f.given_at ?? f.para).includes(':') ? String(f.given_at ?? f.para).split(':')[0] : null]));
+        const srcIds = (e) => (typeof e === 'string' ? [e] : e?.any ?? (e?.doubted ? [e.doubted] : []));
+        const unmade = new Set(JSON.parse(fs.readFileSync(path.join(WORLD, 'observations.json'), 'utf8')).observations.filter((o) => o.from.flatMap(srcIds).some((id) => { const p = id.startsWith('met:') || id.startsWith('walk:') ? id.split(':')[1].split('@')[0] : factPaper.get(id); return p && visitFiles.has(p) && !made.has(p); })).map((o) => o.id));
+        const obsLoops = await ev('window.__loops.observations()');
+        const off = Object.entries(obsLoops).filter(([id, l]) => (unmade.has(id) ? l != null : !(Number.isInteger(l) && l >= 1 && l <= now))).map(([id]) => id);
+        if (off.length) { failures++; console.log(`FAIL the bridge: the loop is wrong for ${off.join(', ')} (within 1..${now}, or none where its visit was never made)`); }
+        else console.log(`  the bridge: each of the ${Object.keys(obsLoops).length} observations has its loop (${unmade.size} rest on a visit not made, and have none)`);
     }
 }
 // The glossary: a word of it met in the story is marked there, and opens its meaning in the details panel.

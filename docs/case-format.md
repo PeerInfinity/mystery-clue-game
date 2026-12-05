@@ -217,7 +217,8 @@ story of loops, whose rules are finding 175's. All of it is optional, and a case
 - In an Archipelago the day is the host's, so the record of the loops is too: `mystery:state` may carry `record:
   [{loop, actions: [{visit, at}]}]`, the loops the host keeps (every loop played, or fewer), each visit with the unit it began at; the whole list
   every time. Until a host sends it no entry of the present holds. The tabs are the page's own all the same: the
-  loops in which, by the record, some visit is first made, and the present one. The stand-in host sends it by `__stub.record(list)`, and the path check, played against it, sends
+  loops in which, by the record, some visit is first made, and the present one. The loop a visit's entries were
+  learned in is the record's too (the first loop that has the visit), not the loop its paper reached the page in. The stand-in host sends it by `__stub.record(list)`, and the path check, played against it, sends
   what the page would have recorded alone and asks that the last loop's visits are on the timeline.
 
 **Played in an Archipelago** (the page's half, since 2026-11-24; `ui/bridge.js`). A case whose papers are earned can

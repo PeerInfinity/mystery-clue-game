@@ -374,7 +374,10 @@ const heldIn = (f) => heldIndex().at.get(`${f.present.visit}@${f.present.at}`) ?
 /** An entry of the present holds: where the narrator went, in this loop; whom they found, once seen in any loop (nobody else changes). */
 const presentHolds = (f) => { const ds = heldIn(f); return f.present.kind === 'walk' ? ds.includes(state.visits.day) : ds.length > 0; };
 /** The loop an entry was first learned in: an entry of the present when it first held, a visit's when the visit was first made, any other the first. */
-const learnedIn = (f) => { if (f.present) return heldIn(f)[0] ?? null; const r = parseRef(givenAt(f)); return (r && fileById.get(r.story)?.visit ? visitedOn(r.story) : null) ?? 1; };
+// (In an Archipelago the loop a visit was first made in is the host's record's to say: when its paper first reached
+// this page depends on when the page was looking. Without a record, that is all there is. A visit not made yet has no loop.)
+const visitLoop = (id) => (ap ? heldIndex().first.get(id) : null) ?? visitedOn(id);
+const learnedIn = (f) => { if (f.present) return heldIn(f)[0] ?? null; const r = parseRef(givenAt(f)); return r && fileById.get(r.story)?.visit ? visitLoop(r.story) : 1; };
 // What is told or seen on a visit (`at_visit` on a fact of a visit's paper) happened at the hour of the visit: its time
 // is the visit's, in the loop in view where the visit was made in it, else in the last loop before it where it was.
 // (The time object is changed in place, so that what was derived from it at loading follows.) With no record of the
@@ -434,9 +437,9 @@ const sourceLoop = (e) => (typeof e === 'string' ? loopOfId(e)
     : e?.reasoned ? latest([...list(e.premises).map(sourceLoop), ...list(e.of).map(loopOfId)])
     : null);
 const observationLoop = (o) => latest(o.from.map(sourceLoop));
-window.__loops = { kept: () => keptLoops(), tab: () => tabLoop(), actions: () => loops(), record: () => loopRecord(), observations: () => Object.fromEntries((observations ?? []).map((o) => [o.id, observationLoop(o)])) };
+window.__loops = { visit: (id) => visitLoop(id), kept: () => keptLoops(), tab: () => tabLoop(), actions: () => loops(), record: () => loopRecord(), observations: () => Object.fromEntries((observations ?? []).map((o) => [o.id, observationLoop(o)])) };
 /** The day an entry was learned on, when it came by a visit of an earlier day than today's (else null). */
-const earlierDay = (f) => { const r = parseRef(givenAt(f)), d = r && fileById.get(r.story)?.visit ? visitedOn(r.story) : null; return d != null && d < state.visits.day ? { day: d, label: ap ? null : fileById.get(r.story).visit.label } : null; };
+const earlierDay = (f) => { const r = parseRef(givenAt(f)), d = r && fileById.get(r.story)?.visit ? visitLoop(r.story) : null; return d != null && d < state.visits.day ? { day: d, label: ap ? null : fileById.get(r.story).visit.label } : null; };
 const dayTag = (f) => { const e = VISITS.length && !f.present ? earlierDay(f) : null; return e ? ` <span class="day-tag" title="Learned on ${esc(SPAN)} ${e.day}${e.label ? `: ${esc(e.label)}` : ''}">${esc(SPAN)} ${e.day}</span>` : ''; };
 if (!delivered(state.story)) state.story = MAIN;
 /** A paragraph's reference as the player sees it: "¶3" in the main story, "Rudd ¶2" in a file. */

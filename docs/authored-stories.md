@@ -3460,6 +3460,18 @@ script that found each fact's paragraph from its quote; the data files are the s
     - *Checked:* the validator, the tests, every page check on the case. No other case's version moved.
     - *Not done:* a blind run (it costs money and needs the user's word).
 
+188. **In an Archipelago, the loop a visit was first made in is the host's record's to say (2026-12-05; a defect
+    the Archipelago-CC side found on The Closing Film).** Two runs with the same record gave one observation
+    the loop 1 in one run and 5 in the other, and the record said 4.
+    - *Cause:* the loop a visit's entries were learned in came from the loop in which its paper first reached
+      the page, which depends on when the page was looking; a visit with nothing recorded counted as loop 1.
+      The loop tabs already went by the record (finding 184); this did not.
+    - *Now:* with a record, the first loop that has the visit; without one, the loop its paper came in, as
+      before. A visit never made has no loop, so an observation that rests on it has none either (before: 1).
+    - *Checked:* the path check against the stand-in host changes the record's first two loops over and asks
+      that a visit's loop follows, and allows no loop only where the visit was never made. Both loop cases
+      pass, and every page check on The Closing Film.
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,
