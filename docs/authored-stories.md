@@ -3747,9 +3747,12 @@ script that found each fact's paragraph from its quote; the data files are the s
      will use them, which is to be a new one (the user's choice over a second version of The Four O'Clock Alarm).
     - *The format* (`docs/case-format.md`): the header's `effects`, and on a visit `causes`, `needs.caused` and
       `shuts`. Stated in the case as what they are, not as a resource: a reader of the data sees "this unbolts
-      the gate" and "this cannot be done once that has been". For Action Nodes an effect is a resource of the
-      loop that starts at nothing, and a visit that can be shut uses up one unit of a resource the shutting
-      visit also uses up; that is for the other side to compile.
+      the gate" and "this cannot be done once that has been". For Action Nodes an effect reads as a resource of the loop that starts at nothing: a visit that
+      causes it adds one, a visit that needs it requires one. `shuts` has no such reading today (as the
+      Archipelago-CC planning session reported the same day): a resource there starts every loop at nothing, so
+      there is no unit for two visits to draw on. That side would need a base amount for a resource, or a
+      field of its own for a node that refuses others once made; neither exists there. Nor does a way to keep
+      back what a node needs caused, which it would show. Both are for the user to rule on.
     - *Why `shuts` and not only effects:* "only if not done" could be an effect that must be absent. One field
       that names the visits shut says the same and needs no second kind of condition.
     - *Where it is:* the rules of a loop and the search over its plans (`engine/loop.js`, tested), the validator
