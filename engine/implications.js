@@ -313,6 +313,31 @@ export function tableRules(data, observations) {
             }
         }
     }
+    // When a deed was done (2026-12-06; finding 203): the question asks when a typed act was done (`entry.act`, its
+    // thing or item, a place; nobody named), and its answers are stretches (`span: {from, to}` on the possibility).
+    // A true entry an observation of the question comes from that is that act, by anybody, at a time within the
+    // right answer's stretch, concludes it. And where the entry says how things stood before the deed
+    // (`entry.before: {of, attr, value}`: the notes in the tin), a true entry that says so of a time at or after
+    // the end of an answer's stretch rules that answer out: it had not been done yet. Certain, as the entries are.
+    {
+        const pl = data.places ?? places(data), order = data.order ?? timeOrder(data.times);
+        for (const q of data.questions) {
+            const e = q.entry;
+            if (typeof e?.act !== 'string' || e.of !== '?' || !(q.possibilities ?? []).some((p) => p.span)) continue;
+            const deed = (a) => a.attr === 'action' && !a.neg && [a.act ?? []].flat().includes(e.act) && ['thing', 'item'].every((k) => typeof e[k] !== 'string' || a[k] === e[k]) && (typeof e.where !== 'string' || (typeof a.where === 'string' && pl.chain(a.where).includes(e.where)));
+            const before = (a) => !!e.before && a.of === e.before.of && a.attr === e.before.attr && !a.neg && JSON.stringify(a.value) === JSON.stringify(e.before.value);
+            const own = observations.filter((o) => o.q === q.id && !o.if && o.from.every((f) => typeof f === 'string'));
+            (q.possibilities ?? []).forEach((p, n) => {
+                const c = p.span && coverOf(p.span);
+                if (!c) return;
+                for (const o of own) {
+                    const at = (test) => told.filter((a) => o.from.includes(a.fact) && test(a)).map((a) => coverOf(a.time)).filter(Boolean);
+                    if (isRight(q, p.value) && at(deed).some((k) => order.le(c.start, k.start) && order.le(k.end, c.end))) out.push({ id: `t.then.${o.id.replace(/^o\./, '')}`, q: q.id, from: [o.id], says: `${o.says}: that is when it was done`, rules_out: [], concludes: p.value, table: true });
+                    if (!isRight(q, p.value) && at(before).some((k) => order.le(c.end, k.start))) out.push({ id: `t.notyet.${o.id.replace(/^o\./, '')}.${n}`, q: q.id, from: [o.id], says: `${o.says}: it had not been done by then`, rules_out: [p.value], table: true });
+                }
+            });
+        }
+    }
     // Which way in (2026-12-02; finding 181): a question of how a place was got into, each answer a way (`way: <an
     // opening>` on the possibility; `entry.into: <the place>`). An answer whose way a true entry closes to a person
     // (`closed_to`) through the deed's whole window is ruled out; a true entry that names the ways into the place

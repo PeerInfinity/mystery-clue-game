@@ -1,7 +1,7 @@
 {
   "observations": [
     {"id": "o.count_seven", "q": "q.when", "from": ["f.count_seven"], "says": "counted by Ruth Adeyemi at seven, the tin was whole: eleven hundred and sixty pounds", "against": ["before the doors opened"]},
-    {"id": "o.josie_sat", "q": "q.when", "from": ["f.josie_sat"], "says": "by Josie Crane's word, she sat by the tin from seven until the interval, and nobody got at it", "against": ["during the first half"]},
+    {"id": "o.josie_sat", "q": "q.when", "from": ["f.josie_sat"], "says": "by Josie Crane's word, she sat by the tin from seven until the interval, and nobody got at it", "against": ["once the doors were open, before the interval"]},
     {"id": "o.count_eight", "q": "q.when", "from": ["f.count_eight"], "says": "counted again at eight, the tin was still whole", "against": ["before the doors opened"]},
     {"id": "o.tin_office", "q": "q.when", "from": ["f.tin_office"], "says": "Ruth Adeyemi carried the tin into the office at nine, and it never left her desk", "against": ["after the interval"]},
     {"id": "o.safe_nothing", "q": "q.when", "from": ["f.safe_nothing"], "says": "with the tin in the safe from eight, nothing was taken that evening"},

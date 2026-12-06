@@ -471,3 +471,24 @@ test('a deed seen done concludes its doer; "everyone but these" rules out an ans
     assert.deepEqual(away({ but: ['a', 'b', 'c'] }), [], 'no answer is kept away');
     assert.deepEqual(away({ time: { at: 't1' } }), [], 'only through the whole window');
 });
+
+test('when a deed was done: the deed seen within a stretch concludes it; things as they stood before, seen later, rule a stretch out', async () => {
+    const { tableRules } = await import('./implications.js');
+    const { setCaseActions } = await import('./actions.js');
+    setCaseActions({});
+    const t = (id, after) => ({ id, ...(after ? { after } : {}) });
+    const base = {
+        times: [t('t0'), t('t1', 't0'), t('t2', 't1'), t('t3', 't2')], joins: {}, moves: [], accounts: [], narrators: [{ id: 'n' }],
+        entities: [{ id: 'n', kind: 'person' }, { id: 'a', kind: 'person' }, { id: 'room', kind: 'place' }, { id: 'tin', kind: 'place', within: 'room' }, { id: 'thing', kind: 'object' }],
+        questions: [{ id: 'q', label: 'When?', entry: { of: '?', attr: 'action', act: 'take', item: 'thing', where: 'room', before: { of: 'thing', attr: 'location', value: 'tin' }, time: { from: 't0', to: 't3' } }, possibilities: [{ value: 'something else', via: 'always' }, { value: 'early', span: { from: 't0', to: 't1' } }, { value: 'middle', span: { from: 't1', to: 't2' } }, { value: 'late', span: { from: 't2', to: 't3' } }], answer: 'middle' }],
+    };
+    const f = (id, x) => ({ id, para: 1, quote: 'x', ...x }), obs = [{ id: 'o.seen', q: 'q', from: ['f.seen'], says: 'seen' }];
+    const got = (x) => tableRules({ ...base, facts: [f('f.seen', x)] }, obs).filter((r) => /^t\.(then|notyet)/.test(r.id)).map((r) => [r.concludes ?? null, r.rules_out]);
+    const deed = { of: 'a', attr: 'action', act: 'take', item: 'thing', where: 'room', value: 'takes it' };
+    assert.deepEqual(got({ ...deed, time: { from: 't1', to: 't2' } }), [['middle', []]]);
+    assert.deepEqual(got({ ...deed, time: { from: 't2', to: 't3' } }), [], 'seen in another stretch, it concludes nothing (only the right answer is concluded)');
+    const there = { of: 'thing', attr: 'location', value: 'tin' };
+    assert.deepEqual(got({ ...there, time: { at: 't1' } }), [[null, ['early']]], 'still there at the end of a stretch: not done in it');
+    assert.deepEqual(got({ ...there, time: { at: 't0' } }), [], 'still there at its start says nothing of it');
+    assert.deepEqual(got({ ...there, neg: true, time: { at: 't1' } }), []);
+});
