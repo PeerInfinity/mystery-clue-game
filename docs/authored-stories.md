@@ -3600,6 +3600,18 @@ script that found each fact's paragraph from its quote; the data files are the s
      the office (on its hook)" (Ruth's statement and the office visit's). Record:
      `.cache/blind/cases-miniatures-closing-film/2026-12-06T07-32-31-143Z`.
 
+196. **Four changes from the hinted run (the user, 2026-12-06).** (1) A hint's reasoning step must say why, not
+     repeat the entry: The Closing Film's two thin reasons are rewritten ("on its hook at ten, so taken after
+     ten; with the two entries that follow, this fixes the hour in which somebody had it"). (2) An entry's
+     "Relevant to…" list sets the questions it is linked to (under "Linked:") apart from those it is not ("Not
+     linked (press to link):"): the list already marked a link with ✓, and a solver still read the heading as
+     saying the entry was linked to all of them. A hint's last step, where the entry is linked to another
+     question already, says that this is another link, still to make. (3) The two entries that shared the name
+     "The spare at the office (on its hook)" now read apart: Ruth's statement "(its place: a hook there)", what
+     the office visit found "(seen on its hook at ten)". (4) A hint names an entry by its phrase alone: the name
+     had carried the line's reference, its loop and, while linking, the "+ relevant" button's label. The case's
+     export did not move (`ca93a4e7ffa8`): a detail and a path's reason are not part of it.
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,

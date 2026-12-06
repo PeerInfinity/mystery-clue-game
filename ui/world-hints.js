@@ -114,7 +114,10 @@ export async function makeHints({ store, api }) {
             const [q, pick] = id.slice(4).split('=');
             return pick ? `your answer “${pickName(q, pick)}” to “${api.question(q)?.label}”` : `what your answer to “${api.question(q)?.label}” takes for granted`;
         }
-        return `“${($(`#timeline [data-fact="${esc(id)}"]`)?.textContent ?? id).replace(/\s+/g, ' ').replace(/\s*⚙?\s*¶\d+\s*$/, '').trim()}”`;
+        // The entry's phrase alone where the line has one: the line also carries its reference, its loop and, while
+        // linking, a "+ relevant" button, none of them part of its name.
+        const line = $(`#timeline [data-fact="${esc(id)}"]`);
+        return `“${((line?.querySelector('.ph') ?? line)?.textContent ?? id).replace(/\s+/g, ' ').replace(/\s*⚙?\s*¶\d+\s*$/, '').trim()}”`;
     };
     const pickName = (q, pick) => api.name(pick) ?? pick;
     // "Look at …": the thing named is a link that selects it, as a click on it anywhere on the page does. A rung is
@@ -125,6 +128,11 @@ export async function makeHints({ store, api }) {
     const entryLink = (id) => (!id ? '' : /^(hyp|pre):/.test(id) ? a('q', id.slice(4).split('=')[0], entry(id)) : a('fact', id, entry(id)));
     const look = (html, again = false) => ({ html: `Look ${again ? 'again ' : ''}at ${html}.` });
     const qName = (q) => `“${api.question(q)?.label ?? q}”`;
+    // A link to one question is not a link to another: said where the entry is linked already, to something else.
+    const linkedElsewhere = (m) => {
+        const others = (saved().links ?? []).filter((l) => l.entry === m.entry && l.q !== m.q && api.question(l.q)).map((l) => qName(l.q));
+        return others.length ? ` It is linked to ${others.join(' and ')} already: that is another link, and this one is still to make.` : '';
+    };
     function rungs(t) {
         switch (t.kind) {
             case 'read': return [t.title && t.story ? { html: `Read on in ${a('story', t.story, `“${t.title}”`)}.` } : t.why ?? 'Nothing more to do for now: read on.'];
@@ -157,7 +165,7 @@ export async function makeHints({ store, api }) {
                     : m.do === 'route' ? `Add ${api.name(m.node) ?? m.node} to the route.`
                     : m.do === 'visit' ? `Go: ${api.files().find((f) => f.id === m.file)?.visit ?? m.file}.`
                     : m.do === 'day' ? 'End the day: the same morning begins again, and what you know is kept.'
-                    : m.do === 'link' ? `Point it out under “Relevant to…”: ${qName(m.q)}.` : 'Make the move.';
+                    : m.do === 'link' ? `Point it out under “Relevant to…”: ${qName(m.q)}.${linkedElsewhere(m)}` : 'Make the move.';
                 return [where, m.why, what];
             }
             default: return [];

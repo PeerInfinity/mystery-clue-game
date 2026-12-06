@@ -1510,7 +1510,12 @@ function linkHtml(f) {
             : `<p class="small muted">Part of what you have shown about this. ${name}</p>`;
         return `<p class="small muted">Kept as a note: as the timeline stands, it shows nothing about this on its own. ${name}</p>`;
     })].join('');
-    return `<h3>Relevant to…</h3>${qs.map((q) => linkButton('link-q', f.id, q.id, esc(qLabel(q)), `${esc(qLabel(q))} ✓`, `${esc(qLabel(q))} ✗ tried`)).join('')}${more ? `<button type="button" class="link-more" data-link-more="${esc(f.id)}">Show the others (${more})</button>` : ''}${said}`;
+    // What is linked stands apart from what is not: a list of question names under one heading read, to a solver of
+    // 2026-12-06, as if the entry were linked to all of them.
+    const button = (q) => linkButton('link-q', f.id, q.id, esc(qLabel(q)), `${esc(qLabel(q))} ✓`, `${esc(qLabel(q))} ✗ tried`);
+    const linkedQs = qs.filter((q) => isLinked(f.id, q.id)), rest = qs.filter((q) => !isLinked(f.id, q.id));
+    const set = (label, list) => (list.length ? `<div class="link-set"><span class="small muted">${label}</span> ${list.map(button).join('')}</div>` : '');
+    return `<h3>Relevant to…</h3>${set('Linked:', linkedQs)}${set(linkedQs.length ? 'Not linked (press to link):' : 'Press to link:', rest)}${more ? `<button type="button" class="link-more" data-link-more="${esc(f.id)}">Show the others (${more})</button>` : ''}${said}`;
 }
 /** What the player has shown about a question: its observations, their sources, and any notes. */
 function descriptionHtml(q) {

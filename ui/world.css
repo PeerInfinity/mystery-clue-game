@@ -241,6 +241,7 @@ body.has-strip .world-story, body.has-strip .world-detail { top: calc(70px + var
 
 /* Observations linked to open questions (ui/world.js, linkHtml and descriptionHtml). */
 .link-q { display: block; width: 100%; text-align: left; font-size: 13px; padding: 5px 8px; margin: 3px 0; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.link-set { margin: 4px 0; }
 .link-q.on { border-color: var(--accent); background: var(--accent-soft); }
 .link-row { font-size: 11px; color: var(--accent); border: 1px dashed var(--accent); border-radius: 10px; padding: 0 7px; background: transparent; cursor: pointer; white-space: nowrap; }
 .link-row.on { border-style: solid; background: var(--accent-soft); }
