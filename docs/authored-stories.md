@@ -3583,6 +3583,23 @@ script that found each fact's paragraph from its quote; the data files are the s
      three steps name the spare card on its hook, "on its hook at ten", and the link to "who": the very link the
      three runs missed. In that run Haiku had itself looked for the Hint and noted that it was not in its list.
 
+195. **A Haiku blind run with hints: the hint got it past the stall, but only at its third step (2026-12-05).**
+     The Closing Film, hints after 15 turns without progress, two parts of 100 turns, $0.55, not ended: 3 of 4
+     solved at turn 200 (how at turn 80, who at 166, the afternoon at 172), in loop 4 with ten visits made and
+     one paper half read short of the last question. No earlier Haiku run solved more than one. With every kind
+     of gain counted, the hint was rarely offered in the first part (small gains kept resetting the count; twice
+     offered, at turns 78 and 79, and not taken). The stall came at turn 122, the same link as before: the spare
+     on its hook, against "who". Haiku took the hint at 137, 148 and 162, each as soon as it was offered. Step 1
+     (look at the entry) and step 2 ("On its hook at ten.") did not help: it opened the entry again and again,
+     wrote that the entry was "already linked" (it was linked, but to "how"), and for a while had the linking set
+     to "where". Step 3, naming the move and the question, worked within three turns, and from there it went on
+     unaided: 15 gains in the next 34 turns. What this shows: the stall is a false belief that the link is made,
+     not a failure to see which entry matters, so a hint that says where to look tells it nothing; the step that
+     says why ("On its hook at ten.") only repeats the entry. Two defects seen: the hint's name for an entry
+     carried the "+ relevant" button's label while linking was on, and two entries share the name "The spare at
+     the office (on its hook)" (Ruth's statement and the office visit's). Record:
+     `.cache/blind/cases-miniatures-closing-film/2026-12-06T07-32-31-143Z`.
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,
