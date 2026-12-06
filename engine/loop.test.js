@@ -55,3 +55,21 @@ test('every case with visits reaches its goal in some number of loops', () => {
         if (fs.existsSync(f)) assert.ok(fewestLoops(JSON.parse(fs.readFileSync(f, 'utf8'))), d);
     }
 });
+
+test('effects: a visit needs something caused this loop, and a visit made shuts another', () => {
+    const v = (id, x = {}) => ({ id, label: id, cost: 1, after: [], needs: { read: [], solved: [] }, paper: { id, title: id }, ...x });
+    const fx = {
+        day: 4, questions: [{ id: 'q', ways: [{ papers: ['find'], requires: [] }] }], goal: { question: 'q', ways: [{ papers: ['find'], requires: [] }] },
+        visits: [v('open', { causes: ['gate'] }), v('force', { causes: ['gate'], shuts: ['ask'] }), v('ask'), v('find', { needs: { read: [], solved: [], caused: ['gate'] } })],
+    };
+    const s0 = loopStart(fx);
+    assert.equal(canVisit(fx, s0, 'find').why, 'not-caused');
+    assert.equal(canVisit(fx, makeVisit(fx, s0, 'open'), 'find').ok, true, 'either visit that causes it will do');
+    const forced = makeVisit(fx, s0, 'force');
+    assert.equal(canVisit(fx, forced, 'find').ok, true);
+    assert.equal(canVisit(fx, forced, 'ask').why, 'shut');
+    assert.equal(canVisit(fx, makeVisit(fx, s0, 'ask'), 'force').ok, true, 'what is shut is shut from then on, not before');
+    assert.equal(canVisit(fx, loopStart(fx), 'ask').ok, true, 'and a new loop opens it again');
+    assert.deepEqual(closingVisits(fx), ['find']);
+    assert.deepEqual(lastLoop(fx, 'find').sets.map((s) => s.visits).sort(), [['find', 'force'], ['find', 'open']]);
+});

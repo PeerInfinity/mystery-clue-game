@@ -80,7 +80,21 @@ export function presentErrors(header, entityById, timeById, lt, facts = []) {
     }
     for (const f of (header.files ?? []).filter((x) => x.visit?.after_from != null)) {
         if (!factIds.has(f.visit.after_from)) out.push(`visit ${f.id}: after_from: no fact ${f.visit.after_from}`);
-        if (!(f.visit.after ?? []).length) out.push(`visit ${f.id}: after_from, and no \`after\``);
+        if (!(f.visit.after ?? []).length && !list(f.visit.needs?.caused).length) out.push(`visit ${f.id}: after_from, and no \`after\` or \`needs.caused\``);
+    }
+    // Effects (finding 201): `header.effects: [{id, label}]`; a visit `causes` some, `needs.caused` some, `shuts` visits.
+    {
+        const effects = new Set(list(header.effects).map((e) => e.id)), vs = (header.files ?? []).filter((x) => x.visit), ids = new Set(vs.map((f) => f.id));
+        for (const e of list(header.effects)) if (!e.id || !e.label) out.push(`effects: each has an id and a label (${JSON.stringify(e)})`);
+        for (const f of vs) {
+            for (const e of list(f.visit.causes)) if (!effects.has(e)) out.push(`visit ${f.id}: causes: no effect ${e}`);
+            for (const e of list(f.visit.needs?.caused)) {
+                if (!effects.has(e)) out.push(`visit ${f.id}: needs.caused: no effect ${e}`);
+                else if (!vs.some((g) => g.id !== f.id && list(g.visit.causes).includes(e))) out.push(`visit ${f.id}: needs.caused: no other visit causes ${e}`);
+            }
+            for (const s of list(f.visit.shuts)) if (!ids.has(s) || s === f.id) out.push(`visit ${f.id}: shuts: ${s} is no other visit`);
+        }
+        for (const e of effects) if (!vs.some((f) => list(f.visit.causes).includes(e))) out.push(`effects: no visit causes ${e}`);
     }
     if (header.delivery?.box != null && header.delivery.box !== 'learnt') out.push(`delivery.box: ${header.delivery.box} (only "learnt")`);
     if (header.delivery?.clock != null && !clock) out.push('delivery.clock: a list of time ids');

@@ -7,6 +7,8 @@
 //   - known at all: every paper of `needs.read` held and every question of `needs.solved` solved;
 //   - once a loop;
 //   - `after`: every visit of one of its sets made earlier this loop;
+//   - `needs.caused`: every one of these effects caused earlier this loop (a visit `causes` effects, which last to
+//     the loop's end; finding 201); `shuts`: a visit made shuts those visits for the rest of the loop;
 //   - `window` {from, to}: it can begin at u when from <= u < to; before `from` it waits, and the wait is spent;
 //   - it must end within the day.
 
@@ -37,6 +39,9 @@ export function canVisit(exp, state, id) {
     const made = new Set(state.made.map((m) => m.visit));
     if (made.has(id)) return { ok: false, why: 'made' };
     if (v.after.length && !v.after.some((set) => set.every((a) => made.has(a)))) return { ok: false, why: 'after' };
+    const done = exp.visits.filter((x) => made.has(x.id));
+    if (done.some((x) => (x.shuts ?? []).includes(id))) return { ok: false, why: 'shut' };
+    if (!(v.needs.caused ?? []).every((e) => done.some((x) => (x.causes ?? []).includes(e)))) return { ok: false, why: 'not-caused' };
     const from = v.window?.from ?? 0, to = v.window?.to ?? exp.day;
     if (state.spent >= to) return { ok: false, why: 'too-late' };
     const at = Math.max(state.spent, from);
@@ -114,8 +119,8 @@ export function lastLoop(exp, target) {
     };
 }
 
-/** The closing visits: those the goal's answer needs a paper of, that must come after others in the same loop. */
+/** The closing visits: those the goal's answer needs a paper of, that must come after others (or after an effect caused) in the same loop. */
 export function closingVisits(exp) {
     const papers = new Set(exp.goal.ways.flatMap((w) => w.papers));
-    return exp.visits.filter((v) => papers.has(v.paper.id) && v.after.length).map((v) => v.id);
+    return exp.visits.filter((v) => papers.has(v.paper.id) && (v.after.length || (v.needs.caused ?? []).length)).map((v) => v.id);
 }

@@ -3740,6 +3740,21 @@ script that found each fact's paragraph from its quote; the data files are the s
       `world/implications.json` is empty. No other case gains or loses a rule, and no export's version moves.
     - *Checked:* the tests (a new one for both rules), the validator on every case, every page check on the case.
 
+201. **Effects: what a visit causes for the rest of the loop, and what it shuts (2026-12-06; the user: "I agree
+     with your recommendations").** The mechanics of two kinds of last-loop puzzle from finding 198: evidence
+     that is there only if something was caused, and an action that spoils another. Built before the case that
+     will use them, which is to be a new one (the user's choice over a second version of The Four O'Clock Alarm).
+    - *The format* (`docs/case-format.md`): the header's `effects`, and on a visit `causes`, `needs.caused` and
+      `shuts`. Stated in the case as what they are, not as a resource: a reader of the data sees "this unbolts
+      the gate" and "this cannot be done once that has been". For Action Nodes an effect is a resource of the
+      loop that starts at nothing, and a visit that can be shut uses up one unit of a resource the shutting
+      visit also uses up; that is for the other side to compile.
+    - *Why `shuts` and not only effects:* "only if not done" could be an effect that must be absent. One field
+      that names the visits shut says the same and needs no second kind of condition.
+    - *Where it is:* the rules of a loop and the search over its plans (`engine/loop.js`, tested), the validator
+      (`engine/present.js`), the export (only for a case with effects: no version moved), and the page's box.
+      The page's part has been run only on a case without effects; the new case will carry its check.
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,

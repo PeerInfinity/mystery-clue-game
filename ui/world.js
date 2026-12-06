@@ -306,6 +306,8 @@ const clockLabel = (u) => (CLOCK && timeById.get(CLOCK[u]) ? timeById.get(CLOCK[
 // not wait for it to open. An `after` whose `after_from` is not read yet is "not now" too.
 const LEARNT = header.delivery?.box === 'learnt';
 const factRead = (id) => { const f = factById.get(id), g = f ? givenAt(f) : null; return g != null && seen(g); };
+const EFFECTS = new Map(list(header.effects).map((e) => [e.id, e.label]));
+const effectsToday = () => [...new Set(VISITS.filter((g) => state.visits.today.includes(g.id)).flatMap((g) => list(g.visit.causes)))];
 function visitState(f) {
     const v = f.visit, cost = v.cost ?? 1;
     const known = (f.delivered == null || seen(f.delivered)) && list(v.needs?.read).every((id) => reading.readTo(id) >= lastOf(id)) && list(v.needs?.solved).every((q) => isSolved(q));
@@ -314,6 +316,13 @@ function visitState(f) {
     const sets = list(v.after), unmet = sets.length && !sets.some((set) => list(set).every((id) => state.visits.today.includes(id)));
     if (unmet && LEARNT && v.after_from && !factRead(v.after_from)) return { known: true, why: 'not now', unsaid: true };
     if (unmet) return { known: true, after: true, why: `first, ${isDay ? 'today' : `this ${SPAN}`}: ${sets.map((set) => list(set).map((id) => fileById.get(id)?.visit?.label ?? id).join(' and ')).join(', or ')}` };
+    // Effects (finding 201): a visit made today may have shut this one, said plainly (its scene told it); and this one
+    // may need something caused today, whose reason is kept back like an `after`'s where the box tells only what was learnt.
+    const shutBy = VISITS.find((g) => state.visits.today.includes(g.id) && list(g.visit.shuts).includes(f.id));
+    if (shutBy) return { known: true, why: `not possible any more ${isDay ? 'today' : `this ${SPAN}`}, after: ${shutBy.visit.label}` };
+    const lacking = list(v.needs?.caused).filter((e) => !effectsToday().includes(e));
+    if (lacking.length && LEARNT && v.after_from && !factRead(v.after_from)) return { known: true, why: 'not now', unsaid: true };
+    if (lacking.length) return { known: true, after: true, why: `first, ${isDay ? 'today' : `this ${SPAN}`}: ${lacking.map((e) => EFFECTS.get(e) ?? e).join(' and ')}` };
     // Its window: too late once it has shut; before it opens the visit waits for it, and the wait is spent with it.
     const win = WINDOWS.get(f.id), begin = Math.max(state.visits.spent, win.from), wait = begin - state.visits.spent;
     if (LEARNT && win.fact && !factRead(win.fact) && (wait || state.visits.spent >= win.to)) return { known: true, why: 'not now', unsaid: true };
@@ -341,7 +350,7 @@ function visitsHtml() {
     const stuck = !rows.some((x) => x.st.open);
     const fresh = [...new Set(unmadeVisits().map((f) => f.visit.label))];
     const news = fresh.length ? `<p class="paper-note small" data-visit-news><b>New:</b> you can now ${fresh.map((l) => `“${esc(l)}”`).join('; ')}.</p>` : '';
-    return `<div class="visits" data-day="${state.visits.day}">${news}<p class="visits-head"><b>${esc(Span)} ${state.visits.day}</b> · ${left ? `${units(left)} left of ${DAY}` : `the ${esc(SPAN)} is spent`}</p><ul>${li}</ul>
+    return `<div class="visits" data-day="${state.visits.day}">${news}<p class="visits-head"><b>${esc(Span)} ${state.visits.day}</b> · ${left ? `${units(left)} left of ${DAY}` : `the ${esc(SPAN)} is spent`}</p>${effectsToday().length ? `<p class="small" data-effects>${isDay ? 'Today' : `This ${esc(SPAN)}`}: ${effectsToday().map((e) => esc(EFFECTS.get(e) ?? e)).join('; ')}.</p>` : ''}<ul>${li}</ul>
       <p><button type="button" class="${stuck ? '' : 'quiet'}" data-day-end title="${isDay ? 'The same morning begins again' : `The ${esc(SPAN)} begins again`}. What you have read and everything on your timeline is kept.">${stuck ? (isDay ? 'Wake again on the same morning ▶' : `Begin the ${esc(SPAN)} again ▶`) : `End the ${esc(SPAN)}`}</button></p></div>`;
 }
 // The visits that have newly come to be known (a paper read, a question solved): said in the note of the move that

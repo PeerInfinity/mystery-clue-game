@@ -221,6 +221,15 @@ story of loops, whose rules are finding 175's. All of it is optional, and a case
   visit outside its window is "not now", and does not wait for it. `visit.after_from: <fact>`: the entry that says
   why the visit's `after` is asked (somebody's terms); until it is read an unmet `after` is "not now" too. A window
   with no `fact`, and an `after` with no `after_from`, are said as before.
+- Effects (since 2026-12-06; finding 201): what a visit changes for the rest of the loop. The header names them,
+  `effects: [{id, label}]` (the label as the box says it: "the yard gate stands unbolted"). A visit `causes: [effect]`;
+  a visit with `needs.caused: [effect]` can be made only once each has been caused the same loop, by any visit that
+  causes it (so two visits may be two ways to one effect); a visit `shuts: [visit]`, which cannot then be made for
+  the rest of the loop. Nothing lasts into the next loop. The box says the effects in force, says of a visit that is
+  shut which visit shut it, and says what must be caused first (kept back until `after_from` is read, where the
+  box tells only what was learnt). With a shared label these give a scene that is there only if something was
+  caused, and another for when it was not. The export has `effects`, and on a visit `causes`, `shuts` and
+  `needs.caused`, only for a case with effects; `engine/loop.js` has the rules.
 - Visits that share a `label` are one line of the box (any case): one thing to do, whose scene depends on when it is
   done or on what was done before it. The line is the first of them, in the order of `files`, that can be made now
   and was not made in this loop. So a visit at the wrong hour is a scene of its own (the same label, the hours left
