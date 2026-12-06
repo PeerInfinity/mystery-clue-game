@@ -3540,6 +3540,22 @@ script that found each fact's paragraph from its quote; the data files are the s
     - *Checked:* the tests, the validator, what follows from the typed data (unchanged in every case), every
       page check on The Closing Film and The Stable Clock.
 
+192. **The third part of the blind run (Haiku, 2026-12-06; fresh, on the case as of finding 191): 100 turns,
+    $0.286, one question of four, the same link missing.** The record:
+    `.cache/blind/cases-miniatures-closing-film/2026-12-06T03-31-08-980Z`.
+    - *How it went.* The way in was solved by turn 10 (46, and 109, before). By turn 47 "who" wanted one entry,
+      the spare on its hook, and the page said so ("one more entry, linked to this question, would complete
+      it") in every prompt after. Neither such entry was tried against "who". Sixteen entries were tried against
+      where the drive is, which cannot be solved before "who"; seven loops were ended with nowhere gone.
+    - *Three runs, one premise:* that the card was on its hook before it was gone. Haiku does not take it for
+      evidence of who. Without it the answer does not follow from the typed data (tried: the rule of the
+      borrowed key needs the card seen there before it was gone), so it cannot simply be left out.
+    - *Put to the user:* a run by a stronger reader before the evidence is made over (one entry for "there at
+      ten, gone at eleven" would need the rule changed, and The Noon Bell has the same shape); and a refusal
+      that says the question rests on one not solved yet. The user agreed to both.
+    - *Built:* the refusal's note names the questions the question rests on that are not solved yet
+      (`waitsFor`, `elsewhere` in `ui/world.js`). No case's data changed.
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,

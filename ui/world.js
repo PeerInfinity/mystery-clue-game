@@ -1455,7 +1455,10 @@ function confirmBy(qid) {
 }
 // Said with a refusal where another question is open: an entry that shows nothing about one question may show something
 // about another (true of every refusal, so it tells nothing; a blind solver took a refusal for every question, finding 191).
-const elsewhere = (q) => (listedQuestions().some((x) => x.id !== q && !isSolved(x.id)) ? ' It may still show something about another question.' : '');
+// (And where the question rests on one not solved yet, that is said: a blind solver tried sixteen entries against a
+// question that could not be solved before another, finding 192.)
+const waitsFor = (q) => [...new Set(observations.filter((o) => o.q === q && o.essential).flatMap((o) => o.from.filter((e) => e.solved).map((e) => e.solved)))].map((id) => qById.get(id)).filter((x) => x && qListed(x) && !isSolved(x.id));
+const elsewhere = (q) => { const w = waitsFor(q); return `${w.length ? ` This question rests on ${w.map((x) => `“${qLabel(x)}”`).join(' and ')}, not solved yet: it cannot be solved before.` : ''}${listedQuestions().some((x) => x.id !== q && !isSolved(x.id)) ? ' It may still show something about another question.' : ''}`; };
 let linkOnlyNew = false;  // linking: show only the entries not yet linked or tried for the question (not saved)
 function toggleLink(entry, q) {
     if (checkedLinks()) {
