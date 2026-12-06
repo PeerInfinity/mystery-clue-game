@@ -3612,12 +3612,17 @@ script that found each fact's paragraph from its quote; the data files are the s
      had carried the line's reference, its loop and, while linking, the "+ relevant" button's label. The case's
      export did not move (`ca93a4e7ffa8`): a detail and a path's reason are not part of it.
 
-197. **A second hinted Haiku run, after finding 196's changes: 2 of 4 in its first 100 turns, with one hint
-     (2026-12-06).** $0.27, not ended, in loop 3 with seven visits made. One hint taken, at turn 59, for "how":
+197. **A second hinted Haiku run, after finding 196's changes: 4 of 4 in 159 turns, with one hint
+     (2026-12-06).** Its first 100 turns ($0.27): 2 of 4, in loop 3 with seven visits made. One hint taken, at turn 59,
+     for "how":
      its first step (look at the hatch painted shut) was enough, the entry was linked at turn 60 and the question
      solved at 61. "Who" was solved by turn 85 with no hint: the solver linked the spare card's place to "who"
      itself, the link that stopped all four earlier Haiku runs (the last of them until the hint's third step,
-     at turn 166). One run does not show which change did it. Record:
+     at turn 166). One run does not show which change did it. Its second part finished the case: 4 of 4 at turn
+     159, $0.49 in all, in its sixth loop, with no further hint (the afternoon in loop 4, where the drive is in
+     loop 6, whose three visits it made in order: the office, the pitches, the basement). The first Haiku run to
+     finish The Closing Film, and the first to make all eleven visits. It opened the prologue once, at the very
+     end, with everything solved. Record:
      `.cache/blind/cases-miniatures-closing-film/2026-12-06T08-18-45-620Z`.
 
 ### On whether a miniature is any fun (experiment 2, before the user has played)
