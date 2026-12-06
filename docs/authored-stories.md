@@ -3570,6 +3570,19 @@ script that found each fact's paragraph from its quote; the data files are the s
      No report of a thing the narrator would plainly do (no camera or telephone objection) in any of the four
      runs. Record: `.cache/blind/cases-miniatures-closing-film/2026-12-06T03-53-45-139Z`.
 
+194. **The blind solver may take hints, but only when stuck (the user, 2026-12-05).** To see whether the page's
+     hints get a weak reader past a stall such as Haiku's of findings 190 to 192. The harness, not the solver,
+     decides when: wording alone ("only when stuck") would be followed unevenly, and runs could not be compared.
+     With `HINTS=15` the Hint is offered as a control only after 15 turns without progress; each use shows one
+     step (where to look, then the reasoning, then the move), the next step comes after 10 more such turns, and
+     "Do it" is never offered. The solver is told all this from the start, and that solving without is better.
+     Progress counts everything gained, by the user's ruling, not only reading and answers: evidence linked,
+     a visit made for the first time or newly open, a reasoning move, a question solved. Not counted, as nothing
+     gained: a refused link, a mark, a trust setting, a day ended. The run that ends at `STUCK` turns uses the
+     same count. A dry check on the third Haiku run's last state (no model call): the hint is offered, and its
+     three steps name the spare card on its hook, "on its hook at ten", and the link to "who": the very link the
+     three runs missed. In that run Haiku had itself looked for the Hint and noted that it was not in its list.
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,
