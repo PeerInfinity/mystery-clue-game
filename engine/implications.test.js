@@ -492,3 +492,27 @@ test('when a deed was done: the deed seen within a stretch concludes it; things 
     assert.deepEqual(got({ ...there, time: { at: 't0' } }), [], 'still there at its start says nothing of it');
     assert.deepEqual(got({ ...there, neg: true, time: { at: 't1' } }), []);
 });
+
+test('when a deed was done: what it was taken from stood elsewhere through a stretch, or everyone but a few was kept away, rules the stretch out', async () => {
+    const { tableRules } = await import('./implications.js');
+    const { setCaseActions } = await import('./actions.js');
+    setCaseActions({});
+    const t = (id, after) => ({ id, ...(after ? { after } : {}) });
+    const base = {
+        times: [t('t0'), t('t1', 't0'), t('t2', 't1'), t('t3', 't2')], joins: {}, moves: [], accounts: [], narrators: [{ id: 'n' }],
+        entities: [{ id: 'n', kind: 'person' }, { id: 'a', kind: 'person' }, { id: 'house', kind: 'place' }, { id: 'room', kind: 'place', within: 'house' }, { id: 'desk', kind: 'place', within: 'room' }, { id: 'other', kind: 'place', within: 'house' }, { id: 'tin', kind: 'object' }, { id: 'thing', kind: 'object' }],
+        questions: [{ id: 'q', label: 'When?', entry: { of: '?', attr: 'action', act: 'take', item: 'thing', where: 'room', before: { of: 'thing', attr: 'location', value: 'tin' }, time: { from: 't0', to: 't3' } }, possibilities: [{ value: 'something else', via: 'always' }, { value: 'early', span: { from: 't0', to: 't1' } }, { value: 'middle', span: { from: 't1', to: 't2' } }, { value: 'late', span: { from: 't2', to: 't3' } }], answer: 'middle' }],
+    };
+    const f = (id, x) => ({ id, para: 1, quote: 'x', ...x }), obs = [{ id: 'o.seen', q: 'q', from: ['f.seen'], says: 'seen' }];
+    const got = (x) => tableRules({ ...base, facts: [f('f.seen', x)] }, obs).filter((r) => /^t\.(moved|kept)/.test(r.id)).map((r) => [r.id.split('.')[1], r.rules_out, r.strength ?? 'certain']);
+    const tin = { of: 'tin', attr: 'location' };
+    assert.deepEqual(got({ ...tin, value: 'other', time: { from: 't2', to: 't3' } }), [['moved', ['late'], 'certain']]);
+    assert.deepEqual(got({ ...tin, value: 'other', time: { from: 't0', to: 't3' } }), [['moved', ['early'], 'certain'], ['moved', ['late'], 'certain']], 'never the right answer');
+    assert.deepEqual(got({ ...tin, value: 'desk', time: { from: 't2', to: 't3' } }), [], 'a place within the deed\'s place is still there');
+    assert.deepEqual(got({ ...tin, value: 'other', time: { at: 't2' } }), [], 'at one moment only says nothing of the whole stretch');
+    const all = { of: '*', every: 'person', but: ['a'], attr: 'location', neg: true };
+    assert.deepEqual(got({ ...all, value: 'room', time: { from: 't0', to: 't1' } }), [['kept', ['early'], 'likely']]);
+    assert.deepEqual(got({ ...all, value: 'house', time: { from: 't0', to: 't1' } }), [['kept', ['early'], 'likely']], 'kept from the place that holds it');
+    assert.deepEqual(got({ ...all, value: 'other', time: { from: 't0', to: 't1' } }), []);
+    assert.deepEqual(got({ ...all, value: 'desk', time: { from: 't0', to: 't1' } }), [], 'kept from a part of the place only');
+});

@@ -334,6 +334,17 @@ export function tableRules(data, observations) {
                     const at = (test) => told.filter((a) => o.from.includes(a.fact) && test(a)).map((a) => coverOf(a.time)).filter(Boolean);
                     if (isRight(q, p.value) && at(deed).some((k) => order.le(c.start, k.start) && order.le(k.end, c.end))) out.push({ id: `t.then.${o.id.replace(/^o\./, '')}`, q: q.id, from: [o.id], says: `${o.says}: that is when it was done`, rules_out: [], concludes: p.value, table: true });
                     if (!isRight(q, p.value) && at(before).some((k) => order.le(c.end, k.start))) out.push({ id: `t.notyet.${o.id.replace(/^o\./, '')}.${n}`, q: q.id, from: [o.id], says: `${o.says}: it had not been done by then`, rules_out: [p.value], table: true });
+                    // Two more ways a stretch is ruled out (2026-12-06; finding 205). What the thing was in before
+                    // the deed (`entry.before.value`, itself a thing) stood through the whole stretch somewhere that
+                    // neither is the deed's place nor lies in it: the deed was not done there then. Certain. And
+                    // everyone but a few was kept from the deed's place through the whole stretch: likely only, as
+                    // the same statement is of who did it, since one it excepts may have done it.
+                    if (isRight(q, p.value)) continue;
+                    const whole = (k) => order.le(k.start, c.start) && order.le(c.end, k.end);
+                    const moved = (a) => typeof e.where === 'string' && typeof e.before?.value === 'string' && kindOf(e.before.value) !== 'place' && a.of === e.before.value && a.attr === 'location' && !a.neg && typeof a.value === 'string' && !pl.chain(a.value).includes(e.where);
+                    if (at(moved).some(whole)) out.push({ id: `t.moved.${o.id.replace(/^o\./, '')}.${n}`, q: q.id, from: [o.id], says: `${o.says}: it was not where the deed was done`, rules_out: [p.value], table: true });
+                    const kept = (data.facts ?? []).some((f) => { const k = f.truth !== false && o.from.includes(f.id) && f.of === '*' && f.attr === 'location' && !!f.neg && list(f.every).includes('person') && typeof e.where === 'string' && typeof f.value === 'string' && pl.chain(e.where).includes(f.value) && coverOf(f.time); return !!k && whole(k); });
+                    if (kept) out.push({ id: `t.kept.${o.id.replace(/^o\./, '')}.${n}`, q: q.id, from: [o.id], says: `${o.says}: hardly anybody could have done it then`, rules_out: [p.value], strength: LIKELY, table: true });
                 }
             });
         }

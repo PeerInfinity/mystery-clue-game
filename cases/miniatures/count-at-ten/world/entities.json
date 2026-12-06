@@ -16,7 +16,7 @@
     {"id": "stage", "kind": "place", "name": "the stage", "within": "theatre"},
     {"id": "prompt_corner", "kind": "place", "name": "the prompt corner", "within": "theatre"},
     {"id": "key_safe", "kind": "place", "name": "Hattie Lund's key safe", "within": "prompt_corner"},
-    {"id": "tin", "kind": "place", "name": "the takings tin", "within": "theatre"},
+    {"id": "tin", "kind": "object", "name": "the takings tin"},
     {"id": "notes", "kind": "object", "name": "the missing notes"},
     {"id": "lamp_case", "kind": "object", "name": "the lamp case"},
     {"id": "key", "kind": "object", "name": "the spare key to the lighting box"}

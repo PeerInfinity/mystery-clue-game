@@ -3781,7 +3781,7 @@ script that found each fact's paragraph from its quote; the data files are the s
     - *In a box that tells only what was learnt, what a scene needs caused is never said unless an entry says
       it* (`after_from`). Without that the line for the interval would name the safe before anybody had thought
       of it (the reason of an earlier scene of the label was shown beside the open one).
-    - *Written by hand* (two of them no longer: finding 203)*:* four rules for "when" (the theft seen concludes it; the two counts and the tin on the
+    - *Written by hand* (none of them any longer: findings 203, 205)*:* four rules for "when" (the theft seen concludes it; the two counts and the tin on the
       treasurer's desk rule the other hours out). The typed table has no rule for a question of when. "Who"
       follows from the deed seen (finding 200) and "where" from the thing found. The statement that nobody else
       came to the box office rules nobody out by the table, because the question's window is the whole evening
@@ -3805,7 +3805,7 @@ script that found each fact's paragraph from its quote; the data files are the s
     - *What it took away:* two of the four rules written by hand for The Count at Ten (the theft seen; the
       count at seven). Two stay: that nobody got at the tin while the box office was manned (a statement that
       excepts two people, either of whom could be the doer), and that the tin was on the treasurer's desk from
-      nine (the deed's place no longer held the thing). Neither has a typed form here. Before the Poll's "when"
+      nine (the deed's place no longer held the thing). Neither had a typed form then; both have since (finding 205). Before the Poll's "when"
       follows from another question's answer and a gate shut, and is not of this form.
     - *Rulings of the same message, for the other side* (relayed to the Archipelago-CC planning session as the
       user's word here): a field of its own there for a node that shuts others, as the format here has; what a
@@ -3831,6 +3831,25 @@ script that found each fact's paragraph from its quote; the data files are the s
       and the page's box. The page's part has run only on cases without regions; the case will carry its check.
     - *Action Nodes* dropped the cost of moving in its first draft, as the user said; this is the form to bring
       back there, if the user rules so.
+
+205. **The Count at Ten is typed through (2026-12-06; the user: "I would prefer to finish typing the count at
+     ten case before we make a new case").** Its last two rules written by hand are gone; spoilers.
+    - *The thing stood elsewhere:* where the question says what the thing was in before the deed
+      (`entry.before.value`, itself a thing and no place) and a true entry puts that somewhere that neither is
+      the deed's place nor lies in it through an answer's whole stretch, the stretch is ruled out
+      (`t.moved`). Certain: the deed is one done at that place.
+    - *Hardly anybody was there:* a true entry that keeps everyone but a few from the deed's place through an
+      answer's whole stretch rules the stretch out (`t.kept`). Likely only, as the same statement is of who did
+      it (findings 143, 200): one it excepts may be the doer.
+    - *In the case:* the takings tin became a thing (it was a place), and "on the treasurer's desk from nine"
+      a typed place of it. The statement of the ticket seller was typed already. `world/implications.json` is
+      empty; the path, the export's version and every other case are unchanged
+      (`scripts/typed-check.mjs -v` before and after).
+    - *Checked:* a test of both rules; every page check on the case.
+    - *Still asked of the Archipelago-CC side, by its planning session's word of the user's rulings there:*
+      what a node needs caused becomes an "after" of any visit that causes it, so its discovery mode hides the
+      node until then; unsaid on the card unless its paper is held; "shuts" a field of its own. Nothing more is
+      needed of the export.
 
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 

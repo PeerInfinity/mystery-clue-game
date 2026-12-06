@@ -1,6 +1,4 @@
 {
   "implications": [
-    {"id": "i.when_first", "q": "q.when", "from": ["o.josie_sat"], "says": "if Josie Crane sat by the tin from seven until the interval, they did not go then", "rules_out": ["once the doors were open, before the interval"], "strength": "likely"},
-    {"id": "i.when_after", "q": "q.when", "from": ["o.tin_office"], "says": "from nine the tin was on Ruth's desk: the notes did not go after the interval", "rules_out": ["after the interval"]}
   ]
 }
