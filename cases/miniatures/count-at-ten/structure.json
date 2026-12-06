@@ -1,0 +1,30 @@
+{
+  "story": "count-at-ten",
+  "mechanic": "A time loop by the rules of docs/time-loop-premise.md, in a modern setting and voice, whose last loop turns on effects (docs/authored-stories.md, finding 202). The treasurer will act only on a tin she counted herself that evening: a count that exists only if the looper asks for it. Asking for a second count gets the tin locked away, and asking the thief about it warns him: either way nothing is taken that loop, and the scene at the interval is another one. The room where the notes are is locked, and its spare key can be had only before it is known to be needed. The loop's box tells only what was learnt.",
+  "note": "Spoilers. Written 2026-12-06, the fourth case to the rules of the time loop stories and the first with effects.",
+  "goal": "q.where",
+  "frame": [
+    {"id": "fr.tin", "says": "At ten on the night of the fundraiser the takings tin was four hundred pounds short, and nobody had counted it since Monday. The Keeper offers the four hours from six until ten, as many times as needed, until the treasurer has been shown the missing notes and who took them, on the night they went.", "facts": ["f.kovac_role", "f.tin", "f.short", "f.uncounted", "f.adeyemi_role", "f.offer", "f.terms", "f.ruth_in", "f.show_up", "f.interval"]}
+  ],
+  "questions": [
+    {"id": "q.when", "asks": "When did the notes go?", "answer": "at the interval", "others": ["before the doors opened", "during the first half", "after the interval"], "gate": 3, "needs": [["c.taken"]], "rules_out": {"before the doors opened": "c.seven: the tin was whole when counted at seven", "during the first half": "c.josie: Josie Crane sat by the tin through the first half", "after the interval": "c.desk: from nine the tin never left Ruth Adeyemi's desk"}},
+    {"id": "q.who", "asks": "Who took the notes?", "answer": "Marcus Bell", "others": ["Leo Farrant", "Josie Crane"], "gate": 3, "needs": [["c.taken"]], "rules_out": {"Leo Farrant": "c.taken: nobody else went into the box office during the interval", "Josie Crane": "c.taken: nobody else went into the box office during the interval"}},
+    {"id": "q.where", "asks": "Where are the notes now?", "answer": "in the lighting box", "others": ["in the bar till", "out of the building"], "gate": 3, "requires": ["q.who"], "needs": [["c.till", "c.building", "c.notes"]], "rules_out": {"in the bar till": "c.till: the bar till balanced to the penny", "out of the building": "c.building: nobody passed the front doors, and the stage door is bolted"}}
+  ],
+  "clues": [
+    {"id": "c.desk", "source": "Anna Kovac", "says": "Ruth Adeyemi carried the tin into the office at nine, and it never left her desk.", "facts": ["f.tin_office"]},
+    {"id": "c.till", "source": "Anna Kovac", "says": "The bar till was cashed up in front of the treasurer, and balanced.", "facts": ["f.till"]},
+    {"id": "c.building", "source": "Anna Kovac", "says": "The stage door is bolted on a show night, and nobody passed the front doors between the interval and the count.", "facts": ["f.nobody_left"]},
+    {"id": "c.seven", "source": "Ruth Adeyemi, at the box office", "says": "Counted at seven, the tin was whole.", "facts": ["f.count_seven"]},
+    {"id": "c.josie", "source": "Josie Crane, at the box office", "says": "She sits by the tin from seven until the interval.", "facts": ["f.josie_sat"]},
+    {"id": "c.eight", "source": "Ruth Adeyemi, in the office", "says": "Counted again at eight, the tin was whole, and she locked it in the safe until ten.", "facts": ["f.count_eight", "f.safe"]},
+    {"id": "c.bell", "source": "Marcus Bell, in the lighting box", "says": "He is in the lighting box from the half, comes down at the interval, and has the only key anybody carries.", "facts": ["f.bell_says", "f.bell_wary", "f.bell_key"]},
+    {"id": "c.safe", "source": "Anna Kovac, behind the coat rail", "says": "With the tin in the safe, Marcus Bell came down with a lamp case, looked at the bare shelf and went back up: nothing was taken.", "facts": ["f.safe_bare", "f.safe_bell", "f.safe_nothing"]},
+    {"id": "c.warned", "source": "Anna Kovac, behind the coat rail", "says": "Asked about the tin beforehand, Marcus Bell came half way down, looked over the foyer and left it alone.", "facts": ["f.warned_bell", "f.warned_nothing"]},
+    {"id": "c.taken", "source": "Anna Kovac, behind the coat rail", "says": "At the interval Marcus Bell took a fold of notes from the tin, laid it in a lamp case and carried it up to the lighting box; nobody else went into the box office.", "facts": ["f.bell_takes", "f.nobody_office", "f.bell_up"]},
+    {"id": "c.terms", "source": "Ruth Adeyemi, at the office door", "says": "She will go up only if she counted the tin herself that evening and the theft was watched that night.", "facts": ["f.ruth_terms"]},
+    {"id": "c.locked", "source": "Ruth Adeyemi, at the lighting box door", "says": "The lighting box is locked; the spare key is in the stage manager's key safe, and she cannot be asked once she is on the book.", "facts": ["f.box_locked", "f.spare_key", "f.hattie_book"]},
+    {"id": "c.key", "source": "Hattie Lund, in the prompt corner", "says": "She gives the spare key, and is not to be asked after seven.", "facts": ["f.key_given", "f.hattie_hours"]},
+    {"id": "c.notes", "source": "Anna Kovac, in the lighting box", "says": "The notes lay in the lamp case under the lighting desk: four hundred pounds.", "facts": ["f.ruth_unlocks", "f.notes_box"]}
+  ]
+}

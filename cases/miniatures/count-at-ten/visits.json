@@ -1,0 +1,54 @@
+{
+  "story": "count-at-ten", "case": "cases/miniatures/count-at-ten", "version": "1ea54b9b3020",
+  "unit": "half hour", "day": 8,
+  "visits": [
+    {"id":"count_seven","label":"Ask Ruth Adeyemi to count the tin when she comes in","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"count_seven","title":"The box office, at seven"},"causes":["counted"],"act":{"of":"kovac","at":"box_office","with":["adeyemi","crane"]},"window":{"from":2,"to":3,"fact":"f.ruth_in","told_in":null}},
+    {"id":"ask_bell","label":"Ask Marcus Bell what he knows about the tin","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"ask_bell","title":"The lighting box, before the show"},"causes":["warned"],"shuts":["watch"],"act":{"of":"kovac","at":"lighting_box","with":["bell"]},"window":{"from":0,"to":3,"fact":"f.show_up","told_in":null}},
+    {"id":"count_again","label":"Ask Ruth Adeyemi to count the tin again, at eight","cost":1,"after":[["count_seven"]],"needs":{"read":["count_seven"],"solved":[]},"paper":{"id":"count_again","title":"The office, at eight"},"causes":["locked"],"shuts":["watch"],"act":{"of":"kovac","at":"office","with":["adeyemi"]},"window":{"from":4,"to":5,"fact":null}},
+    {"id":"watch_safe","label":"Watch the box office at the interval, from behind the coat rail","cost":1,"after":[],"needs":{"read":[],"solved":[],"caused":["locked"]},"paper":{"id":"watch_safe","title":"Behind the coat rail, the tin in the safe"},"act":{"of":"kovac","at":"box_office","with":["bell"]},"window":{"from":5,"to":6,"fact":"f.interval","told_in":null}},
+    {"id":"watch_warned","label":"Watch the box office at the interval, from behind the coat rail","cost":1,"after":[],"needs":{"read":[],"solved":[],"caused":["warned"]},"paper":{"id":"watch_warned","title":"Behind the coat rail, after asking"},"act":{"of":"kovac","at":"box_office","with":[]},"window":{"from":5,"to":6,"fact":"f.interval","told_in":null}},
+    {"id":"watch","label":"Watch the box office at the interval, from behind the coat rail","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"watch","title":"Behind the coat rail"},"act":{"of":"kovac","at":"box_office","with":["bell"]},"window":{"from":5,"to":6,"fact":"f.interval","told_in":null}},
+    {"id":"found","label":"Bring Ruth Adeyemi to the lighting box","cost":1,"after":[["watch"]],"needs":{"read":["watch"],"solved":[],"caused":["counted","key"]},"paper":{"id":"found","title":"The lighting box, unlocked"},"act":{"of":"kovac","at":"lighting_box","with":["adeyemi","bell"]},"window":{"from":6,"to":8,"fact":"f.tin_office","told_in":null},"after_told_in":"found_locked"},
+    {"id":"found_locked","label":"Bring Ruth Adeyemi to the lighting box","cost":1,"after":[["watch"]],"needs":{"read":["watch"],"solved":[],"caused":["counted"]},"paper":{"id":"found_locked","title":"The lighting box door"},"act":{"of":"kovac","at":"lighting_box","with":["adeyemi"]},"window":{"from":6,"to":8,"fact":"f.tin_office","told_in":null},"after_told_in":"ruth_no"},
+    {"id":"ruth_no","label":"Bring Ruth Adeyemi to the lighting box","cost":1,"after":[],"needs":{"read":["watch"],"solved":[]},"paper":{"id":"ruth_no","title":"The office door"},"act":{"of":"kovac","at":"office","with":[]},"window":{"from":6,"to":8,"fact":"f.tin_office","told_in":null}},
+    {"id":"hattie","label":"Ask Hattie Lund for the spare key to the lighting box","cost":1,"after":[],"needs":{"read":["found_locked"],"solved":[]},"paper":{"id":"hattie","title":"The prompt corner"},"causes":["key"],"act":{"of":"kovac","at":"prompt_corner","with":["lund"]},"window":{"from":0,"to":2,"fact":"f.hattie_book","told_in":"found_locked"}}
+  ],
+  "questions": [
+    {"id":"q.when","ways":[{"papers":["watch"],"requires":[]}]},
+    {"id":"q.who","ways":[{"papers":["watch"],"requires":[]}]},
+    {"id":"q.where","ways":[{"papers":["found"],"requires":["q.who"]}]}
+  ],
+  "goal": {"question":"q.where","papers":[["found"]],"ways":[{"papers":["found"],"requires":["q.who"]}]},
+  "effects": [{"id":"counted","label":"Ruth Adeyemi has counted the tin this evening"},{"id":"locked","label":"the tin is locked in the office safe"},{"id":"warned","label":"Marcus Bell has been asked about the tin"},{"id":"key","label":"the spare key to the lighting box is in my pocket"}],
+  "span": "loop", "box": "learnt",
+  "clock": [{"id":"t.fri_six","label":"Friday, six o'clock"},{"id":"t.fri_half_six","label":"Friday, half past six"},{"id":"t.fri_seven","label":"Friday, seven o'clock"},{"id":"t.fri_half_seven","label":"Friday, half past seven"},{"id":"t.fri_eight","label":"Friday, eight o'clock"},{"id":"t.fri_half_eight","label":"Friday, half past eight"},{"id":"t.fri_nine","label":"Friday, nine o'clock"},{"id":"t.fri_half_nine","label":"Friday, half past nine"},{"id":"t.fri_ten","label":"Friday, ten at night"}],
+  "entities": [
+    {"id":"kovac","kind":"person","name":"Anna Kovac"},
+    {"id":"box_office","kind":"place","name":"the box office"},
+    {"id":"adeyemi","kind":"person","name":"Ruth Adeyemi"},
+    {"id":"crane","kind":"person","name":"Josie Crane"},
+    {"id":"lighting_box","kind":"place","name":"the lighting box"},
+    {"id":"bell","kind":"person","name":"Marcus Bell"},
+    {"id":"office","kind":"place","name":"the office"},
+    {"id":"prompt_corner","kind":"place","name":"the prompt corner"},
+    {"id":"lund","kind":"person","name":"Hattie Lund"}
+  ],
+  "observations": [
+    {"id":"o.count_seven","q":"q.when","essential":false,"papers":["count_seven"],"requires":[]},
+    {"id":"o.josie_sat","q":"q.when","essential":false,"papers":["count_seven"],"requires":[]},
+    {"id":"o.count_eight","q":"q.when","essential":false,"papers":["count_again"],"requires":[]},
+    {"id":"o.tin_office","q":"q.when","essential":false,"papers":[],"requires":[]},
+    {"id":"o.safe_nothing","q":"q.when","essential":false,"papers":["watch_safe"],"requires":[]},
+    {"id":"o.taken_when","q":"q.when","essential":true,"papers":["watch"],"requires":[]},
+    {"id":"o.bell_takes","q":"q.who","essential":true,"papers":["watch"],"requires":[]},
+    {"id":"o.nobody_office","q":"q.who","essential":false,"papers":["watch"],"requires":[]},
+    {"id":"o.found_office","q":"q.who","essential":false,"papers":["watch"],"requires":[]},
+    {"id":"o.safe_bell","q":"q.who","essential":false,"papers":["watch_safe"],"requires":[]},
+    {"id":"o.warned_bell","q":"q.who","essential":false,"papers":["watch_warned"],"requires":[]},
+    {"id":"o.where_who","q":"q.where","essential":true,"papers":[],"requires":["q.who"]},
+    {"id":"o.till","q":"q.where","essential":true,"papers":[],"requires":[]},
+    {"id":"o.nobody_left","q":"q.where","essential":true,"papers":[],"requires":[]},
+    {"id":"o.bell_up","q":"q.where","essential":false,"papers":["watch"],"requires":[]},
+    {"id":"o.notes_box","q":"q.where","essential":true,"papers":["found"],"requires":[]}
+  ]
+}

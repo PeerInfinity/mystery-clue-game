@@ -162,29 +162,28 @@ async function check(where) {
     return { sv, solved };
 }
 
-// Where a closing visit has still not been made by making whatever is open (a last loop that is a puzzle: few of
-// its orders work), a loop is played by plan, once for each such visit: an order found by the search over the
-// export (engine/loop.js). This player tests the links, not the route.
-const planned = new Set();
+// Where making whatever is open has stopped finding anything (a loop that is a puzzle: few of its orders work, or a
+// scene is there only if something was caused first, or not caused), a loop is played by plan: of the loops the
+// export allows with the papers held (engine/loop.js), the one that gains the most papers never held. Until none
+// gains any. This player tests the links, not the route.
+const plannedFrom = new Set();
 async function playPlan() {
     let exp;
-    try { exp = JSON.parse(fs.readFileSync(path.join(WORLD, "..", "visits.json"), "utf8")); } catch { return false; }
-    const { closingVisits, lastLoop } = await import('../engine/loop.js');
-    const madeEver = new Set(Object.keys((await save()).visits?.first ?? {}));
-    for (const target of closingVisits(exp)) {
-        if (planned.has(target) || madeEver.has(target)) continue;
-        planned.add(target);
-        const order = lastLoop(exp, target).sets[0]?.orders[0];
-        if (!order) continue;
-        await ev(`document.querySelector('#story [data-day-end]')?.click(); 1`);
-        for (const m of order) {
-            const ok = await ev(`(() => { const b = document.querySelector('#story [data-visit=' + ${J(J(m.visit))} + ']'); if (!b || b.disabled) return false; b.click(); return true; })()`);
-            if (!ok) { fail(`the planned loop for ${target}: ${m.visit} cannot be made`); break; }
-            await sleep(150);
-        }
-        return true;
+    try { exp = JSON.parse(fs.readFileSync(path.join(WORLD, '..', 'visits.json'), 'utf8')); } catch { return false; }
+    const { loops, loopStart } = await import('../engine/loop.js');
+    const held = new Set(Object.keys((await save()).visits?.first ?? {})), key = [...held].sort().join(' ');
+    if (plannedFrom.has(key)) return false;
+    plannedFrom.add(key);
+    let best = null, gain = 0;
+    for (const end of loops(exp, loopStart(exp, held))) { const g = end.made.filter((m) => !held.has(m.visit)).length; if (g > gain) { gain = g; best = end.made; } }
+    if (!best) return false;
+    await ev(`document.querySelector('#story [data-day-end]')?.click(); 1`);
+    for (const m of best) {
+        const ok = await ev(`(() => { const b = document.querySelector('#story [data-visit=' + ${J(J(m.visit))} + ']'); if (!b || b.disabled) return false; b.click(); return true; })()`);
+        if (!ok) break;
+        await sleep(150);
     }
-    return false;
+    return true;
 }
 
 const t0 = Date.now();

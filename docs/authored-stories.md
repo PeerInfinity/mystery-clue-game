@@ -141,6 +141,7 @@ model, its true path and its logic (`structure.json`, beside the case):
 | `cases/miniatures/last-ferry-typed` | The Last Ferry told from its data: a statement about everyone, times that are events, a question of two worded answers (finding 142). | 6 paragraphs, 24 facts, 3 accounts, 2 tellings, 2 questions, 9 observations (6 essential), 11 moves |
 | `cases/miniatures/before-the-poll` | Visits in the present with three questions in a chain: how, then when (rests on how), then who (rests on when); one visit is offered only once the first question is solved (finding 174). | 3 + 2 + 1 + 2 + 1 + 2 + 1 paragraphs (main story, six visits), 22 facts, 6 accounts, 5 tellings, 3 questions, 11 observations (7 essential), 23 moves |
 | `cases/miniatures/four-oclock-alarm` | A loop whose last run is a puzzle: two places to watch at one hour, a helper convinced before the thing foretold, a box that tells only what was learnt, scenes for the wrong hour (finding 199). | 3 + 12 scenes (twelve visits under eight labels), 47 facts, 5 accounts, 4 tellings, 3 questions, 17 observations (9 essential), 37 moves |
+| `cases/miniatures/count-at-ten` | A loop that turns on effects: a count that exists only if asked for, a second count and a question that each stop the theft, a key to be fetched before it is known to be needed (finding 202). | 3 + 10 scenes (ten visits under six labels), 45 facts, 4 accounts, 3 tellings, 3 questions, 16 observations (6 essential), 31 moves |
 | `cases/miniatures/same-monday-typed` | The Same Monday told from its data: the story and its five scenes made by a script, witnesses' accounts as their speech (finding 139). | 3 + 2 + 2 + 2 + 1 + 1 paragraphs, 22 facts, 5 accounts, 4 tellings, 1 question, 7 observations (4 essential), 15 moves |
 | `cases/miniatures/same-monday` | Visits in the present: five places to go, a day of three hours, and the same morning beginning again with everything learned kept (finding 134). | 3 + 2 + 2 + 2 + 1 + 1 paragraphs (main story, five visits), 19 facts, 5 accounts, 4 tellings, 1 question, 7 observations (4 essential), 15 moves |
 | `cases/miniatures/grey-cloak` | A mistaken witness: what she saw is kept, her identification of it set aside, and the mistake is evidence. | 6 paragraphs, 17 facts, 3 accounts, 2 tellings, 1 question, 6 observations (all essential), 12 moves |
@@ -3754,7 +3755,42 @@ script that found each fact's paragraph from its quote; the data files are the s
     - *Where it is:* the rules of a loop and the search over its plans (`engine/loop.js`, tested), the validator
       (`engine/present.js`), the export (only for a case with effects: no version moved), and the page's box.
       The page's part has been run only on a case without effects; the new case will carry its check.
+      (It has since: finding 202.)
 
+202. **The Count at Ten: a case whose loops turn on effects (2026-12-06; the premise put to the user: "I agree
+     with your recommendations").** `cases/miniatures/count-at-ten`; spoilers.
+    - *The case.* A community theatre on the night of its fundraiser. At ten the takings tin is four hundred
+      pounds short, and nobody has counted it since Monday. The Keeper offers an usher the hours from six until
+      ten, in half hours, until the treasurer has been shown the notes and who took them, on the night they went.
+      Three questions: when the notes went, who took them, where they are.
+    - *Evidence only if caused.* The treasurer will go up to the lighting box only on a tin she counted herself
+      that evening: asked at seven, she counts it (effect `counted`), and the closing visit needs that.
+    - *What spoils it.* Asked to count it again at eight, she locks the tin in the safe (`locked`); asked about
+      the tin beforehand, the thief is wary (`warned`). Each shuts the scene of the theft for that loop, and the
+      interval under the same label is another scene: the bare shelf and a man who looks at it, or a man who
+      comes half way down and goes back. Neither is a dead end: each tells the reader what stopped it, and the
+      first of them who was coming for the tin.
+    - *A thing carried, as an effect.* The room is locked, and the spare key is with the stage manager, who can
+      be asked only before seven (`key`). That is learnt at the locked door, after seven, so it costs a loop.
+    - *Measured* (`scripts/loop-plans.mjs`): two loops at the fewest; the last loop is four visits in one of
+      six orders. That count does not see the traps, which are the puzzle here: of the ten visits two must not
+      be made in the last loop. The true path takes four loops.
+    - *In a box that tells only what was learnt, what a scene needs caused is never said unless an entry says
+      it* (`after_from`). Without that the line for the interval would name the safe before anybody had thought
+      of it (the reason of an earlier scene of the label was shown beside the open one).
+    - *Written by hand:* four rules for "when" (the theft seen concludes it; the two counts and the tin on the
+      treasurer's desk rule the other hours out). The typed table has no rule for a question of when. "Who"
+      follows from the deed seen (finding 200) and "where" from the thing found. The statement that nobody else
+      came to the box office rules nobody out by the table, because the question's window is the whole evening
+      and the statement covers the interval: it would once "when" is answered, if a rule narrowed the window by
+      another question's answer.
+    - *The player that tries everything* (`scripts/random-links-check.mjs`) could not reach a scene that is
+      there only if something was caused. Where making whatever is open finds nothing more, it now plays the
+      loop that gains the most papers it does not hold, by the search over the export, until none gains any.
+    - *Checked:* the validator, the tests, every page check on the case, and `scripts/loop-effects-check.mjs`
+      (the effects said in the box, gone with the loop, the label's scene following what was caused).
+
+### On whether a miniature is any fun
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,

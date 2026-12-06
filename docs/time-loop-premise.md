@@ -95,6 +95,10 @@ on one of them without the user's word.
   (finding 199 of `docs/authored-stories.md`): the offer comes at six, when the afternoon has gone wrong, and gives
   back the four hours before it. It uses two of the ideas listed above, at the user's word: two pieces to be had
   only at the same moment in different places, and (in a small way) a new option as a sign of progress.
+- **The Count at Ten** (2026-12-06) was written to the rules, and is the first whose loops turn on what the looper
+  causes (finding 202 of `docs/authored-stories.md`): evidence that is there only if she asked for it early in the
+  evening, two things she can do that each stop the deed from happening that loop, and a thing to be fetched
+  before it is known to be needed. Nothing caused lasts into the next loop; only what was learnt does.
 - **The Noon Bell** was written to the rules:
 
 | Rule | In the story |

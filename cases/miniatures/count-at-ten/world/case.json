@@ -1,0 +1,31 @@
+{
+  "id": "count_at_ten",
+  "title": "The Count at Ten",
+  "author": "written for this project (a time loop by the rules of docs/time-loop-premise.md, in a modern setting and voice, whose last loop turns on what the looper causes and what she must leave alone: a count that exists only if asked for, a second count and a question that each stop the theft from happening, and a key that must be fetched before it is known to be needed)",
+  "story": "../story.txt",
+  "prologue": "keeper-modern",
+  "delivery": {"day": 8, "unit": "half hour", "span": "loop", "box": "learnt", "clock": ["t.fri_six", "t.fri_half_six", "t.fri_seven", "t.fri_half_seven", "t.fri_eight", "t.fri_half_eight", "t.fri_nine", "t.fri_half_nine", "t.fri_ten"]},
+  "effects": [
+    {"id": "counted", "label": "Ruth Adeyemi has counted the tin this evening"},
+    {"id": "locked", "label": "the tin is locked in the office safe"},
+    {"id": "warned", "label": "Marcus Bell has been asked about the tin"},
+    {"id": "key", "label": "the spare key to the lighting box is in my pocket"}
+  ],
+  "files": [
+    {"id": "count_seven", "title": "The box office, at seven", "short": "Count at seven", "text": "../files/count_seven.txt", "delivered": 2, "visit": {"label": "Ask Ruth Adeyemi to count the tin when she comes in", "cost": 1, "act": {"at": "box_office", "with": ["adeyemi", "crane"]}, "causes": ["counted"], "window": {"from": "t.fri_seven", "to": "t.fri_half_seven", "fact": "f.ruth_in"}}},
+    {"id": "ask_bell", "title": "The lighting box, before the show", "short": "Marcus", "text": "../files/ask_bell.txt", "delivered": 2, "visit": {"label": "Ask Marcus Bell what he knows about the tin", "cost": 1, "act": {"at": "lighting_box", "with": ["bell"]}, "causes": ["warned"], "shuts": ["watch"], "window": {"from": "t.fri_six", "to": "t.fri_half_seven", "fact": "f.show_up"}}},
+    {"id": "count_again", "title": "The office, at eight", "short": "Count at eight", "text": "../files/count_again.txt", "delivered": 2, "visit": {"label": "Ask Ruth Adeyemi to count the tin again, at eight", "cost": 1, "act": {"at": "office", "with": ["adeyemi"]}, "after": [["count_seven"]], "needs": {"read": ["count_seven"]}, "causes": ["locked"], "shuts": ["watch"], "window": {"from": "t.fri_eight", "to": "t.fri_half_eight"}}},
+    {"id": "watch_safe", "title": "Behind the coat rail, the tin in the safe", "short": "Interval, tin away", "text": "../files/watch_safe.txt", "delivered": 2, "visit": {"label": "Watch the box office at the interval, from behind the coat rail", "cost": 1, "act": {"at": "box_office", "with": ["bell"]}, "needs": {"caused": ["locked"]}, "window": {"from": "t.fri_half_eight", "to": "t.fri_nine", "fact": "f.interval"}}},
+    {"id": "watch_warned", "title": "Behind the coat rail, after asking", "short": "Interval, after asking", "text": "../files/watch_warned.txt", "delivered": 2, "visit": {"label": "Watch the box office at the interval, from behind the coat rail", "cost": 1, "act": {"at": "box_office"}, "needs": {"caused": ["warned"]}, "window": {"from": "t.fri_half_eight", "to": "t.fri_nine", "fact": "f.interval"}}},
+    {"id": "watch", "title": "Behind the coat rail", "short": "Interval", "text": "../files/watch.txt", "delivered": 2, "visit": {"label": "Watch the box office at the interval, from behind the coat rail", "cost": 1, "act": {"at": "box_office", "with": ["bell"]}, "window": {"from": "t.fri_half_eight", "to": "t.fri_nine", "fact": "f.interval"}}},
+    {"id": "found", "title": "The lighting box, unlocked", "short": "Lighting box", "text": "../files/found.txt", "delivered": 2, "visit": {"label": "Bring Ruth Adeyemi to the lighting box", "cost": 1, "act": {"at": "lighting_box", "with": ["adeyemi", "bell"]}, "after": [["watch"]], "after_from": "f.spare_key", "needs": {"read": ["watch"], "caused": ["counted", "key"]}, "window": {"from": "t.fri_nine", "to": "t.fri_ten", "fact": "f.tin_office"}}},
+    {"id": "found_locked", "title": "The lighting box door", "short": "Locked door", "text": "../files/found_locked.txt", "delivered": 2, "visit": {"label": "Bring Ruth Adeyemi to the lighting box", "cost": 1, "act": {"at": "lighting_box", "with": ["adeyemi"]}, "after": [["watch"]], "after_from": "f.ruth_terms", "needs": {"read": ["watch"], "caused": ["counted"]}, "window": {"from": "t.fri_nine", "to": "t.fri_ten", "fact": "f.tin_office"}}},
+    {"id": "ruth_no", "title": "The office door", "short": "Ruth", "text": "../files/ruth_no.txt", "delivered": 2, "visit": {"label": "Bring Ruth Adeyemi to the lighting box", "cost": 1, "act": {"at": "office"}, "needs": {"read": ["watch"]}, "window": {"from": "t.fri_nine", "to": "t.fri_ten", "fact": "f.tin_office"}}},
+    {"id": "hattie", "title": "The prompt corner", "short": "Hattie", "text": "../files/hattie.txt", "delivered": 2, "visit": {"label": "Ask Hattie Lund for the spare key to the lighting box", "cost": 1, "act": {"at": "prompt_corner", "with": ["lund"]}, "needs": {"read": ["found_locked"]}, "causes": ["key"], "window": {"from": "t.fri_six", "to": "t.fri_seven", "fact": "f.hattie_book"}}}
+  ],
+  "narrators": [
+    {"id": "kovac", "name": "Anna Kovac", "kind": "first-person"}
+  ],
+  "subtitle": "Anna Kovac's timeline",
+  "source": {"written": "2026-12-06", "word_count": 1700}
+}

@@ -1,0 +1,8 @@
+{
+  "implications": [
+    {"id": "i.when_seen", "q": "q.when", "from": ["o.taken_when"], "says": "I watched them go, at the interval", "concludes": "at the interval"},
+    {"id": "i.when_seven", "q": "q.when", "from": ["o.count_seven"], "says": "the tin was whole when Ruth counted it at seven: the notes had not gone before the doors opened", "rules_out": ["before the doors opened"]},
+    {"id": "i.when_first", "q": "q.when", "from": ["o.josie_sat"], "says": "if Josie Crane sat by the tin through the first half, they did not go then", "rules_out": ["during the first half"], "strength": "likely"},
+    {"id": "i.when_after", "q": "q.when", "from": ["o.tin_office"], "says": "from nine the tin was on Ruth's desk: the notes did not go after the interval", "rules_out": ["after the interval"]}
+  ]
+}

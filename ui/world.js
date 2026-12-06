@@ -321,7 +321,7 @@ function visitState(f) {
     const shutBy = VISITS.find((g) => state.visits.today.includes(g.id) && list(g.visit.shuts).includes(f.id));
     if (shutBy) return { known: true, why: `not possible any more ${isDay ? 'today' : `this ${SPAN}`}, after: ${shutBy.visit.label}` };
     const lacking = list(v.needs?.caused).filter((e) => !effectsToday().includes(e));
-    if (lacking.length && LEARNT && v.after_from && !factRead(v.after_from)) return { known: true, why: 'not now', unsaid: true };
+    if (lacking.length && LEARNT && !(v.after_from && factRead(v.after_from))) return { known: true, why: 'not now', unsaid: true };
     if (lacking.length) return { known: true, after: true, why: `first, ${isDay ? 'today' : `this ${SPAN}`}: ${lacking.map((e) => EFFECTS.get(e) ?? e).join(' and ')}` };
     // Its window: too late once it has shut; before it opens the visit waits for it, and the wait is spent with it.
     const win = WINDOWS.get(f.id), begin = Math.max(state.visits.spent, win.from), wait = begin - state.visits.spent;

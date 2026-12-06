@@ -1,0 +1,20 @@
+{
+  "observations": [
+    {"id": "o.count_seven", "q": "q.when", "from": ["f.count_seven"], "says": "counted by Ruth Adeyemi at seven, the tin was whole: eleven hundred and sixty pounds", "against": ["before the doors opened"]},
+    {"id": "o.josie_sat", "q": "q.when", "from": ["f.josie_sat"], "says": "by Josie Crane's word, she sat by the tin from seven until the interval, and nobody got at it", "against": ["during the first half"]},
+    {"id": "o.count_eight", "q": "q.when", "from": ["f.count_eight"], "says": "counted again at eight, the tin was still whole", "against": ["before the doors opened"]},
+    {"id": "o.tin_office", "q": "q.when", "from": ["f.tin_office"], "says": "Ruth Adeyemi carried the tin into the office at nine, and it never left her desk", "against": ["after the interval"]},
+    {"id": "o.safe_nothing", "q": "q.when", "from": ["f.safe_nothing"], "says": "with the tin in the safe from eight, nothing was taken that evening"},
+    {"id": "o.taken_when", "q": "q.when", "from": ["f.bell_takes"], "says": "at the interval Marcus Bell took a fold of notes out of the tin", "essential": true},
+    {"id": "o.bell_takes", "q": "q.who", "from": ["f.bell_takes"], "says": "at the interval Marcus Bell lifted the lid of the tin, took out a fold of notes and laid it in a lamp case", "essential": true},
+    {"id": "o.nobody_office", "q": "q.who", "from": ["f.nobody_office"], "says": "nobody else went into the box office during the interval", "against": ["farrant", "crane"]},
+    {"id": "o.found_office", "q": "q.who", "from": ["met:watch:bell@5"], "says": "at the interval I found Marcus Bell in the box office"},
+    {"id": "o.safe_bell", "q": "q.who", "from": ["f.safe_bell"], "says": "with the tin in the safe, Marcus Bell came down with a lamp case, looked at the bare shelf and went back up"},
+    {"id": "o.warned_bell", "q": "q.who", "from": ["f.warned_bell"], "says": "asked about the tin beforehand, Marcus Bell came half way down at the interval, looked over the foyer and went back up"},
+    {"id": "o.where_who", "q": "q.where", "from": [{"solved": "q.who"}], "says": "Marcus Bell took the notes", "essential": true},
+    {"id": "o.till", "q": "q.where", "from": ["f.till"], "says": "the bar till was cashed up in front of Ruth Adeyemi, and it balanced to the penny", "essential": true, "against": ["in the bar till"]},
+    {"id": "o.nobody_left", "q": "q.where", "from": ["f.nobody_left"], "says": "the stage door is bolted, and nobody passed the front doors between the interval and the count", "essential": true, "against": ["out of the building"]},
+    {"id": "o.bell_up", "q": "q.where", "from": ["f.bell_up"], "says": "Marcus Bell carried the lamp case back up to the lighting box, and locked the door"},
+    {"id": "o.notes_box", "q": "q.where", "from": ["f.notes_box"], "says": "the notes lay in the lamp case under the lighting desk: four hundred pounds", "essential": true}
+  ]
+}

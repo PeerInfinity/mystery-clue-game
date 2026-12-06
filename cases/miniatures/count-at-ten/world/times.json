@@ -1,0 +1,14 @@
+{
+  "times": [
+    {"id": "t.before", "label": "Before"},
+    {"id": "t.fri_six", "label": "Friday, six o'clock", "after": "t.before", "para": 1, "quote": "from six until ten"},
+    {"id": "t.fri_half_six", "label": "Friday, half past six", "after": "t.fri_six", "para": 2, "quote": "to half past six"},
+    {"id": "t.fri_seven", "label": "Friday, seven o'clock", "after": "t.fri_half_six", "para": 2, "quote": "to seven"},
+    {"id": "t.fri_half_seven", "label": "Friday, half past seven", "after": "t.fri_seven", "para": 2, "quote": "to half past seven"},
+    {"id": "t.fri_eight", "label": "Friday, eight o'clock", "after": "t.fri_half_seven", "para": 2, "quote": "to eight"},
+    {"id": "t.fri_half_eight", "label": "Friday, half past eight", "after": "t.fri_eight", "para": 2, "quote": "to half past eight"},
+    {"id": "t.fri_nine", "label": "Friday, nine o'clock", "after": "t.fri_half_eight", "para": 2, "quote": "to nine"},
+    {"id": "t.fri_half_nine", "label": "Friday, half past nine", "after": "t.fri_nine", "para": 2, "quote": "to half past nine"},
+    {"id": "t.fri_ten", "label": "Friday, ten at night", "after": "t.fri_half_nine", "para": 1, "quote": "It came to me at ten"}
+  ]
+}

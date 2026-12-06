@@ -227,7 +227,8 @@ story of loops, whose rules are finding 175's. All of it is optional, and a case
   causes it (so two visits may be two ways to one effect); a visit `shuts: [visit]`, which cannot then be made for
   the rest of the loop. Nothing lasts into the next loop. The box says the effects in force, says of a visit that is
   shut which visit shut it, and says what must be caused first (kept back until `after_from` is read, where the
-  box tells only what was learnt). With a shared label these give a scene that is there only if something was
+  box tells only what was learnt). In such a box a need with no `after_from` is never said: the visit is "not now"
+  (a scene that is there only if something was caused gives nothing away beforehand). With a shared label these give a scene that is there only if something was
   caused, and another for when it was not. The export has `effects`, and on a visit `causes`, `shuts` and
   `needs.caused`, only for a case with effects; `engine/loop.js` has the rules.
 - Visits that share a `label` are one line of the box (any case): one thing to do, whose scene depends on when it is

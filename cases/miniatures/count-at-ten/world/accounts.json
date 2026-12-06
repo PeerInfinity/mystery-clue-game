@@ -1,0 +1,8 @@
+{
+  "accounts": [
+    {"id": "acct.kovac", "label": "What Anna Kovac sees and hears herself", "origin": "kovac", "how": "saw", "facts": ["f.kovac_role", "f.tin", "f.short", "f.uncounted", "f.tin_office", "f.till", "f.nobody_left", "f.farrant_role", "f.crane_role", "f.bell_role", "f.adeyemi_role", "f.offer", "f.terms", "f.ruth_in", "f.show_up", "f.interval", "f.count_seven", "f.josie_tells", "f.count_eight", "f.safe", "f.bell_tells", "f.bell_wary", "f.bell_key", "f.safe_bare", "f.safe_bell", "f.safe_nothing", "f.warned_bell", "f.warned_nothing", "f.bell_takes", "f.nobody_office", "f.bell_up", "f.ruth_terms", "f.box_locked", "f.ruth_tells", "f.key_given", "f.hattie_hours", "f.ruth_unlocks", "f.notes_box", "f.gw_when", "f.gw_who", "f.gw_where"]},
+    {"id": "acct.josie", "label": "What Josie Crane says of the first half", "origin": "crane", "how": "saw", "facts": ["f.josie_sat"]},
+    {"id": "acct.bell", "label": "What Marcus Bell says of his evening", "origin": "bell", "how": "saw", "facts": ["f.bell_says"]},
+    {"id": "acct.ruth", "label": "What Ruth Adeyemi says of the spare key", "origin": "adeyemi", "how": "saw", "facts": ["f.spare_key", "f.hattie_book"]}
+  ]
+}

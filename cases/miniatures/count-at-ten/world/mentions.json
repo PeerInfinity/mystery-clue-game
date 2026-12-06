@@ -1,0 +1,23 @@
+{
+ "entities": {
+  "kovac": ["Anna Kovac", "Anna"],
+  "adeyemi": ["Ruth Adeyemi", "Ruth"],
+  "bell": ["Marcus Bell", "Marcus"],
+  "farrant": ["Leo Farrant"],
+  "crane": ["Josie Crane", "Josie"],
+  "lund": ["Hattie Lund", "Hattie"],
+  "keeper": ["the Keeper"],
+  "stanton": ["Stanton"],
+  "theatre": ["the Lantern"],
+  "box_office": ["the box office", "that box office"],
+  "office": ["the office"],
+  "lighting_box": ["the lighting box"],
+  "bar": ["the bar", "his bar"],
+  "prompt_corner": ["the prompt corner"],
+  "key_safe": ["Hattie Lund's key safe", "the key safe"],
+  "tin": ["The takings tin", "the tin", "that tin", "The tin", "this tin"],
+  "notes": ["the missing notes", "the notes"],
+  "lamp_case": ["a lamp case", "the lamp case", "a black lamp case", "The black lamp case"],
+  "key": ["the spare key", "a key on a yellow tag"]
+ }
+}

@@ -1,0 +1,24 @@
+{
+  "entities": [
+    {"id": "kovac", "kind": "person", "name": "Anna Kovac"},
+    {"id": "adeyemi", "kind": "person", "name": "Ruth Adeyemi"},
+    {"id": "bell", "kind": "person", "name": "Marcus Bell"},
+    {"id": "farrant", "kind": "person", "name": "Leo Farrant"},
+    {"id": "crane", "kind": "person", "name": "Josie Crane"},
+    {"id": "lund", "kind": "person", "name": "Hattie Lund"},
+    {"id": "keeper", "kind": "person", "name": "the Keeper"},
+    {"id": "stanton", "kind": "place", "name": "Stanton"},
+    {"id": "theatre", "kind": "place", "name": "the Lantern", "within": "stanton"},
+    {"id": "box_office", "kind": "place", "name": "the box office", "within": "theatre"},
+    {"id": "office", "kind": "place", "name": "the office", "within": "theatre"},
+    {"id": "lighting_box", "kind": "place", "name": "the lighting box", "within": "theatre"},
+    {"id": "bar", "kind": "place", "name": "the bar", "within": "theatre"},
+    {"id": "stage", "kind": "place", "name": "the stage", "within": "theatre"},
+    {"id": "prompt_corner", "kind": "place", "name": "the prompt corner", "within": "theatre"},
+    {"id": "key_safe", "kind": "place", "name": "Hattie Lund's key safe", "within": "prompt_corner"},
+    {"id": "tin", "kind": "place", "name": "the takings tin", "within": "theatre"},
+    {"id": "notes", "kind": "object", "name": "the missing notes"},
+    {"id": "lamp_case", "kind": "object", "name": "the lamp case"},
+    {"id": "key", "kind": "object", "name": "the spare key to the lighting box"}
+  ]
+}
