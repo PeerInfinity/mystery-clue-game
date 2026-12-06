@@ -3556,6 +3556,20 @@ script that found each fact's paragraph from its quote; the data files are the s
     - *Built:* the refusal's note names the questions the question rests on that are not solved yet
       (`waitsFor`, `elsewhere` in `ui/world.js`). No case's data changed.
 
+193. **A Sonnet blind run finished The Closing Film: 4 of 4 in 65 turns, in its fourth loop (2026-12-05).** One
+     run in two parts (56 turns to its $2.50 cap, then 9 more), $3.11 in all, about 4.8 cents a turn against
+     Haiku's 0.3: the estimate of $1 to $2 for 100 turns was wrong, since the page text sent each turn is long.
+     It solved how the booth was got into in loop 1, who took the drive in loop 2, the false statement about the
+     afternoon in loop 3, and where the drive is in loop 4, with no refused link in the whole run. The link that
+     stopped Haiku three times (the spare card on its hook, against "who") it made without trouble, so the stall
+     of findings 190 to 192 is mostly Haiku's and the card evidence stays as it is. The final loop, where three
+     visits must be made in one afternoon in the right order (Farida before three, Joss at the pitches, then Ruth
+     to the basement), worked for a blind reader: its notes had the plan before the loop began and it made the
+     three visits in three turns. Ten of the eleven visits were made, thirteen visits in all: only the office and the pitches twice, as
+     the last loop requires; the watch on the back door was never needed. The prologue tab went unopened, as in all three Haiku runs: a solver goes straight to Read on.
+     No report of a thing the narrator would plainly do (no camera or telephone objection) in any of the four
+     runs. Record: `.cache/blind/cases-miniatures-closing-film/2026-12-06T03-53-45-139Z`.
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,
