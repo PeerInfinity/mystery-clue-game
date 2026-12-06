@@ -1,5 +1,5 @@
 {
-  "story": "closing-film", "case": "cases/miniatures/closing-film", "version": "0b155c535042",
+  "story": "closing-film", "case": "cases/miniatures/closing-film", "version": "ca93a4e7ffa8",
   "unit": "hour", "day": 5,
   "visits": [
     {"id":"booth","label":"Look over the projection booth","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"booth","title":"The projection booth"},"act":{"of":"okafor","at":"booth","with":[]}},
@@ -49,6 +49,9 @@
     {"id":"o.hatch","q":"q.how","essential":true,"papers":["booth"],"requires":[]},
     {"id":"o.hatch_bar","q":"q.how","essential":false,"papers":["roof"],"requires":[]},
     {"id":"o.locks","q":"q.how","essential":true,"papers":["booth"],"requires":[]},
+    {"id":"o.how_cards","q":"q.how","essential":false,"papers":["booth"],"requires":[]},
+    {"id":"o.how_gone","q":"q.how","essential":false,"papers":["office"],"requires":[]},
+    {"id":"o.how_hook","q":"q.how","essential":false,"papers":["office"],"requires":[]},
     {"id":"o.who_how","q":"q.who","essential":true,"papers":[],"requires":["q.how"]},
     {"id":"o.calder_card","q":"q.who","essential":true,"papers":["booth"],"requires":[]},
     {"id":"o.card","q":"q.who","essential":true,"papers":["booth","office"],"requires":[]},

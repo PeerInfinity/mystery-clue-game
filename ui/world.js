@@ -1453,12 +1453,15 @@ function confirmBy(qid) {
     for (const x of observed.filled) if (x.obs.q === qid) { const lied = new Set(x.obs.from.filter((f) => f?.doubted).map((f) => f.doubted)); for (const e of x.entries) if (!lied.has(e.id)) one(e); }
     return n;
 }
+// Said with a refusal where another question is open: an entry that shows nothing about one question may show something
+// about another (true of every refusal, so it tells nothing; a blind solver took a refusal for every question, finding 191).
+const elsewhere = (q) => (listedQuestions().some((x) => x.id !== q && !isSolved(x.id)) ? ' It may still show something about another question.' : '');
 let linkOnlyNew = false;  // linking: show only the entries not yet linked or tried for the question (not saved)
 function toggleLink(entry, q) {
     if (checkedLinks()) {
         if (isLinked(entry, q)) { if (bearsOn(entry, q)) { state.note = 'This link is evidence for the question: it stays.'; render(); return; } }
-        else if (isTried(entry, q)) { state.note = `Already tried: it shows nothing about “${qLabel(qById.get(q))}”.`; render(); return; }
-        else if (!bearsOn(entry, q)) { if (trying) return; markTried(entry, q); state.note = `Tried: it shows nothing about “${qLabel(qById.get(q))}”.${factById.get(entry)?.attr === 'tells' ? ' This entry is only that it was said. What was said are entries of their own, and each can be linked.' : ''}`; save(); render(); return; }
+        else if (isTried(entry, q)) { state.note = `Already tried: it shows nothing about “${qLabel(qById.get(q))}”.${elsewhere(q)}`; render(); return; }
+        else if (!bearsOn(entry, q)) { if (trying) return; markTried(entry, q); state.note = `Tried: it shows nothing about “${qLabel(qById.get(q))}”.${elsewhere(q)}${factById.get(entry)?.attr === 'tells' ? ' This entry is only that it was said. What was said are entries of their own, and each can be linked.' : ''}`; save(); render(); return; }
     }
     remember();
     // To cite a statement is to hold it likely: a link that is kept trusts an entry still uncertain as likely, by its
@@ -1516,8 +1519,10 @@ function descriptionHtml(q) {
     const kept = checkedLinks() ? noted.filter((e) => bearsOn(e.id, q.id)) : [], notes = noted.filter((e) => !kept.includes(e));
     const waiting = kept.filter((e) => waitsOn(e, q.id));
     const from = (x) => x.entries.map((e) => (e.solved ? 'solved' : paraTag(givenAt(e)))).join(', ');
-    const begun = [...observed.partial.filter((x) => x.obs.q === q.id).map((x) => x.entries), ...waiting.filter((e) => !observed.partial.some((x) => x.obs.q === q.id && x.entries.includes(e))).map((e) => [e])]
-        .map((es) => `<li class="muted">Part of something not yet complete: ${es.map((e) => `${phrase(e)} ${paraSpan(givenAt(e))}`).join('; ')}</li>`).join('');
+    // (How many more entries would complete it is said, never which: a blind solver left one a single entry short for fifty turns, finding 191.)
+    const more = (n) => (n > 0 ? ` <span class="begun-left">(${n === 1 ? 'one more entry' : `${n} more entries`}, linked to this question, would complete it)</span>` : '');
+    const begun = [...observed.partial.filter((x) => x.obs.q === q.id).map((x) => ({ es: x.entries, left: x.left })), ...waiting.filter((e) => !observed.partial.some((x) => x.obs.q === q.id && x.entries.includes(e))).map((e) => ({ es: [e], left: 0 }))]
+        .map(({ es, left }) => `<li class="muted">Part of something not yet complete: ${es.map((e) => `${phrase(e)} ${paraSpan(givenAt(e))}`).join('; ')}${more(left)}</li>`).join('');
     const off = state.links.filter((l) => l.q === q.id).map((l) => factOf(l.entry)).filter((e) => untrusted(e, q.id))
         .map((e) => `<li class="muted untrusted-note">Linked, but it does not count until you trust it as likely: ${phrase(e)} ${paraSpan(givenAt(e))}${recordWhy(e)} ${quickTrust(e, [LIKELY_LEVEL])}</li>`).join('');
     const items = mine.map((x) => `<li>${esc(x.says)}${list(x.obs.against).length && !autoQ(q.id) ? ` <span class="small muted">against: ${list(x.obs.against).map((v) => esc(entityById.has(v) ? nameOf(v) : v)).join(', ')}</span>` : ''} <span class="para">${esc(from(x))}</span>${VISITS.length && observationLoop(x.obs) != null ? ` <span class="day-tag" data-obs-loop="${observationLoop(x.obs)}" title="What this rests on was first all to hand in ${esc(SPAN)} ${observationLoop(x.obs)}">${esc(SPAN)} ${observationLoop(x.obs)}</span>` : ''}</li>`).join('');

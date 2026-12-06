@@ -61,7 +61,8 @@ export function fill(observations, links, known, marks = {}, ctx = {}) {
         const hits = [...o.from.filter((f) => !f.solved).map((f) => mine.find((l) => matches(f, entry(l.entry), ctx))).filter(Boolean), ...halves];
         if (!hits.length) continue;
         hits.forEach((h) => used.add(h));
-        partial.push({ obs: o, entries: hits.map((h) => entry(h.entry)), of: o.from.length });
+        // (`left`: how many more entries it wants; never which.)
+        partial.push({ obs: o, entries: hits.map((h) => entry(h.entry)), of: o.from.length, left: o.from.filter((f) => !f.solved).length - (hits.length - halves.length) });
     }
     const notes = links.filter((l) => entry(l.entry) && !used.has(l));
     return { filled, partial, notes };

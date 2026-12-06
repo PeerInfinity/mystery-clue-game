@@ -3451,7 +3451,7 @@ script that found each fact's paragraph from its quote; the data files are the s
       and a structure of its own, and chose this.
     - *Against The Noon Bell, as asked:* visits 11 (10); visits with a window 7 (7); questions 4 (4);
       observations 19 (18); clock times 6 (5); a loop of 5 hours (4); entities in the export 19 (17). Export
-      version `81e1f901cadd` (`0b155c535042` since finding 190).
+      version `81e1f901cadd` (`0b155c535042` since finding 190, `ca93a4e7ffa8` and 22 observations since finding 191).
     - *What follows from the typed data:* 4 of 4 answers, 6 of 6 wrong answers ruled out, as in The Noon Bell.
     - *Modern objections met in the text:* the door's lock keeps no record, by the manager's word. Nothing is
       said of cameras or of phoning the suspects; a blind run would show whether a reader asks.
@@ -3518,6 +3518,27 @@ script that found each fact's paragraph from its quote; the data files are the s
     - *The practice (the user):* a blind run goes 100 turns at a time, with a look and a report between parts.
     - *Checked:* the path check asks that a visit newly known is said in the box; every page check on The
       Closing Film and The Same Monday.
+
+191. **The second part of the blind run (Haiku, 2026-12-06; a fresh run on the changed case): 100 turns, $0.269,
+    one question of four; and three more changes, all asked for by the user.** The record:
+    `.cache/blind/cases-miniatures-closing-film/2026-12-06T02-20-51-944Z`.
+    - *What finding 190's changes did.* The way in was solved at turn 46 (109 before). One visit was made twice
+      (dozens before). The manager's own card was linked to "who".
+    - *Where it stopped:* one link short on "who", the spare on its hook, for 54 turns. Letting either entry
+      count (finding 190) did not help: neither was tried against "who". Both had been tried against the way
+      in, refused there, and taken as of no use anywhere. The page said for fifty turns that the two card
+      entries linked were part of something not yet complete. Seven loops were ended with nowhere gone, and six
+      reports said the question could not be answered. The prologue was not opened.
+    - *A refusal says it is of this question only:* "It may still show something about another question", where
+      another question is open. True of every refusal, so it tells nothing.
+    - *Something begun says how much it wants:* "(one more entry, linked to this question, would complete it)".
+      How many, never which (`left` on a partial observation, `engine/observations.js`).
+    - *The card entries count towards the way in.* A reader fairly takes "the spare was off its hook" as showing
+      "by the door, with a key card", and the page's refusal of it began the confusion. Three observations
+      more on that question, none essential: the two cards; the spare off its hook at eleven; the spare on its
+      hook at other hours. 22 observations now; the export version `ca93a4e7ffa8` (was `0b155c535042`).
+    - *Checked:* the tests, the validator, what follows from the typed data (unchanged in every case), every
+      page check on The Closing Film and The Stable Clock.
 
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
