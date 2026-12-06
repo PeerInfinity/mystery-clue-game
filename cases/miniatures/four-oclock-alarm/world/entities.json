@@ -1,0 +1,27 @@
+{
+  "entities": [
+    {"id": "nair", "kind": "person", "name": "Priya Nair"},
+    {"id": "marsh", "kind": "person", "name": "Helen Marsh"},
+    {"id": "lowe", "kind": "person", "name": "Derek Lowe"},
+    {"id": "brandt", "kind": "person", "name": "Nadia Brandt"},
+    {"id": "osei", "kind": "person", "name": "Sam Osei"},
+    {"id": "voss", "kind": "person", "name": "Colin Voss"},
+    {"id": "pike", "kind": "person", "name": "Graham Pike"},
+    {"id": "keeper", "kind": "person", "name": "the Keeper"},
+    {"id": "carrow", "kind": "place", "name": "Carrow"},
+    {"id": "museum", "kind": "place", "name": "the Harbour Museum", "within": "carrow"},
+    {"id": "gallery", "kind": "place", "name": "the Lifeboat Gallery", "within": "museum"},
+    {"id": "front_desk", "kind": "place", "name": "the front desk", "within": "museum"},
+    {"id": "derek_office", "kind": "place", "name": "Derek's office", "within": "museum"},
+    {"id": "back_stairs", "kind": "place", "name": "the back stairs", "within": "museum"},
+    {"id": "shop", "kind": "place", "name": "the gift shop", "within": "museum"},
+    {"id": "sack", "kind": "place", "name": "the post sack", "within": "shop"},
+    {"id": "lockers", "kind": "place", "name": "the staff lockers", "within": "museum"},
+    {"id": "archive", "kind": "place", "name": "the county archive"},
+    {"id": "medal", "kind": "object", "name": "the Tolland medal"},
+    {"id": "alarm", "kind": "object", "name": "the fire alarm"},
+    {"id": "call", "kind": "object", "name": "the call from Hallam's"},
+    {"id": "bag", "kind": "object", "name": "the paper bag"},
+    {"id": "envelope", "kind": "object", "name": "the padded envelope"}
+  ]
+}

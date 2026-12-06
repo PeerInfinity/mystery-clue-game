@@ -1,0 +1,21 @@
+{
+  "observations": [
+    {"id": "o.callpoint", "q": "q.alarm", "from": ["f.callpoint"], "says": "the alarm was set off by hand, at the call point on the back stairs"},
+    {"id": "o.staff_only", "q": "q.alarm", "from": ["f.staff_only"], "says": "nobody goes up the back stairs but staff: the door at the bottom wants a staff fob", "against": ["voss", "pike"]},
+    {"id": "o.nadia_glass", "q": "q.alarm", "from": ["f.nadia_glass"], "says": "just before four Nadia Brandt came up the back stairs alone and hit the glass of the call point, and the alarm went", "essential": true},
+    {"id": "o.nobody_stairs", "q": "q.alarm", "from": ["f.nobody_stairs"], "says": "nobody else set foot on the back stairs", "essential": true, "against": ["voss", "pike"]},
+    {"id": "o.found_stairs", "q": "q.alarm", "from": ["met:stairs:brandt@4"], "says": "at four I found Nadia Brandt on the back stairs"},
+    {"id": "o.voss_takes", "q": "q.took", "from": ["f.voss_takes"], "says": "while the alarm rang Colin Voss opened the medal case with a small key and lifted the medal out", "essential": true},
+    {"id": "o.nobody_gallery", "q": "q.took", "from": ["f.nobody_gallery"], "says": "nobody else came into the gallery while the alarm rang", "essential": true, "against": ["pike", "brandt"]},
+    {"id": "o.found_gallery", "q": "q.took", "from": ["met:gallery:voss@4"], "says": "at four I found Colin Voss in the Lifeboat Gallery"},
+    {"id": "o.sam_voss", "q": "q.took", "from": ["f.s_voss_takes"], "says": "by Sam Osei's word, Colin Voss opened the case with a little key and took the medal"},
+    {"id": "o.sam_nobody", "q": "q.took", "from": ["f.s_nobody"], "says": "by Sam Osei's word, nobody else came into the gallery", "against": ["pike", "brandt"]},
+    {"id": "o.where_took", "q": "q.where", "from": [{"solved": "q.took"}], "says": "Colin Voss took the medal from its case", "essential": true},
+    {"id": "o.gate", "q": "q.where", "from": ["f.gate"], "says": "the gate at the front door, the only way out for the public, never sounded", "essential": true, "against": ["out of the building by the front door"]},
+    {"id": "o.lockers", "q": "q.where", "from": ["f.lockers"], "says": "every staff locker was opened at half past five, and nothing found", "essential": true, "against": ["in a staff locker"]},
+    {"id": "o.down", "q": "q.where", "from": ["f.voss_down"], "says": "Voss went down the front stairs towards the gift shop with the bag in his hand"},
+    {"id": "o.bag", "q": "q.where", "from": ["f.bag_counter"], "says": "by Sam Osei's word, Voss left the paper bag on the shelf under the gift shop counter", "essential": true},
+    {"id": "o.packs", "q": "q.where", "from": ["f.nadia_packs", "f.envelope"], "says": "at half past four Nadia Brandt put a paper bag from under the counter into an envelope addressed to C. Voss, and the envelope into the post sack", "essential": true},
+    {"id": "o.medal", "q": "q.where", "from": ["f.medal_sack"], "says": "the Tolland medal lay in the envelope, in the post sack", "essential": true}
+  ]
+}

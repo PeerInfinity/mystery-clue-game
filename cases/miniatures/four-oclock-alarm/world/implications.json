@@ -1,0 +1,10 @@
+{
+  "implications": [
+    {"id": "i.alarm_seen", "q": "q.alarm", "from": ["o.nadia_glass"], "says": "I saw her hit the glass, and the alarm went: it was Nadia Brandt", "concludes": "brandt"},
+    {"id": "i.alarm_others", "q": "q.alarm", "from": ["o.nobody_stairs"], "says": "nobody else set foot on the back stairs, where the alarm was set off", "rules_out": ["voss", "pike"]},
+    {"id": "i.alarm_staff", "q": "q.alarm", "from": ["o.callpoint", "o.staff_only"], "says": "the alarm was set off on the back stairs, and nobody goes up them but staff", "rules_out": ["voss", "pike"], "strength": "likely"},
+    {"id": "i.took_seen", "q": "q.took", "from": ["o.voss_takes"], "says": "I saw him open the case and lift the medal out: it was Colin Voss", "concludes": "voss"},
+    {"id": "i.took_others", "q": "q.took", "from": ["o.nobody_gallery"], "says": "nobody else came into the gallery while the alarm rang", "rules_out": ["pike", "brandt"]},
+    {"id": "i.took_sam", "q": "q.took", "from": ["o.sam_nobody"], "says": "by Sam Osei's word, nobody else came into the gallery", "rules_out": ["pike", "brandt"], "strength": "likely"}
+  ]
+}

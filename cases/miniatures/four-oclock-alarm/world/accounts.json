@@ -1,0 +1,9 @@
+{
+  "accounts": [
+    {"id": "acct.nair", "label": "What Priya Nair sees and hears herself", "origin": "nair", "how": "saw", "facts": ["f.nair_role", "f.medal_in", "f.alarm", "f.back_in", "f.medal_gone", "f.helen_away", "f.helen_back", "f.lockers", "f.gate", "f.voss_role", "f.pike_role", "f.brandt_role", "f.offer", "f.terms", "f.derek_office", "f.osei_role", "f.rota", "f.sam_waits", "f.sam_tells", "f.sam_asks", "f.sam_believes", "f.sam_agrees", "f.sam_tells_seen", "f.voss_takes", "f.nobody_gallery", "f.voss_down", "f.derek_tells", "f.nadia_glass", "f.nobody_stairs", "f.nadia_packs", "f.envelope", "f.sack_tied", "f.nadia_tells", "f.helen_terms", "f.medal_sack", "f.gw_alarm", "f.gw_took", "f.gw_where"]},
+    {"id": "acct.sam", "label": "What Sam Osei says of his call", "origin": "osei", "how": "saw", "facts": ["f.call", "f.call_says"]},
+    {"id": "acct.sam_seen", "label": "What Sam Osei says he saw from the store-room door", "origin": "osei", "how": "saw", "facts": ["f.s_voss_takes", "f.s_nobody", "f.bag_counter"]},
+    {"id": "acct.derek", "label": "What Derek Lowe says of the alarm panel and the back stairs", "origin": "lowe", "how": "saw", "facts": ["f.callpoint", "f.staff_only"]},
+    {"id": "acct.nadia", "label": "What Nadia Brandt says of the post", "origin": "brandt", "how": "saw", "facts": ["f.post_made", "f.courier"]}
+  ]
+}

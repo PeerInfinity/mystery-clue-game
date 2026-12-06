@@ -140,6 +140,7 @@ model, its true path and its logic (`structure.json`, beside the case):
 | `cases/miniatures/stable-clock-typed` | The Stable Clock told from its data: times read by a clock, a doer unknown, yes or no confessed (finding 144). | 7 paragraphs, 20 facts, 3 accounts, 2 tellings, 2 questions, 7 observations (6 essential), 10 moves |
 | `cases/miniatures/last-ferry-typed` | The Last Ferry told from its data: a statement about everyone, times that are events, a question of two worded answers (finding 142). | 6 paragraphs, 24 facts, 3 accounts, 2 tellings, 2 questions, 9 observations (6 essential), 11 moves |
 | `cases/miniatures/before-the-poll` | Visits in the present with three questions in a chain: how, then when (rests on how), then who (rests on when); one visit is offered only once the first question is solved (finding 174). | 3 + 2 + 1 + 2 + 1 + 2 + 1 paragraphs (main story, six visits), 22 facts, 6 accounts, 5 tellings, 3 questions, 11 observations (7 essential), 23 moves |
+| `cases/miniatures/four-oclock-alarm` | A loop whose last run is a puzzle: two places to watch at one hour, a helper convinced before the thing foretold, a box that tells only what was learnt, scenes for the wrong hour (finding 199). | 3 + 12 scenes (twelve visits under eight labels), 47 facts, 5 accounts, 4 tellings, 3 questions, 17 observations (9 essential), 37 moves |
 | `cases/miniatures/same-monday-typed` | The Same Monday told from its data: the story and its five scenes made by a script, witnesses' accounts as their speech (finding 139). | 3 + 2 + 2 + 2 + 1 + 1 paragraphs, 22 facts, 5 accounts, 4 tellings, 1 question, 7 observations (4 essential), 15 moves |
 | `cases/miniatures/same-monday` | Visits in the present: five places to go, a day of three hours, and the same morning beginning again with everything learned kept (finding 134). | 3 + 2 + 2 + 2 + 1 + 1 paragraphs (main story, five visits), 19 facts, 5 accounts, 4 tellings, 1 question, 7 observations (4 essential), 15 moves |
 | `cases/miniatures/grey-cloak` | A mistaken witness: what she saw is kept, her identification of it set aside, and the mistake is evidence. | 6 paragraphs, 17 facts, 3 accounts, 2 tellings, 1 question, 6 observations (all essential), 12 moves |
@@ -3671,6 +3672,50 @@ script that found each fact's paragraph from its quote; the data files are the s
       `ui/world.js` (`visitState`); the page is to take them from it when the next mechanic is added.
     - *Next:* the new case's plan, to be put to the user; then the box, the failed visit as a visit of its own,
       and the case.
+
+199. **The Four O'Clock Alarm: a case whose last loop is a puzzle (2026-12-06; the plan put to the user: "I agree
+     with this plan").** `cases/miniatures/four-oclock-alarm`; spoilers.
+    - *The case.* A small town museum on a Saturday. At four the fire alarm empties the building, and at half
+      past four a medal is gone from its case. The Keeper comes to a volunteer at six and offers the four hours
+      from two until six, in half hours; the goal is the medal back and the manager shown who set off the alarm
+      and who took the medal, all in one afternoon. One person sets off the alarm on the back stairs while
+      another lifts the medal in the gallery, so the looper can watch one of them at four. The other is watched
+      by a second volunteer, who believes her once she tells him, at three, what a telephone call will say at
+      half past. His half of the proof comes as his account. Three questions (who set off the alarm, who took
+      the medal, where it is; the last rests on the second and is answered only by the closing visit's paper).
+    - *The last loop, measured* (`scripts/loop-plans.mjs`): five visits, and one of their 24 orders works, done
+      at six and not before: tell the helper at three, the back stairs at four, the gift shop at half past four
+      (the post is made up then and not after), the helper's word at five, the manager at half past five. The
+      fewest loops are two; the true path takes three (the gallery; the back stairs alone; the plan).
+    - *What the earlier loops teach, one constraint each:* the helper's hours (a rota read at an empty desk), that
+      he waits on a call (at three), what the call says and what he would need to be told (after it), which
+      stairs (the alarm panel, open from half past four), the hour of the post (the gift shop too late), and the
+      manager's terms (asked too soon).
+    - *The box tells only what was learnt* (`delivery.box: "learnt"`; `docs/case-format.md`, "The present,
+      typed"). A window's hours are said once the entry it follows from has been read; until then the visit is
+      "not now" outside it and does not wait. `after_from` does the same for an `after`. The cases written
+      before keep their box.
+    - *A failed visit is a visit of its own.* Visits that share a label are one line of the box, and the scene is
+      the first of them that can be made now: the front desk before three (nobody; the rota), at three (waiting
+      on the call), after it; the gift shop at half past four and after it; the manager with the afternoon's
+      proof and without. Taken this way and not as an entry the page makes up, because a host refuses a visit
+      outside its window (finding 198), and because a scene is text with quotes like any other. It is the
+      user's "same action two ways" at its simplest: the hour, or what was done before, picks the way.
+    - *Objections a reader of today would make, answered in the text:* filming it is among the things that
+      cannot be done; standing guard is not possible (the caretaker walks everybody out); the helper will not be
+      moved by a fire drill foretold ("something that's mine").
+    - *What is written by hand:* six rules for the two questions of who (`world/implications.json`). Each is
+      answered by the deed seen done ("I saw her hit the glass"), and the typed table has no rule for that: an
+      entry that is the question's own typed act, of one of its answers, concludes nothing today. The statements
+      "nobody else was there" close the list (`t.closed`) and rule out no named answer. A rule for a deed seen,
+      and one for an answer whom an "everyone but" statement denies the deed's place, would take all six away;
+      both are for the engine and would reach other cases, so they wait for the user's word. "Where" follows
+      from the typed rule of a thing found. A player who only tries things could not finish the case until the
+      six were written (`scripts/random-links-check.mjs`).
+    - *Not shared with a host yet:* the export has every visit, the scenes for the wrong hour among them, in the
+      shape a host takes today. The box's rule and the grouping by label are the page's own; an Action Nodes
+      world of this case would show each scene as a node of its own and say every window.
+    - *Checked:* the validator, the tests, every page check on the case.
 
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 

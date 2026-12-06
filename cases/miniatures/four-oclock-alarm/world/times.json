@@ -1,0 +1,14 @@
+{
+  "times": [
+    {"id": "t.before", "label": "Before"},
+    {"id": "t.sat_two", "label": "Saturday, two o'clock", "after": "t.before", "para": 1, "quote": "from two until six"},
+    {"id": "t.sat_half_two", "label": "Saturday, half past two", "after": "t.sat_two", "para": 2, "quote": "to half past two"},
+    {"id": "t.sat_three", "label": "Saturday, three o'clock", "after": "t.sat_half_two", "para": 2, "quote": "to three"},
+    {"id": "t.sat_half_three", "label": "Saturday, half past three", "after": "t.sat_three", "para": 1, "quote": "At half past three"},
+    {"id": "t.sat_four", "label": "Saturday, four o'clock", "after": "t.sat_half_three", "para": 1, "quote": "wrong at four"},
+    {"id": "t.sat_half_four", "label": "Saturday, half past four", "after": "t.sat_four", "para": 1, "quote": "at half past four"},
+    {"id": "t.sat_five", "label": "Saturday, five o'clock", "after": "t.sat_half_four", "para": 1, "quote": "She came back at five"},
+    {"id": "t.sat_half_five", "label": "Saturday, half past five", "after": "t.sat_five", "para": 1, "quote": "at half past five"},
+    {"id": "t.sat_six", "label": "Saturday, six in the evening", "after": "t.sat_half_five", "para": 1, "quote": "It came to me at six"}
+  ]
+}

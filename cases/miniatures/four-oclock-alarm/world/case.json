@@ -1,0 +1,27 @@
+{
+  "id": "four_oclock_alarm",
+  "title": "The Four O'Clock Alarm",
+  "author": "written for this project (a time loop by the rules of docs/time-loop-premise.md, in a modern setting and voice, whose last loop is a puzzle: two places to be watched at one hour, a helper to be convinced before the thing foretold, and a loop's box that tells only what has been learnt)",
+  "story": "../story.txt",
+  "prologue": "keeper-modern",
+  "delivery": {"day": 8, "unit": "half hour", "span": "loop", "box": "learnt", "clock": ["t.sat_two", "t.sat_half_two", "t.sat_three", "t.sat_half_three", "t.sat_four", "t.sat_half_four", "t.sat_five", "t.sat_half_five", "t.sat_six"]},
+  "files": [
+    {"id": "gallery", "title": "The store-room door", "short": "Gallery", "text": "../files/gallery.txt", "delivered": 2, "visit": {"label": "Watch the Lifeboat Gallery at four, from the store-room door", "cost": 1, "act": {"at": "gallery", "with": ["voss"]}, "window": {"to": "t.sat_half_four", "fact": "f.alarm"}}},
+    {"id": "panel", "title": "Derek's office", "short": "Panel", "text": "../files/panel.txt", "delivered": 2, "visit": {"label": "Look at the alarm panel in Derek Lowe's office", "cost": 1, "act": {"at": "derek_office", "with": ["lowe"]}, "window": {"fact": "f.derek_office"}}},
+    {"id": "desk_early", "title": "The front desk, before three", "short": "Desk", "text": "../files/desk_early.txt", "delivered": 2, "visit": {"label": "Talk to Sam Osei at the front desk", "cost": 1, "act": {"at": "front_desk"}, "window": {"from": "t.sat_two", "to": "t.sat_three", "fact": "f.rota"}}},
+    {"id": "sam_waiting", "title": "Sam at the front desk, at three", "short": "Sam at three", "text": "../files/sam_waiting.txt", "delivered": 2, "visit": {"label": "Talk to Sam Osei at the front desk", "cost": 1, "act": {"at": "front_desk", "with": ["osei"]}, "window": {"from": "t.sat_three", "to": "t.sat_half_three", "fact": "f.rota"}}},
+    {"id": "sam", "title": "Sam at the front desk", "short": "Sam", "text": "../files/sam.txt", "delivered": 2, "visit": {"label": "Talk to Sam Osei at the front desk", "cost": 1, "act": {"at": "front_desk", "with": ["osei"]}, "window": {"fact": "f.call"}}},
+    {"id": "stairs", "title": "The back stairs", "short": "Back stairs", "text": "../files/stairs.txt", "delivered": 2, "visit": {"label": "Watch the back stairs at four, from the cleaning cupboard", "cost": 1, "act": {"at": "back_stairs", "with": ["brandt"]}, "needs": {"read": ["panel"]}, "window": {"to": "t.sat_half_four", "fact": "f.alarm"}}},
+    {"id": "convince", "title": "The front desk, before the call", "short": "Sam told", "text": "../files/convince.txt", "delivered": 2, "visit": {"label": "Tell Sam Osei what his call will say, and ask him to watch the Lifeboat Gallery at four", "cost": 1, "act": {"at": "front_desk", "with": ["osei"]}, "needs": {"read": ["sam"]}, "window": {"from": "t.sat_three", "to": "t.sat_half_three", "fact": "f.call"}}},
+    {"id": "report", "title": "What Sam saw", "short": "Sam's word", "text": "../files/report.txt", "delivered": 2, "visit": {"label": "Hear from Sam Osei what he saw in the Lifeboat Gallery", "cost": 1, "act": {"at": "front_desk", "with": ["osei"]}, "after": [["convince"]], "needs": {"read": ["convince"]}, "window": {"from": "t.sat_half_four", "to": "t.sat_six", "fact": "f.back_in"}}},
+    {"id": "shop", "title": "The gift shop", "short": "Shop", "text": "../files/shop.txt", "delivered": 2, "visit": {"label": "Watch the gift shop counter", "cost": 1, "act": {"at": "shop", "with": ["brandt"]}, "needs": {"solved": ["q.took"]}, "window": {"to": "t.sat_five", "fact": "f.post_made"}}},
+    {"id": "shop_late", "title": "The gift shop, after the post", "short": "Shop, late", "text": "../files/shop_late.txt", "delivered": 2, "visit": {"label": "Watch the gift shop counter", "cost": 1, "act": {"at": "shop", "with": ["brandt"]}, "needs": {"solved": ["q.took"]}, "window": {"from": "t.sat_five", "to": "t.sat_six", "fact": "f.post_made"}}},
+    {"id": "sack", "title": "The post sack", "short": "Post sack", "text": "../files/sack.txt", "delivered": 2, "visit": {"label": "Bring Helen Marsh to the post sack in the gift shop", "cost": 1, "act": {"at": "shop", "with": ["marsh", "brandt"]}, "after": [["stairs", "report", "shop"]], "after_from": "f.helen_terms", "needs": {"read": ["shop"]}, "window": {"fact": "f.helen_back"}}},
+    {"id": "sack_no", "title": "The gift shop door", "short": "Helen", "text": "../files/sack_no.txt", "delivered": 2, "visit": {"label": "Bring Helen Marsh to the post sack in the gift shop", "cost": 1, "act": {"at": "shop", "with": ["marsh"]}, "needs": {"read": ["shop"]}, "window": {"fact": "f.helen_back"}}}
+  ],
+  "narrators": [
+    {"id": "nair", "name": "Priya Nair", "kind": "first-person"}
+  ],
+  "subtitle": "Priya Nair's timeline",
+  "source": {"written": "2026-12-06", "word_count": 1900}
+}

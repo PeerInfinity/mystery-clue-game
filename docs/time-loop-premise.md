@@ -91,6 +91,10 @@ on one of them without the user's word.
   plan as The Noon Bell: the Keeper's offer on the booth stairs, five hours from one until six, a list of things
   that cannot be done, a flatmate convinced by being told what has not happened yet, and the proof gathered in
   one afternoon.
+- **The Four O'Clock Alarm** (2026-12-06) was written to the rules, and is the first whose last loop is a puzzle
+  (finding 199 of `docs/authored-stories.md`): the offer comes at six, when the afternoon has gone wrong, and gives
+  back the four hours before it. It uses two of the ideas listed above, at the user's word: two pieces to be had
+  only at the same moment in different places, and (in a small way) a new option as a sign of progress.
 - **The Noon Bell** was written to the rules:
 
 | Rule | In the story |

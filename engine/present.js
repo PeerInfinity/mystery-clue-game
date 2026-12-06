@@ -78,6 +78,11 @@ export function presentErrors(header, entityById, timeById, lt, facts = []) {
         if (w.fact != null && !factIds.has(w.fact)) out.push(`visit ${f.id}: window.fact: no fact ${w.fact}`);
         if (!(got.from < got.to) || got.from + cost > day) out.push(`visit ${f.id}: its window leaves no unit it can begin at`);
     }
+    for (const f of (header.files ?? []).filter((x) => x.visit?.after_from != null)) {
+        if (!factIds.has(f.visit.after_from)) out.push(`visit ${f.id}: after_from: no fact ${f.visit.after_from}`);
+        if (!(f.visit.after ?? []).length) out.push(`visit ${f.id}: after_from, and no \`after\``);
+    }
+    if (header.delivery?.box != null && header.delivery.box !== 'learnt') out.push(`delivery.box: ${header.delivery.box} (only "learnt")`);
     if (header.delivery?.clock != null && !clock) out.push('delivery.clock: a list of time ids');
     if (clock) {
         if (clock.length !== day + 1) out.push(`delivery.clock: ${clock.length} times for a day of ${day} (one more than its units)`);

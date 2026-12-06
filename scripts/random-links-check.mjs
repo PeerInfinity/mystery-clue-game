@@ -162,6 +162,31 @@ async function check(where) {
     return { sv, solved };
 }
 
+// Where a closing visit has still not been made by making whatever is open (a last loop that is a puzzle: few of
+// its orders work), a loop is played by plan, once for each such visit: an order found by the search over the
+// export (engine/loop.js). This player tests the links, not the route.
+const planned = new Set();
+async function playPlan() {
+    let exp;
+    try { exp = JSON.parse(fs.readFileSync(path.join(WORLD, "..", "visits.json"), "utf8")); } catch { return false; }
+    const { closingVisits, lastLoop } = await import('../engine/loop.js');
+    const madeEver = new Set(Object.keys((await save()).visits?.first ?? {}));
+    for (const target of closingVisits(exp)) {
+        if (planned.has(target) || madeEver.has(target)) continue;
+        planned.add(target);
+        const order = lastLoop(exp, target).sets[0]?.orders[0];
+        if (!order) continue;
+        await ev(`document.querySelector('#story [data-day-end]')?.click(); 1`);
+        for (const m of order) {
+            const ok = await ev(`(() => { const b = document.querySelector('#story [data-visit=' + ${J(J(m.visit))} + ']'); if (!b || b.disabled) return false; b.click(); return true; })()`);
+            if (!ok) { fail(`the planned loop for ${target}: ${m.visit} cannot be made`); break; }
+            await sleep(150);
+        }
+        return true;
+    }
+    return false;
+}
+
 const t0 = Date.now();
 const tried = new Set();
 let links = 0, moves = 0, rounds = 0, doubts = 0, doubtedOnce = false;
@@ -185,6 +210,7 @@ for (;; rounds++) {
     }
     const { solved: now } = await check(`round ${rounds + 1}`);
     if (failures > 5) break;
+    if (!read && !did && (await playPlan())) continue;
     if (!read && !did) {
         // Nothing more by reading, linking or reasoning: disbelieve each statement in turn, and believe it again.
         if (autoQs.every((q) => now.has(q)) || doubtedOnce) break;

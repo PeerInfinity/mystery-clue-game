@@ -39,6 +39,8 @@ const checks = [
     ['world-autoplay-check.mjs', 'one', { CASE: 'scripts/fixtures/sealed-room' }],
     ['world-hints-check.mjs', 'fresh', { CASE: 'scripts/fixtures/sealed-room' }],
     ['world-hints-check.mjs', 'below', { CASE: 'scripts/fixtures/sealed-room' }],
+    // The loop's box where it tells only what was learnt, on the case written for it (finding 199).
+    ['loop-box-check.mjs', { CASE: 'cases/miniatures/four-oclock-alarm' }],
 ];
 // A case with files (sub-stories): the true path again in every order of reading the files, the main story read
 // first and then last, and once reading each file whole when it is opened (scripts/path-check.mjs, ORDER and WHOLE).

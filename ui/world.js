@@ -301,15 +301,22 @@ const visitedOn = (id) => state.visits.first[id] ?? null;
 // A window (engine/present.js `visitWindows`): the units a visit can begin at. Going early waits, and the wait is spent.
 const WINDOWS = visitWindows(header, facts.facts), CLOCK = clockOf(header);
 const clockLabel = (u) => (CLOCK && timeById.get(CLOCK[u]) ? timeById.get(CLOCK[u]).label.replace(/^.*?, /, '') : `${units(u)} in`);
+// `delivery.box: "learnt"` (finding 199): the box tells a constraint only once the entry it follows from has been
+// read. A window whose `fact` is not read yet has no hours to show: outside it the visit is "not now", and it does
+// not wait for it to open. An `after` whose `after_from` is not read yet is "not now" too.
+const LEARNT = header.delivery?.box === 'learnt';
+const factRead = (id) => { const f = factById.get(id), g = f ? givenAt(f) : null; return g != null && seen(g); };
 function visitState(f) {
     const v = f.visit, cost = v.cost ?? 1;
     const known = (f.delivered == null || seen(f.delivered)) && list(v.needs?.read).every((id) => reading.readTo(id) >= lastOf(id)) && list(v.needs?.solved).every((q) => isSolved(q));
     if (!known) return { known: false };
     if (state.visits.today.includes(f.id)) return { known: true, done: true };
     const sets = list(v.after), unmet = sets.length && !sets.some((set) => list(set).every((id) => state.visits.today.includes(id)));
-    if (unmet) return { known: true, why: `first, ${isDay ? 'today' : `this ${SPAN}`}: ${sets.map((set) => list(set).map((id) => fileById.get(id)?.visit?.label ?? id).join(' and ')).join(', or ')}` };
+    if (unmet && LEARNT && v.after_from && !factRead(v.after_from)) return { known: true, why: 'not now', unsaid: true };
+    if (unmet) return { known: true, after: true, why: `first, ${isDay ? 'today' : `this ${SPAN}`}: ${sets.map((set) => list(set).map((id) => fileById.get(id)?.visit?.label ?? id).join(' and ')).join(', or ')}` };
     // Its window: too late once it has shut; before it opens the visit waits for it, and the wait is spent with it.
     const win = WINDOWS.get(f.id), begin = Math.max(state.visits.spent, win.from), wait = begin - state.visits.spent;
+    if (LEARNT && win.fact && !factRead(win.fact) && (wait || state.visits.spent >= win.to)) return { known: true, why: 'not now', unsaid: true };
     if (state.visits.spent >= win.to) return { known: true, why: `too late this ${SPAN}: only before ${clockLabel(win.to)}` };
     if (wait && begin + cost <= DAY) return { known: true, open: true, wait, note: `not before ${clockLabel(win.from)}: you would wait ${units(wait)} first` };
     if (begin + cost > DAY) return { known: true, why: DAY === state.visits.spent ? `the ${SPAN} is spent` : `it takes ${units(cost)}, and ${units(DAY - state.visits.spent)} of the ${SPAN} ${DAY - state.visits.spent === 1 ? 'is' : 'are'} left` };
@@ -321,18 +328,18 @@ function visitsHtml() {
     if (!VISITS.length) return '';
     // In an Archipelago the day is played in its client (an Action Nodes world): no visits are made here.
     if (ap) return `<div class="visits" data-day="${state.visits.day}"><p class="visits-head"><b>${esc(Span)} ${state.visits.day}</b></p><p class="small">The ${esc(SPAN)} is played in the Archipelago client: make your visits there. What they find comes here as papers, whichever visit or world it comes from.</p></div>`;
-    const rows = VISITS.map((f) => ({ f, st: visitState(f) })).filter((x) => x.st.known);
+    const rows = visitRows();
     if (!rows.length) return '';
     const left = DAY - state.visits.spent;
-    const li = rows.map(({ f, st }) => {
+    const li = rows.map(({ f, st, also }) => {
         const cost = f.visit.cost ?? 1, was = visitedOn(f.id);
         // (A blind solver made the same visits loop after loop, looking for something new: finding 190.)
-        const before = was ? `done before, ${isDay ? 'on' : 'in'} ${SPAN} ${was}: nothing new to read there` : 'not made yet';
-        const note = st.done ? (isDay ? 'done today' : `done this ${SPAN}`) : st.note ? `${st.note}; ${before}` : st.open ? before : `${st.why}${was ? '' : '; not made yet'}`;
+        const before = `${was ? `done before, ${isDay ? 'on' : 'in'} ${SPAN} ${was}: nothing new to read there` : 'not made yet'}${also ? `; ${also}` : ''}`;
+        const note = st.done ? (isDay ? 'done today' : `done this ${SPAN}`) : st.note ? `${st.note}; ${before}` : st.open ? before : `${st.why}${was || st.unsaid ? '' : '; not made yet'}`;
         return `<li><button type="button" data-visit="${esc(f.id)}"${was ? ` data-visited="${was}"` : ''}${st.open ? '' : ' disabled'}>${esc(f.visit.label)}</button> <span class="small muted">${units(cost)}${note ? ` · ${esc(note)}` : ''}</span></li>`;
     }).join('');
     const stuck = !rows.some((x) => x.st.open);
-    const fresh = rows.filter(({ f }) => visitedOn(f.id) == null).map(({ f }) => f.visit.label);
+    const fresh = [...new Set(unmadeVisits().map((f) => f.visit.label))];
     const news = fresh.length ? `<p class="paper-note small" data-visit-news><b>New:</b> you can now ${fresh.map((l) => `“${esc(l)}”`).join('; ')}.</p>` : '';
     return `<div class="visits" data-day="${state.visits.day}">${news}<p class="visits-head"><b>${esc(Span)} ${state.visits.day}</b> · ${left ? `${units(left)} left of ${DAY}` : `the ${esc(SPAN)} is spent`}</p><ul>${li}</ul>
       <p><button type="button" class="${stuck ? '' : 'quiet'}" data-day-end title="${isDay ? 'The same morning begins again' : `The ${esc(SPAN)} begins again`}. What you have read and everything on your timeline is kept.">${stuck ? (isDay ? 'Wake again on the same morning ▶' : `Begin the ${esc(SPAN)} again ▶`) : `End the ${esc(SPAN)}`}</button></p></div>`;
@@ -345,12 +352,30 @@ function syncVisitNews() {
     const fresh = known.filter((id) => !had.includes(id));
     if (!fresh.length) return;
     state.visits = { ...state.visits, known: [...had, ...fresh] };
-    const said = `New: you can now ${fresh.map((id) => `“${fileById.get(id).visit.label}”`).join('; ')}.`;
-    state.note = state.note ? `${state.note} ${said}` : said;
+    // (A label already known by another visit of its group is not news.)
+    const labels = [...new Set(fresh.map((id) => fileById.get(id).visit.label))].filter((l) => !had.some((id) => fileById.get(id)?.visit?.label === l));
+    const said = labels.length ? `New: you can now ${labels.map((l) => `“${l}”`).join('; ')}.` : '';
+    if (said) state.note = state.note ? `${state.note} ${said}` : said;
     save();
 }
-/** The visits known and never made, on any day. */
-const unmadeVisits = () => (ap ? [] : VISITS).filter((f) => visitState(f).known && visitedOn(f.id) == null);
+/**
+ * The rows of the day's box: one for each label. Visits that share a label are one thing to do whose scene depends
+ * on when it is done, or on what was done before it (a visit at the wrong hour is a scene of its own; finding 199):
+ * the row is the first of them, in the case's order, that can be made now and was not made in this loop; with none,
+ * the first not made in this loop. `also`: why an earlier one of the group cannot be made (its `after`), once known.
+ */
+function visitRows() {
+    const known = VISITS.map((f) => ({ f, st: visitState(f) })).filter((x) => x.st.known), out = [];
+    for (const label of new Set(known.map((x) => x.f.visit.label))) {
+        const group = known.filter((x) => x.f.visit.label === label);
+        const row = group.find((x) => x.st.open) ?? group.find((x) => !x.st.done) ?? group[0];
+        const earlier = group.slice(0, group.indexOf(row)).find((x) => x.st.after);
+        out.push({ ...row, also: row.st.open && earlier ? earlier.st.why : null });
+    }
+    return out;
+}
+/** The visits known and never made, on any day (of visits that share a label: one, while any of them is unmade). */
+const unmadeVisits = () => { const out = []; for (const f of ap ? [] : VISITS) if (visitState(f).known && visitedOn(f.id) == null && !out.some((x) => x.visit.label === f.visit.label)) out.push(f); return out; };
 function visit(id) {
     const f = fileById.get(id);
     if (ap || !f?.visit || !visitState(f).open) return;

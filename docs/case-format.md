@@ -216,6 +216,18 @@ story of loops, whose rules are finding 175's. All of it is optional, and a case
 - The loop each observation was first to hand in (the last of what it comes from learned; a question it rests on:
   when that was solved, which a solved question now keeps, `solved[q].loop`): a mark on the observation where the
   question lists what is shown, and `window.__loops.observations()` for the checks.
+- `delivery.box: "learnt"` (since 2026-12-06; finding 199): the loop's box tells a constraint only once the entry it
+  follows from has been read. A window's hours are said once its `fact` is read (its paragraph seen); until then a
+  visit outside its window is "not now", and does not wait for it. `visit.after_from: <fact>`: the entry that says
+  why the visit's `after` is asked (somebody's terms); until it is read an unmet `after` is "not now" too. A window
+  with no `fact`, and an `after` with no `after_from`, are said as before.
+- Visits that share a `label` are one line of the box (any case): one thing to do, whose scene depends on when it is
+  done or on what was done before it. The line is the first of them, in the order of `files`, that can be made now
+  and was not made in this loop. So a visit at the wrong hour is a scene of its own (the same label, the hours left
+  over as its window, its own short paper), and a visit refused for want of its `after` is one too (the same label
+  and window, no `after`, listed after the one it stands in for). Each is a visit like any other in the export and
+  to a host, which refuses a visit outside its window and so could not have a failed one otherwise. "New: you can
+  now…" and the count of visits not made take a label once.
 - "All the evidence in one loop" needs nothing new: a closing visit whose `after` names the visits of the evidence.
 - In an Archipelago the day is the host's, so the record of the loops is too: `mystery:state` may carry `record:
   [{loop, actions: [{visit, at}]}]`, the loops the host keeps (every loop played, or fewer), each visit with the unit it began at; the whole list

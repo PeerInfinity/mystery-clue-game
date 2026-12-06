@@ -1,0 +1,58 @@
+{
+  "story": "four-oclock-alarm", "case": "cases/miniatures/four-oclock-alarm", "version": "e42010e4d226",
+  "unit": "half hour", "day": 8,
+  "visits": [
+    {"id":"gallery","label":"Watch the Lifeboat Gallery at four, from the store-room door","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"gallery","title":"The store-room door"},"act":{"of":"nair","at":"gallery","with":["voss"]},"window":{"from":4,"to":5,"fact":"f.alarm"}},
+    {"id":"panel","label":"Look at the alarm panel in Derek Lowe's office","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"panel","title":"Derek's office"},"act":{"of":"nair","at":"derek_office","with":["lowe"]},"window":{"from":5,"to":8,"fact":"f.derek_office"}},
+    {"id":"desk_early","label":"Talk to Sam Osei at the front desk","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"desk_early","title":"The front desk, before three"},"act":{"of":"nair","at":"front_desk","with":[]},"window":{"from":0,"to":2,"fact":"f.rota"}},
+    {"id":"sam_waiting","label":"Talk to Sam Osei at the front desk","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"sam_waiting","title":"Sam at the front desk, at three"},"act":{"of":"nair","at":"front_desk","with":["osei"]},"window":{"from":2,"to":3,"fact":"f.rota"}},
+    {"id":"sam","label":"Talk to Sam Osei at the front desk","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"sam","title":"Sam at the front desk"},"act":{"of":"nair","at":"front_desk","with":["osei"]},"window":{"from":3,"to":8,"fact":"f.call"}},
+    {"id":"stairs","label":"Watch the back stairs at four, from the cleaning cupboard","cost":1,"after":[],"needs":{"read":["panel"],"solved":[]},"paper":{"id":"stairs","title":"The back stairs"},"act":{"of":"nair","at":"back_stairs","with":["brandt"]},"window":{"from":4,"to":5,"fact":"f.alarm"}},
+    {"id":"convince","label":"Tell Sam Osei what his call will say, and ask him to watch the Lifeboat Gallery at four","cost":1,"after":[],"needs":{"read":["sam"],"solved":[]},"paper":{"id":"convince","title":"The front desk, before the call"},"act":{"of":"nair","at":"front_desk","with":["osei"]},"window":{"from":2,"to":3,"fact":"f.call"}},
+    {"id":"report","label":"Hear from Sam Osei what he saw in the Lifeboat Gallery","cost":1,"after":[["convince"]],"needs":{"read":["convince"],"solved":[]},"paper":{"id":"report","title":"What Sam saw"},"act":{"of":"nair","at":"front_desk","with":["osei"]},"window":{"from":5,"to":8,"fact":"f.back_in"}},
+    {"id":"shop","label":"Watch the gift shop counter","cost":1,"after":[],"needs":{"read":[],"solved":["q.took"]},"paper":{"id":"shop","title":"The gift shop"},"act":{"of":"nair","at":"shop","with":["brandt"]},"window":{"from":5,"to":6,"fact":"f.post_made"}},
+    {"id":"shop_late","label":"Watch the gift shop counter","cost":1,"after":[],"needs":{"read":[],"solved":["q.took"]},"paper":{"id":"shop_late","title":"The gift shop, after the post"},"act":{"of":"nair","at":"shop","with":["brandt"]},"window":{"from":6,"to":8,"fact":"f.post_made"}},
+    {"id":"sack","label":"Bring Helen Marsh to the post sack in the gift shop","cost":1,"after":[["stairs","report","shop"]],"needs":{"read":["shop"],"solved":[]},"paper":{"id":"sack","title":"The post sack"},"act":{"of":"nair","at":"shop","with":["marsh","brandt"]},"window":{"from":6,"to":8,"fact":"f.helen_back"}},
+    {"id":"sack_no","label":"Bring Helen Marsh to the post sack in the gift shop","cost":1,"after":[],"needs":{"read":["shop"],"solved":[]},"paper":{"id":"sack_no","title":"The gift shop door"},"act":{"of":"nair","at":"shop","with":["marsh"]},"window":{"from":6,"to":8,"fact":"f.helen_back"}}
+  ],
+  "questions": [
+    {"id":"q.alarm","ways":[{"papers":["stairs"],"requires":[]}]},
+    {"id":"q.took","ways":[{"papers":["gallery"],"requires":[]}]},
+    {"id":"q.where","ways":[{"papers":["report","sack","shop"],"requires":["q.took"]}]}
+  ],
+  "goal": {"question":"q.where","papers":[["report","sack","shop"]],"ways":[{"papers":["report","sack","shop"],"requires":["q.took"]}]},
+  "span": "loop",
+  "clock": [{"id":"t.sat_two","label":"Saturday, two o'clock"},{"id":"t.sat_half_two","label":"Saturday, half past two"},{"id":"t.sat_three","label":"Saturday, three o'clock"},{"id":"t.sat_half_three","label":"Saturday, half past three"},{"id":"t.sat_four","label":"Saturday, four o'clock"},{"id":"t.sat_half_four","label":"Saturday, half past four"},{"id":"t.sat_five","label":"Saturday, five o'clock"},{"id":"t.sat_half_five","label":"Saturday, half past five"},{"id":"t.sat_six","label":"Saturday, six in the evening"}],
+  "entities": [
+    {"id":"nair","kind":"person","name":"Priya Nair"},
+    {"id":"gallery","kind":"place","name":"the Lifeboat Gallery"},
+    {"id":"voss","kind":"person","name":"Colin Voss"},
+    {"id":"derek_office","kind":"place","name":"Derek's office"},
+    {"id":"lowe","kind":"person","name":"Derek Lowe"},
+    {"id":"front_desk","kind":"place","name":"the front desk"},
+    {"id":"osei","kind":"person","name":"Sam Osei"},
+    {"id":"back_stairs","kind":"place","name":"the back stairs"},
+    {"id":"brandt","kind":"person","name":"Nadia Brandt"},
+    {"id":"shop","kind":"place","name":"the gift shop"},
+    {"id":"marsh","kind":"person","name":"Helen Marsh"}
+  ],
+  "observations": [
+    {"id":"o.callpoint","q":"q.alarm","essential":false,"papers":["panel"],"requires":[]},
+    {"id":"o.staff_only","q":"q.alarm","essential":false,"papers":["panel"],"requires":[]},
+    {"id":"o.nadia_glass","q":"q.alarm","essential":true,"papers":["stairs"],"requires":[]},
+    {"id":"o.nobody_stairs","q":"q.alarm","essential":true,"papers":["stairs"],"requires":[]},
+    {"id":"o.found_stairs","q":"q.alarm","essential":false,"papers":["stairs"],"requires":[]},
+    {"id":"o.voss_takes","q":"q.took","essential":true,"papers":["gallery"],"requires":[]},
+    {"id":"o.nobody_gallery","q":"q.took","essential":true,"papers":["gallery"],"requires":[]},
+    {"id":"o.found_gallery","q":"q.took","essential":false,"papers":["gallery"],"requires":[]},
+    {"id":"o.sam_voss","q":"q.took","essential":false,"papers":["report"],"requires":[]},
+    {"id":"o.sam_nobody","q":"q.took","essential":false,"papers":["report"],"requires":[]},
+    {"id":"o.where_took","q":"q.where","essential":true,"papers":[],"requires":["q.took"]},
+    {"id":"o.gate","q":"q.where","essential":true,"papers":[],"requires":[]},
+    {"id":"o.lockers","q":"q.where","essential":true,"papers":[],"requires":[]},
+    {"id":"o.down","q":"q.where","essential":false,"papers":["gallery"],"requires":[]},
+    {"id":"o.bag","q":"q.where","essential":true,"papers":["report"],"requires":[]},
+    {"id":"o.packs","q":"q.where","essential":true,"papers":["shop"],"requires":[]},
+    {"id":"o.medal","q":"q.where","essential":true,"papers":["sack"],"requires":[]}
+  ]
+}

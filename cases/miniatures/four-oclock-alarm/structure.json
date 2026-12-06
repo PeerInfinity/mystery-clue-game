@@ -1,0 +1,30 @@
+{
+  "story": "four-oclock-alarm",
+  "mechanic": "A time loop by the rules of docs/time-loop-premise.md, in a modern setting and voice, whose last loop is a puzzle (docs/authored-stories.md, finding 199). Two things happen at four in two places and the looper can watch one: a second volunteer watches the other, once he is told what his telephone call will say before it comes. The closing visit needs her own sight of the back stairs, his word and the gift shop's post from the same afternoon, in one order of the half hours. The loop's box tells a visit's hours only once the entry they follow from has been read; a visit made at the wrong hour is a scene of its own under the same label.",
+  "note": "Spoilers. Written 2026-12-06, the third case to the rules of the time loop stories and the first whose last loop is a puzzle.",
+  "goal": "q.where",
+  "frame": [
+    {"id": "fr.medal", "says": "The Tolland medal was in its case at half past three; at four the fire alarm emptied the building, and at half past four the case stood open and empty. The Keeper offers the four hours from two until six, as many times as needed, until the medal is back in its case and the manager has been shown who set off the alarm and who took it, all in one afternoon.", "facts": ["f.nair_role", "f.medal_in", "f.alarm", "f.back_in", "f.medal_gone", "f.helen_away", "f.helen_back", "f.offer", "f.terms", "f.derek_office", "f.osei_role"]}
+  ],
+  "questions": [
+    {"id": "q.alarm", "asks": "Who set off the alarm?", "answer": "Nadia Brandt", "others": ["Colin Voss", "Graham Pike"], "gate": 3, "needs": [["c.glass", "c.stairs_empty"]], "rules_out": {"Colin Voss": "c.stairs_empty: nobody else set foot on the back stairs", "Graham Pike": "c.stairs_empty: nobody else set foot on the back stairs"}},
+    {"id": "q.took", "asks": "Who took the medal from its case?", "answer": "Colin Voss", "others": ["Graham Pike", "Nadia Brandt"], "gate": 3, "needs": [["c.voss", "c.gallery_empty"]], "rules_out": {"Graham Pike": "c.gallery_empty: nobody else came into the gallery while the alarm rang", "Nadia Brandt": "c.gallery_empty: nobody else came into the gallery while the alarm rang"}},
+    {"id": "q.where", "asks": "Where is the medal now?", "answer": "in the post", "others": ["out of the building by the front door", "in a staff locker"], "gate": 3, "requires": ["q.took"], "needs": [["c.gate", "c.lockers", "c.bag", "c.packs", "c.medal"]], "rules_out": {"out of the building by the front door": "c.gate: the gate at the front door never sounded", "in a staff locker": "c.lockers: every staff locker was opened, and nothing found"}}
+  ],
+  "clues": [
+    {"id": "c.panel", "source": "Derek Lowe, in his office", "says": "The alarm was set off by hand at the call point on the back stairs, where nobody goes but staff.", "facts": ["f.callpoint", "f.staff_only"]},
+    {"id": "c.glass", "source": "Priya Nair, on the back stairs", "says": "Just before four Nadia Brandt came up the back stairs alone and hit the glass of the call point.", "facts": ["f.nadia_glass"]},
+    {"id": "c.stairs_empty", "source": "Priya Nair, on the back stairs", "says": "Nobody else set foot on those stairs.", "facts": ["f.nobody_stairs"]},
+    {"id": "c.voss", "source": "Priya Nair, at the store-room door", "says": "While the alarm rang Colin Voss opened the medal case with a small key and lifted the medal out.", "facts": ["f.voss_takes"]},
+    {"id": "c.gallery_empty", "source": "Priya Nair, at the store-room door", "says": "Nobody else came into the gallery; Voss went down towards the gift shop with the bag.", "facts": ["f.nobody_gallery", "f.voss_down"]},
+    {"id": "c.gate", "source": "Priya Nair", "says": "The tag on the medal's mount sets off the gate at the front door, the only way out for the public, and the gate never sounded.", "facts": ["f.gate"]},
+    {"id": "c.lockers", "source": "Priya Nair", "says": "Every staff locker was opened before the manager at half past five, and nothing found.", "facts": ["f.lockers"]},
+    {"id": "c.call", "source": "Sam Osei, at the front desk", "says": "A boatyard rang him at half past three with news he had told nobody; he would watch a room for anyone who told him beforehand something nobody could know.", "facts": ["f.rota", "f.sam_waits", "f.call", "f.call_says", "f.sam_asks"]},
+    {"id": "c.believes", "source": "Sam Osei, before his call", "says": "Told what the call will say before it comes, he believes, and agrees to watch the gallery at four.", "facts": ["f.sam_believes", "f.sam_agrees"]},
+    {"id": "c.bag", "source": "Sam Osei, back at the desk", "says": "He saw Colin Voss take the medal, and leave the paper bag on the shelf under the gift shop counter.", "facts": ["f.s_voss_takes", "f.s_nobody", "f.bag_counter"]},
+    {"id": "c.packs", "source": "Priya Nair, in the gift shop", "says": "At half past four Nadia Brandt put a paper bag from under the counter into an envelope addressed to C. Voss, and the envelope into the post sack.", "facts": ["f.nadia_packs", "f.envelope"]},
+    {"id": "c.post", "source": "Nadia Brandt, in the gift shop", "says": "She makes up the post at half past four, and the courier takes the sack at six.", "facts": ["f.sack_tied", "f.post_made", "f.courier"]},
+    {"id": "c.terms", "source": "Helen Marsh, at the gift shop door", "says": "She will open the post sack only on Sam's own word and Priya's own sight, all of it the same afternoon.", "facts": ["f.helen_terms"]},
+    {"id": "c.medal", "source": "Priya Nair, at the post sack", "says": "The Tolland medal lay in the envelope, in the post sack.", "facts": ["f.medal_sack"]}
+  ]
+}

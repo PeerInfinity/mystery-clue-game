@@ -1,0 +1,27 @@
+{
+ "entities": {
+  "nair": ["Priya Nair", "Priya"],
+  "marsh": ["Helen Marsh", "Helen"],
+  "lowe": ["Derek Lowe", "Derek"],
+  "brandt": ["Nadia Brandt", "Nadia"],
+  "osei": ["Sam Osei", "Sam"],
+  "voss": ["Colin Voss", "Voss"],
+  "pike": ["Graham Pike"],
+  "keeper": ["the Keeper"],
+  "carrow": ["Carrow"],
+  "museum": ["the Harbour Museum"],
+  "gallery": ["the Lifeboat Gallery", "the gallery", "that gallery"],
+  "front_desk": ["the front desk", "the desk"],
+  "derek_office": ["Derek's office", "his office"],
+  "back_stairs": ["the back stairs", "those stairs"],
+  "shop": ["the gift shop", "our gift shop"],
+  "sack": ["the post sack", "The post sack", "the sack"],
+  "lockers": ["every staff locker"],
+  "archive": ["the county archive"],
+  "medal": ["the Tolland medal", "the medal"],
+  "alarm": ["the fire alarm", "the alarm", "The alarm"],
+  "call": ["a call"],
+  "bag": ["the bag", "a paper bag"],
+  "envelope": ["a padded envelope", "the envelope", "The padded envelope"]
+ }
+}
