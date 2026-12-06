@@ -33,9 +33,10 @@ const moves = JSON.parse(fs.readFileSync(FILE, 'utf8')).moves.filter((m) => !LIE
 const header = JSON.parse(fs.readFileSync(path.join(WORLD, 'case.json'), 'utf8'));
 const EARNED = deliveryMode(header) === 'earned';
 // A case with a typed present (engine/present.js), played against the stand-in host: the record of each loop it sends.
-const { typedVisits, clockOf, visitWindows, loopActions } = await import('../engine/present.js');
+const { typedVisits, clockOf, visitWindows, loopActions, travelOf } = await import('../engine/present.js');
 const TYPED = typedVisits(header).length > 0 && !!clockOf(header);
 const WIN = visitWindows(header, JSON.parse(fs.readFileSync(path.join(WORLD, 'facts.json'), 'utf8')).facts), hostLog = [[]];
+const TRAVEL = travelOf(header, JSON.parse(fs.readFileSync(path.join(WORLD, 'entities.json'), 'utf8')).entities);
 const SEED = Number(process.env.SEED ?? 1);
 // ANSWERS=evidence: the answers marked from what the evidence implies (world/implications.json). A circle of the
 // path on a question that has implications is not clicked: it must be there already, from the path's links.
@@ -307,7 +308,7 @@ async function play(m) {
                 // A typed present: the host also says when each visit was made, as the page would have it played alone.
                 if (TYPED) {
                     if (m.do === 'day') hostLog.push([]); else hostLog.at(-1).push(m.file);
-                    await ev(`window.__stub.record(${J(hostLog.map((ids, i) => ({ loop: i + 1, actions: loopActions(ids, (id) => header.files.find((f) => f.id === id).visit.cost ?? 1, (id) => WIN.get(id).from) })))})`);
+                    await ev(`window.__stub.record(${J(hostLog.map((ids, i) => ({ loop: i + 1, actions: loopActions(ids, (id) => header.files.find((f) => f.id === id).visit.cost ?? 1, (id) => WIN.get(id).from, TRAVEL ? TRAVEL.move : undefined) })))})`);
                 }
                 await sleep(150);
                 // (A visit made again in a later loop: its paper is held already, and the host does not yet say when a
@@ -465,7 +466,7 @@ if (BRIDGE && !EARNED && !failures && STOP >= 1e9) {
     else console.log(`  the bridge: the host has ${got.join(', ')} checked`);
     if (TYPED) {
         // The record the host sent is the page's, and where the narrator went in the last loop is on the timeline.
-        const sent = hostLog.map((ids, i) => ({ loop: i + 1, actions: loopActions(ids, (id) => header.files.find((f) => f.id === id).visit.cost ?? 1, (id) => WIN.get(id).from) }));
+        const sent = hostLog.map((ids, i) => ({ loop: i + 1, actions: loopActions(ids, (id) => header.files.find((f) => f.id === id).visit.cost ?? 1, (id) => WIN.get(id).from, TRAVEL ? TRAVEL.move : undefined) }));
         const has = await ev('JSON.stringify(window.__loops.record())'), walks = await ev(`document.querySelectorAll('#timeline [data-present="walk"]').length`);
         if (has !== J(sent)) { failures++; console.log(`FAIL the bridge: the page's record of the loops is not the host's: ${has}`); }
         else if (walks !== sent.at(-1).actions.length) { failures++; console.log(`FAIL the bridge: ${walks} of the last loop's ${sent.at(-1).actions.length} visits are on the timeline`); }

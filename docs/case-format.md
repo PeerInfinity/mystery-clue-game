@@ -231,6 +231,13 @@ story of loops, whose rules are finding 175's. All of it is optional, and a case
   (a scene that is there only if something was caused gives nothing away beforehand). With a shared label these give a scene that is there only if something was
   caused, and another for when it was not. The export has `effects`, and on a visit `causes`, `shuts` and
   `needs.caused`, only for a case with effects; `engine/loop.js` has the rules.
+- Regions (since 2026-12-06; finding 204): where a visit is, and what it costs to get there. The header has
+  `travel: {start: <region>, cost: <units>, regions: [{id, label, places: [place]}], between?: [{a, b, cost}]}`. A
+  visit is in the region of its place (`act.at`, or a place that one lies within), or the one it names
+  (`visit.region`). A loop begins in `start`. A visit in the region one is in costs its own time only; one in
+  another region takes `cost` units first (a pair's own cost where `between` gives one), and then any wait for
+  its window. The box says where one is, and beside a visit what the way to it takes. The export has `travel`
+  and each visit's `region`, only for a case with regions; `engine/loop.js` has the rule.
 - Visits that share a `label` are one line of the box (any case): one thing to do, whose scene depends on when it is
   done or on what was done before it. The line is the first of them, in the order of `files`, that can be made now
   and was not made in this loop. So a visit at the wrong hour is a scene of its own (the same label, the hours left

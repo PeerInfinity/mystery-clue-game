@@ -9,6 +9,8 @@
 //   - `after`: every visit of one of its sets made earlier this loop;
 //   - `needs.caused`: every one of these effects caused earlier this loop (a visit `causes` effects, which last to
 //     the loop's end; finding 201); `shuts`: a visit made shuts those visits for the rest of the loop;
+//   - regions (`exp.travel: {start, cost, between}`, a visit's `region`; finding 204): a loop begins in `start`, and a
+//     visit in another region than the last one made takes the cost of moving first, before any wait;
 //   - `window` {from, to}: it can begin at u when from <= u < to; before `from` it waits, and the wait is spent;
 //   - it must end within the day.
 
@@ -31,6 +33,15 @@ export function loopStart(exp, papers = new Set()) {
     return { spent: 0, made: [], papers: held, solved: solvedWith(exp, held) };
 }
 
+/** The units it takes to get to a visit from where the loop stands: the region of the last visit made, or the start. */
+function moveTo(exp, state, v) {
+    const t = exp.travel;
+    if (!t) return 0;
+    const last = state.made.at(-1), here = last ? exp.visits.find((x) => x.id === last.visit).region : t.start, there = v.region;
+    if (here == null || there == null || here === there) return 0;
+    return (t.between ?? []).find((b) => (b.a === here && b.b === there) || (b.b === here && b.a === there))?.cost ?? t.cost ?? 1;
+}
+
 /** Whether the visit can be made now: `{ok: true, at, wait}` (the unit it would begin at) or `{ok: false, why}`. */
 export function canVisit(exp, state, id) {
     const v = exp.visits.find((x) => x.id === id);
@@ -43,10 +54,11 @@ export function canVisit(exp, state, id) {
     if (done.some((x) => (x.shuts ?? []).includes(id))) return { ok: false, why: 'shut' };
     if (!(v.needs.caused ?? []).every((e) => done.some((x) => (x.causes ?? []).includes(e)))) return { ok: false, why: 'not-caused' };
     const from = v.window?.from ?? 0, to = v.window?.to ?? exp.day;
-    if (state.spent >= to) return { ok: false, why: 'too-late' };
-    const at = Math.max(state.spent, from);
+    const move = moveTo(exp, state, v), arrive = state.spent + move;
+    if (arrive >= to) return { ok: false, why: 'too-late' };
+    const at = Math.max(arrive, from);
     if (at + v.cost > exp.day) return { ok: false, why: 'no-time' };
-    return { ok: true, at, wait: at - state.spent };
+    return { ok: true, at, wait: at - arrive, move };
 }
 
 /** The state after the visit (which must be possible). */

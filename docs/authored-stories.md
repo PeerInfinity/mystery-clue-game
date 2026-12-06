@@ -3815,6 +3815,23 @@ script that found each fact's paragraph from its quote; the data files are the s
       test of the rule, every page check on the case. One answer of its "when" was renamed to fit a stretch
       ("once the doors were open, before the interval").
 
+204. **Regions: moving between them takes time, moving within one does not (2026-12-06; the user: "I agree
+     with your recommendations", to regions as the next mechanic; the shape is the user's own: "Moving to a new
+     region would have a movement cost, but subregion nodes within the same region wouldn't").** Built before
+     the case that will use them.
+    - *The format* (`docs/case-format.md`): the header's `travel` names the regions, each with its places, where
+      a loop begins, and what a move costs (one figure, or a pair's own). A visit's region follows from its
+      place through the places it lies within, so the subregions are the places the case already has.
+    - *The rule:* the way comes first, then any wait for the visit's window, then the visit. Where one stands
+      is the region of the last visit made in the loop; nothing is kept between loops.
+    - *Why position is not a state of its own:* it follows from the visits made, as an effect does, so a loop is
+      still its list of visits, and the record a host takes (`[{visit, at}]`) is unchanged.
+    - *Where it is:* the rules of a loop and the search over its plans (`engine/loop.js`, tested), the validator
+      and `travelOf` (`engine/present.js`, tested), the export (only for a case with regions: no version moved),
+      and the page's box. The page's part has run only on cases without regions; the case will carry its check.
+    - *Action Nodes* dropped the cost of moving in its first draft, as the user said; this is the form to bring
+      back there, if the user rules so.
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,

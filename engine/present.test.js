@@ -79,3 +79,15 @@ test('a window: when a visit can begin, from its own times or from a fact\'s', (
     assert.equal(at('inn:1'), '');
     assert.match(at(2), /f.said: at_visit, and its paragraph \(2\) is of no visit's paper/);
 });
+
+test('regions: a visit is in the region of its place, or of a place that one lies within, or the one it names', async () => {
+    const { travelOf, loopActions } = await import('./present.js');
+    const header = { travel: { start: 'town', cost: 2, regions: [{ id: 'town', label: 'the town', places: ['town'] }, { id: 'mill', label: 'the mill', places: ['mill'] }], between: [] },
+        files: [{ id: 'a', visit: { act: { at: 'inn' } } }, { id: 'b', visit: { act: { at: 'loft' } } }, { id: 'c', visit: { region: 'mill' } }, { id: 'd' }] };
+    const entities = [{ id: 'town' }, { id: 'inn', within: 'town' }, { id: 'mill' }, { id: 'loft', within: 'mill' }];
+    const t = travelOf(header, entities);
+    assert.deepEqual(['a', 'b', 'c'].map(t.regionOf), ['town', 'mill', 'mill']);
+    assert.deepEqual([t.move(null, 'a'), t.move(null, 'b'), t.move('b', 'c'), t.move('c', 'a')], [0, 2, 0, 2]);
+    assert.equal(travelOf({ files: [] }), null);
+    assert.deepEqual(loopActions(['a', 'b', 'c'], () => 1, () => 0, t.move), [{ visit: 'a', at: 0 }, { visit: 'b', at: 3 }, { visit: 'c', at: 4 }]);
+});

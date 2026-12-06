@@ -6,7 +6,7 @@
 
 import { READER, narrationLink, provenance, timeOrder, assertions, contradictions, agreements, independent, alibis, places, givenAt, LEVELS, DEFAULT_LEVEL, RULED_OUT, UNLIKELY, UNCERTAIN, LIKELY_LEVEL, CONFIRMED, counts, linkKey, levelOf, hopLevel, resolvingLinks, CLAIM_ATTRS, markAssertions, hypothesisChain, hypothesisKey, HYPOTHESIS, DERIVED, EVERY, typedAct, answerKinds, entityKinds, isRight } from '../engine/world.js';
 import { coverOf, overlaps } from '../engine/world.js';
-import { presentEntries, loopActions, visitWindows, clockOf } from '../engine/present.js';
+import { presentEntries, loopActions, visitWindows, clockOf, travelOf } from '../engine/present.js';
 import { Story } from '../engine/story.js';
 import { MAIN, Reading, parseRef, refKey, refList } from '../engine/refs.js';
 import { shownNames, timeLabelAt, questionLabelAt } from '../engine/shown.js';
@@ -306,6 +306,12 @@ const clockLabel = (u) => (CLOCK && timeById.get(CLOCK[u]) ? timeById.get(CLOCK[
 // not wait for it to open. An `after` whose `after_from` is not read yet is "not now" too.
 const LEARNT = header.delivery?.box === 'learnt';
 const factRead = (id) => { const f = factById.get(id), g = f ? givenAt(f) : null; return g != null && seen(g); };
+// Regions (finding 204): where the loop stands (the region of the last visit made in it, or where it begins), and
+// the units it takes to get to a visit from there.
+const TRAVEL = travelOf(header, data.entities);
+const hereNow = () => (TRAVEL ? (state.visits.today.length ? TRAVEL.regionOf(state.visits.today.at(-1)) : TRAVEL.start) : null);
+const moveTo = (id) => (TRAVEL ? TRAVEL.move(state.visits.today.at(-1) ?? null, id) : 0);
+const regionLabel = (r) => TRAVEL?.regions.find((x) => x.id === r)?.label ?? r;
 const EFFECTS = new Map(list(header.effects).map((e) => [e.id, e.label]));
 const effectsToday = () => [...new Set(VISITS.filter((g) => state.visits.today.includes(g.id)).flatMap((g) => list(g.visit.causes)))];
 function visitState(f) {
@@ -324,12 +330,14 @@ function visitState(f) {
     if (lacking.length && LEARNT && !(v.after_from && factRead(v.after_from))) return { known: true, why: 'not now', unsaid: true };
     if (lacking.length) return { known: true, after: true, why: `first, ${isDay ? 'today' : `this ${SPAN}`}: ${lacking.map((e) => EFFECTS.get(e) ?? e).join(' and ')}` };
     // Its window: too late once it has shut; before it opens the visit waits for it, and the wait is spent with it.
-    const win = WINDOWS.get(f.id), begin = Math.max(state.visits.spent, win.from), wait = begin - state.visits.spent;
-    if (LEARNT && win.fact && !factRead(win.fact) && (wait || state.visits.spent >= win.to)) return { known: true, why: 'not now', unsaid: true };
-    if (state.visits.spent >= win.to) return { known: true, why: `too late this ${SPAN}: only before ${clockLabel(win.to)}` };
-    if (wait && begin + cost <= DAY) return { known: true, open: true, wait, note: `not before ${clockLabel(win.from)}: you would wait ${units(wait)} first` };
-    if (begin + cost > DAY) return { known: true, why: DAY === state.visits.spent ? `the ${SPAN} is spent` : `it takes ${units(cost)}, and ${units(DAY - state.visits.spent)} of the ${SPAN} ${DAY - state.visits.spent === 1 ? 'is' : 'are'} left` };
-    return { known: true, open: true };
+    // (Getting there comes first, where the visit is in another region: the way is spent, then any wait.)
+    const move = moveTo(f.id), arrive = state.visits.spent + move, way = move ? `${units(move)} to get to ${regionLabel(TRAVEL.regionOf(f.id))}` : '';
+    const win = WINDOWS.get(f.id), begin = Math.max(arrive, win.from), wait = begin - arrive;
+    if (LEARNT && win.fact && !factRead(win.fact) && (wait || arrive >= win.to)) return { known: true, why: 'not now', unsaid: true };
+    if (arrive >= win.to) return { known: true, why: `too late this ${SPAN}: only before ${clockLabel(win.to)}${way ? `, and it is ${way}` : ''}` };
+    if (wait && begin + cost <= DAY) return { known: true, open: true, wait, move, note: `${way ? `${way}; ` : ''}not before ${clockLabel(win.from)}: you would wait ${units(wait)} first` };
+    if (begin + cost > DAY) return { known: true, why: DAY === state.visits.spent ? `the ${SPAN} is spent` : `it takes ${units(cost)}${way ? `, with ${way}` : ''}, and ${units(DAY - state.visits.spent)} of the ${SPAN} ${DAY - state.visits.spent === 1 ? 'is' : 'are'} left` };
+    return { known: true, open: true, move, ...(way ? { note: way } : {}) };
 }
 function visitsHtml() {
     // Under whatever is being read, the story or a paper: while a scene is open the day is still running, and a
@@ -350,7 +358,7 @@ function visitsHtml() {
     const stuck = !rows.some((x) => x.st.open);
     const fresh = [...new Set(unmadeVisits().map((f) => f.visit.label))];
     const news = fresh.length ? `<p class="paper-note small" data-visit-news><b>New:</b> you can now ${fresh.map((l) => `“${esc(l)}”`).join('; ')}.</p>` : '';
-    return `<div class="visits" data-day="${state.visits.day}">${news}<p class="visits-head"><b>${esc(Span)} ${state.visits.day}</b> · ${left ? `${units(left)} left of ${DAY}` : `the ${esc(SPAN)} is spent`}</p>${effectsToday().length ? `<p class="small" data-effects>${isDay ? 'Today' : `This ${esc(SPAN)}`}: ${effectsToday().map((e) => esc(EFFECTS.get(e) ?? e)).join('; ')}.</p>` : ''}<ul>${li}</ul>
+    return `<div class="visits" data-day="${state.visits.day}">${news}<p class="visits-head"><b>${esc(Span)} ${state.visits.day}</b> · ${left ? `${units(left)} left of ${DAY}` : `the ${esc(SPAN)} is spent`}</p>${TRAVEL ? `<p class="small" data-here>You are at ${esc(regionLabel(hereNow()))}.</p>` : ''}${effectsToday().length ? `<p class="small" data-effects>${isDay ? 'Today' : `This ${esc(SPAN)}`}: ${effectsToday().map((e) => esc(EFFECTS.get(e) ?? e)).join('; ')}.</p>` : ''}<ul>${li}</ul>
       <p><button type="button" class="${stuck ? '' : 'quiet'}" data-day-end title="${isDay ? 'The same morning begins again' : `The ${esc(SPAN)} begins again`}. What you have read and everything on your timeline is kept.">${stuck ? (isDay ? 'Wake again on the same morning ▶' : `Begin the ${esc(SPAN)} again ▶`) : `End the ${esc(SPAN)}`}</button></p></div>`;
 }
 // The visits that have newly come to be known (a paper read, a question solved): said in the note of the move that
@@ -389,7 +397,7 @@ function visit(id) {
     const f = fileById.get(id);
     if (ap || !f?.visit || !visitState(f).open) return;
     const v = state.visits;
-    state.visits = { ...v, spent: Math.max(v.spent, WINDOWS.get(id).from) + (f.visit.cost ?? 1), today: [...v.today, id], first: { [id]: v.day, ...v.first }, log: [...v.log.slice(0, -1), [...v.log.at(-1), id]] };
+    state.visits = { ...v, spent: Math.max(v.spent + moveTo(id), WINDOWS.get(id).from) + (f.visit.cost ?? 1), today: [...v.today, id], first: { [id]: v.day, ...v.first }, log: [...v.log.slice(0, -1), [...v.log.at(-1), id]] };
     state.story = id;
     loopTab = null;
     save(); render();
@@ -407,7 +415,7 @@ function endDay() {
 // --- The loops, each with its own timeline (2026-12-02; finding 177). `SPAN`: what the case calls one run of the day
 // (`delivery.span`, default "day"). The record of each loop: its visits with the unit each began at.
 let loopsMemo = null;
-const loops = () => { if (loopsMemo?.log !== state.visits.log) loopsMemo = { log: state.visits.log, v: state.visits.log.map((ids) => loopActions(ids, (id) => fileById.get(id)?.visit?.cost ?? 1, (id) => WINDOWS.get(id)?.from ?? 0)) }; return loopsMemo.v; };
+const loops = () => { if (loopsMemo?.log !== state.visits.log) loopsMemo = { log: state.visits.log, v: state.visits.log.map((ids) => loopActions(ids, (id) => fileById.get(id)?.visit?.cost ?? 1, (id) => WINDOWS.get(id)?.from ?? 0, TRAVEL ? TRAVEL.move : undefined)) }; return loopsMemo.v; };
 /** The record of the loops: `[{loop, actions: [{visit, at}]}]`. Playing alone it is the page's own; in an Archipelago the day is played by the host, and the record is what its states say (`record`; none until it says). */
 const loopRecord = () => (ap ? state.visits.record ?? [] : loops().map((actions, i) => ({ loop: i + 1, actions })));
 /** The loops (from 1) in which an entry of the present held: that visit, begun at that unit. */

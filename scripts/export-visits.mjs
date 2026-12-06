@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { caseLogic } from '../engine/delivery.js';
 import { parseRef } from '../engine/refs.js';
-import { clockOf, typedVisits, visitWindows } from '../engine/present.js';
+import { clockOf, travelOf, typedVisits, visitWindows } from '../engine/present.js';
 
 const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
 /** A question's ways to its answer, each the papers held and the questions solved first: the logic's own where two ways rest on different questions, else each set of papers with what the question requires. */
@@ -47,6 +47,13 @@ export function exportVisits(dir) {
             if (own.shuts?.length) v.shuts = own.shuts;
             if (own.needs?.caused?.length) v.needs.caused = own.needs.caused;
         }
+    }
+    // Regions (finding 204), for a case that has them: where a loop begins, what moving between regions costs, the
+    // regions, and each visit's.
+    if (header.travel) {
+        const tr = travelOf(header, R('entities.json').entities);
+        body.travel = { start: header.travel.start, cost: header.travel.cost ?? 1, between: header.travel.between ?? [], regions: tr.regions };
+        for (const v of body.visits) v.region = tr.regionOf(v.id);
     }
     // The present, typed (engine/present.js; finding 177), for a case that has it (so that the export, and the version,
     // of a case without it is what it was): what the case calls one run of the day, the named time each unit begins at
@@ -89,7 +96,7 @@ export function exportVisits(dir) {
     return { story, case: c, version, ...rest };
 }
 /** The file as it is kept: a visit a line. */
-export const format = (d) => `{\n  "story": ${JSON.stringify(d.story)}, "case": ${JSON.stringify(d.case)}, "version": ${JSON.stringify(d.version)},\n  "unit": ${JSON.stringify(d.unit)}, "day": ${d.day},\n  "visits": [\n${d.visits.map((v) => `    ${JSON.stringify(v)}`).join(',\n')}\n  ],\n  "questions": [\n${d.questions.map((q) => `    ${JSON.stringify(q)}`).join(',\n')}\n  ],\n  "goal": ${JSON.stringify(d.goal)}${d.effects ? `,\n  "effects": ${JSON.stringify(d.effects)}` : ''}${d.clock ? `,\n  "span": ${JSON.stringify(d.span)},${d.box ? ` "box": ${JSON.stringify(d.box)},` : ''}\n  "clock": ${JSON.stringify(d.clock)},\n  "entities": [\n${d.entities.map((e) => `    ${JSON.stringify(e)}`).join(',\n')}\n  ],\n  "observations": [\n${d.observations.map((o) => `    ${JSON.stringify(o)}`).join(',\n')}\n  ]` : ''}\n}\n`;
+export const format = (d) => `{\n  "story": ${JSON.stringify(d.story)}, "case": ${JSON.stringify(d.case)}, "version": ${JSON.stringify(d.version)},\n  "unit": ${JSON.stringify(d.unit)}, "day": ${d.day},\n  "visits": [\n${d.visits.map((v) => `    ${JSON.stringify(v)}`).join(',\n')}\n  ],\n  "questions": [\n${d.questions.map((q) => `    ${JSON.stringify(q)}`).join(',\n')}\n  ],\n  "goal": ${JSON.stringify(d.goal)}${d.effects ? `,\n  "effects": ${JSON.stringify(d.effects)}` : ''}${d.travel ? `,\n  "travel": ${JSON.stringify(d.travel)}` : ''}${d.clock ? `,\n  "span": ${JSON.stringify(d.span)},${d.box ? ` "box": ${JSON.stringify(d.box)},` : ''}\n  "clock": ${JSON.stringify(d.clock)},\n  "entities": [\n${d.entities.map((e) => `    ${JSON.stringify(e)}`).join(',\n')}\n  ],\n  "observations": [\n${d.observations.map((o) => `    ${JSON.stringify(o)}`).join(',\n')}\n  ]` : ''}\n}\n`;
 
 if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) {
     const check = process.argv.includes('--check'), dir = process.argv.slice(2).find((a) => !a.startsWith('--'));
