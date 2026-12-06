@@ -52,6 +52,19 @@ export function exportVisits(dir) {
         // `window`: the units a visit can begin at (from <= u < to), and the entry it follows from; going early waits.
         const windows = visitWindows(header, [...facts.values()]);
         for (const v of body.visits) { const t = typed.find((x) => x.file === v.id); if (t) v.act = { of: t.of, at: t.at, with: t.with }; const w = windows.get(v.id); if (header.files.find((f) => f.id === v.id).visit.window) v.window = w; }
+        // A box that tells only what was learnt (`delivery.box: "learnt"`; finding 199), for a case that has it: `box`,
+        // and where each thing a visit waits on is told, so that a host can keep it back until then: `window.told_in`
+        // the paper the window's entry is told in, and `after_told_in` the same for the reason of `after` (a visit
+        // with `after_from`). Null: the main story tells it, known from the start. A window with no entry is told
+        // nowhere and has no `told_in`: the label says the hour.
+        if (header.delivery?.box === 'learnt') {
+            body.box = 'learnt';
+            for (const v of body.visits) {
+                const own = header.files.find((f) => f.id === v.id).visit;
+                if (v.window?.fact) v.window = { ...v.window, told_in: paperOf(v.window.fact) };
+                if (own.after_from) v.after_told_in = paperOf(own.after_from);
+            }
+        }
         body.entities = [...new Set(typed.flatMap((t) => [t.of, t.at, ...t.with]))].map((id) => ({ id, kind: entities.get(id)?.kind ?? null, name: entities.get(id)?.name ?? id }));
         body.observations = R('observations.json').observations.map((o) => ({
             id: o.id, q: o.q, essential: !!o.essential,
@@ -64,7 +77,7 @@ export function exportVisits(dir) {
     return { story, case: c, version, ...rest };
 }
 /** The file as it is kept: a visit a line. */
-export const format = (d) => `{\n  "story": ${JSON.stringify(d.story)}, "case": ${JSON.stringify(d.case)}, "version": ${JSON.stringify(d.version)},\n  "unit": ${JSON.stringify(d.unit)}, "day": ${d.day},\n  "visits": [\n${d.visits.map((v) => `    ${JSON.stringify(v)}`).join(',\n')}\n  ],\n  "questions": [\n${d.questions.map((q) => `    ${JSON.stringify(q)}`).join(',\n')}\n  ],\n  "goal": ${JSON.stringify(d.goal)}${d.clock ? `,\n  "span": ${JSON.stringify(d.span)},\n  "clock": ${JSON.stringify(d.clock)},\n  "entities": [\n${d.entities.map((e) => `    ${JSON.stringify(e)}`).join(',\n')}\n  ],\n  "observations": [\n${d.observations.map((o) => `    ${JSON.stringify(o)}`).join(',\n')}\n  ]` : ''}\n}\n`;
+export const format = (d) => `{\n  "story": ${JSON.stringify(d.story)}, "case": ${JSON.stringify(d.case)}, "version": ${JSON.stringify(d.version)},\n  "unit": ${JSON.stringify(d.unit)}, "day": ${d.day},\n  "visits": [\n${d.visits.map((v) => `    ${JSON.stringify(v)}`).join(',\n')}\n  ],\n  "questions": [\n${d.questions.map((q) => `    ${JSON.stringify(q)}`).join(',\n')}\n  ],\n  "goal": ${JSON.stringify(d.goal)}${d.clock ? `,\n  "span": ${JSON.stringify(d.span)},${d.box ? ` "box": ${JSON.stringify(d.box)},` : ''}\n  "clock": ${JSON.stringify(d.clock)},\n  "entities": [\n${d.entities.map((e) => `    ${JSON.stringify(e)}`).join(',\n')}\n  ],\n  "observations": [\n${d.observations.map((o) => `    ${JSON.stringify(o)}`).join(',\n')}\n  ]` : ''}\n}\n`;
 
 if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) {
     const check = process.argv.includes('--check'), dir = process.argv.slice(2).find((a) => !a.startsWith('--'));

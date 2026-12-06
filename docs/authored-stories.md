@@ -3712,7 +3712,11 @@ script that found each fact's paragraph from its quote; the data files are the s
       both are for the engine and would reach other cases, so they wait for the user's word. "Where" follows
       from the typed rule of a thing found. A player who only tries things could not finish the case until the
       six were written (`scripts/random-links-check.mjs`).
-    - *Not shared with a host yet:* the export has every visit, the scenes for the wrong hour among them, in the
+    - *For a host (the same day; asked of the Archipelago-CC side by the user, as that session relayed: hours shown
+      "when its paper is held", before that "not now", no wait, the reasons of `after` hidden too, one line a
+      shared label):* the export of a case with this box says so (`box`, `window.told_in`, `after_told_in`;
+      `docs/case-format.md`). The case's version is `6187023d9296` with them; no other case's export changed.
+    - *Not shared with a host at first:* the export has every visit, the scenes for the wrong hour among them, in the
       shape a host takes today. The box's rule and the grouping by label are the page's own; an Action Nodes
       world of this case would show each scene as a node of its own and say every window.
     - *Checked:* the validator, the tests, every page check on the case.
