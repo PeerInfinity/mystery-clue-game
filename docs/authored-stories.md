@@ -3625,6 +3625,53 @@ script that found each fact's paragraph from its quote; the data files are the s
      end, with everything solved. Record:
      `.cache/blind/cases-miniatures-closing-film/2026-12-06T08-18-45-620Z`.
 
+198. **The last loop as a puzzle: the user's rulings, and a search over a loop's plans (2026-12-06).** The user:
+     "I also want to work towards making the final loop a puzzle, and maybe making some of the earlier loops into
+     simpler puzzles", as one topic with the typed data shared with Action Nodes.
+    - *Why the last loop is no puzzle today.* The loop's box states every constraint ("first, this loop: …",
+      "too late: only before three"); the constraints never pull against each other; a wrong try teaches only
+      what the box said already. Measured by the new search (below): in The Noon Bell and The Closing Film the
+      last loop is one set of three visits and both of its two orders work; in The Same Monday two visits, one
+      order of one.
+    - *The kinds of puzzle, and what each asks of the shared data.* (1) A tight route: more wanted than the hours
+      hold, windows that shut together. Nothing new. (2) Two places at one hour, by a helper who was convinced:
+      `act.of` names who goes, the evidence comes as the helper's account. Nothing new. (3) Evidence that is there
+      only if caused: a visit's typed effect, an entry that holds only in a loop where the visit was made; as
+      structure it is `after`. (4) Evidence an action spoils: "this visit shuts that one for the rest of the
+      loop". (5) Things carried in a loop. (6) Travel between places. (7) Skills, costs that fall.
+    - *The user's rulings.* Agreed as recommended: kinds 1 and 2 first, in a new small case in a modern voice
+      (The Closing Film and its version stay); the box tells only the constraints the player has learnt, each
+      from an entry of the timeline, and a failed visit is an observation; later the present reacts only as the
+      typed effect of the looper's own visit; the earlier loops each meet one constraint alone and the last
+      combines them; per-loop state is derived from the loop's list of visits, never stored. And: "I want to
+      implement all of these features if possible." Movement: "We might want to divide the nodes into regions
+      and subregions. Moving to a new region would have a movement cost, but subregion nodes within the same
+      region wouldn't have a movement cost, just an action cost." "Only if not done" is wanted, by resources or
+      as a mechanic of its own (not ruled). Stats rise within a loop and only information persists between
+      loops: kept for now. An idea for later: "separate nodes for doing the same action two different ways,
+      with different requirements." Undecided: how much of the Action Nodes code and interface to have in this
+      repository.
+    - *What Action Nodes runs today* (its planning session's reading of its `main`, a peer's and not a ruling).
+      Per-loop resources with no code change, in a mystery world too: every loop starts with none, a visit gives
+      or uses up, a minimum is required; so a thing carried runs, and "only if not done" runs as a chance that
+      either visit uses up (the chance given by an earlier visit of the loop or by a paper held). It has no
+      window that moves with the loop's visits (a medium change on each side), no position (movement is free;
+      travel by position adds a dimension to its search and is the costly one), no cost that depends on what is
+      held or done. A visit outside its window is refused there, so a failed visit cannot be made in an
+      Archipelago unless it is a visit of its own with the opposite window: the user's "same action two ways".
+      The `record` has no room for more than `{visit, at}`; both sides advise that the page derive the rest.
+      There, the logic is derived by exact search and the worlds of both typed cases are played to their goal
+      by a bot on CI, the page solving the questions; its model, search and graph files are pure (seven files).
+    - *Built: the rules of one loop and a search over its plans* (`engine/loop.js`, `scripts/loop-plans.mjs`), on
+      the export `visits.json` alone, so on what a host is given. It has the fewest loops to the goal's answer
+      with one loop's visits for each (a player who links at once), and for each closing visit the smallest sets
+      of visits that reach it in one loop with every paper known, how many of each set's orders work, and the
+      earliest hour it is done by. This repository had no such search: the checks play the one written path. A
+      puzzle case is tuned against it ("few of many orders"). It is a second statement of rules the page has in
+      `ui/world.js` (`visitState`); the page is to take them from it when the next mechanic is added.
+    - *Next:* the new case's plan, to be put to the user; then the box, the failed visit as a visit of its own,
+      and the case.
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,
