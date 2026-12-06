@@ -6,7 +6,7 @@
     {"id": "o.locks", "q": "q.how", "from": ["f.locks_whole"], "says": "the locks of the booth door and of the cabinet were undamaged: they were opened the way they are meant to be", "essential": true},
     {"id": "o.who_how", "q": "q.who", "from": [{"solved": "q.how"}], "says": "the booth was got into by the door, with a key card", "essential": true},
     {"id": "o.calder_card", "q": "q.who", "from": ["f.calder_card"], "says": "Ruth Calder's own card was never off her lanyard", "essential": true},
-    {"id": "o.card", "q": "q.who", "from": ["f.card_there", "f.card_gone", "f.card_back"], "says": "the spare card hung on its hook in the office at ten on Friday night, was gone at eleven, and hung there again at midnight", "essential": true},
+    {"id": "o.card", "q": "q.who", "from": [{"any": ["f.card_there", "f.spare_card"]}, "f.card_gone", "f.card_back"], "says": "the spare card hangs on its hook in the office; at eleven on Friday night the hook was empty, and at midnight the card hung there again", "essential": true},
     {"id": "o.three", "q": "q.who", "from": ["f.three"], "says": "only Tomas, Imogen and Callum came into the office between ten and eleven, and nobody else all night", "essential": true},
     {"id": "o.hart", "q": "q.who", "from": ["f.hart_bar"], "says": "Imogen Hart was at the Tap Room from half past ten until one", "essential": true, "against": ["hart"]},
     {"id": "o.boyd", "q": "q.who", "from": ["f.boyd_gym"], "says": "Callum Boyd was on the wall at Gridlock from eleven until one", "essential": true, "against": ["boyd"]},

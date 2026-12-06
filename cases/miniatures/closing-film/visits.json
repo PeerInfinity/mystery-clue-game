@@ -1,5 +1,5 @@
 {
-  "story": "closing-film", "case": "cases/miniatures/closing-film", "version": "81e1f901cadd",
+  "story": "closing-film", "case": "cases/miniatures/closing-film", "version": "0b155c535042",
   "unit": "hour", "day": 5,
   "visits": [
     {"id":"booth","label":"Look over the projection booth","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"booth","title":"The projection booth"},"act":{"of":"okafor","at":"booth","with":[]}},
@@ -51,7 +51,7 @@
     {"id":"o.locks","q":"q.how","essential":true,"papers":["booth"],"requires":[]},
     {"id":"o.who_how","q":"q.who","essential":true,"papers":[],"requires":["q.how"]},
     {"id":"o.calder_card","q":"q.who","essential":true,"papers":["booth"],"requires":[]},
-    {"id":"o.card","q":"q.who","essential":true,"papers":["office"],"requires":[]},
+    {"id":"o.card","q":"q.who","essential":true,"papers":["booth","office"],"requires":[]},
     {"id":"o.three","q":"q.who","essential":true,"papers":["office"],"requires":[]},
     {"id":"o.hart","q":"q.who","essential":true,"papers":["taproom"],"requires":[]},
     {"id":"o.boyd","q":"q.who","essential":true,"papers":["gridlock"],"requires":[]},

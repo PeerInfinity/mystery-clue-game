@@ -326,12 +326,28 @@ function visitsHtml() {
     const left = DAY - state.visits.spent;
     const li = rows.map(({ f, st }) => {
         const cost = f.visit.cost ?? 1, was = visitedOn(f.id);
-        const note = st.done ? (isDay ? 'done today' : `done this ${SPAN}`) : st.note ? `${st.note}${was ? `; done before, ${isDay ? 'on' : 'in'} ${SPAN} ${was}` : ''}` : st.open ? (was ? `done before, ${isDay ? 'on' : 'in'} ${SPAN} ${was}` : '') : st.why;
+        // (A blind solver made the same visits loop after loop, looking for something new: finding 190.)
+        const before = was ? `done before, ${isDay ? 'on' : 'in'} ${SPAN} ${was}: nothing new to read there` : 'not made yet';
+        const note = st.done ? (isDay ? 'done today' : `done this ${SPAN}`) : st.note ? `${st.note}; ${before}` : st.open ? before : `${st.why}${was ? '' : '; not made yet'}`;
         return `<li><button type="button" data-visit="${esc(f.id)}"${was ? ` data-visited="${was}"` : ''}${st.open ? '' : ' disabled'}>${esc(f.visit.label)}</button> <span class="small muted">${units(cost)}${note ? ` · ${esc(note)}` : ''}</span></li>`;
     }).join('');
     const stuck = !rows.some((x) => x.st.open);
-    return `<div class="visits" data-day="${state.visits.day}"><p class="visits-head"><b>${esc(Span)} ${state.visits.day}</b> · ${left ? `${units(left)} left of ${DAY}` : `the ${esc(SPAN)} is spent`}</p><ul>${li}</ul>
+    const fresh = rows.filter(({ f }) => visitedOn(f.id) == null).map(({ f }) => f.visit.label);
+    const news = fresh.length ? `<p class="paper-note small" data-visit-news><b>New:</b> you can now ${fresh.map((l) => `“${esc(l)}”`).join('; ')}.</p>` : '';
+    return `<div class="visits" data-day="${state.visits.day}">${news}<p class="visits-head"><b>${esc(Span)} ${state.visits.day}</b> · ${left ? `${units(left)} left of ${DAY}` : `the ${esc(SPAN)} is spent`}</p><ul>${li}</ul>
       <p><button type="button" class="${stuck ? '' : 'quiet'}" data-day-end title="${isDay ? 'The same morning begins again' : `The ${esc(SPAN)} begins again`}. What you have read and everything on your timeline is kept.">${stuck ? (isDay ? 'Wake again on the same morning ▶' : `Begin the ${esc(SPAN)} again ▶`) : `End the ${esc(SPAN)}`}</button></p></div>`;
+}
+// The visits that have newly come to be known (a paper read, a question solved): said in the note of the move that
+// brought them (the day's box says each until it is made). `state.visits.known`: those known so far.
+function syncVisitNews() {
+    if (ap || !VISITS.length) return;
+    const known = VISITS.filter((f) => visitState(f).known).map((f) => f.id), had = state.visits.known ?? [];
+    const fresh = known.filter((id) => !had.includes(id));
+    if (!fresh.length) return;
+    state.visits = { ...state.visits, known: [...had, ...fresh] };
+    const said = `New: you can now ${fresh.map((id) => `“${fileById.get(id).visit.label}”`).join('; ')}.`;
+    state.note = state.note ? `${state.note} ${said}` : said;
+    save();
 }
 /** The visits known and never made, on any day. */
 const unmadeVisits = () => (ap ? [] : VISITS).filter((f) => visitState(f).known && visitedOn(f.id) == null);
@@ -1603,6 +1619,7 @@ function render() {
     likelyMarks = new Set(followsAssertions().filter((x) => x.kind === 'pick' && x.likely).map((x) => x.id));
     syncQuestions();
     judge();
+    syncVisitNews();
     const qList = document.querySelector('#q-box ol');
     const qScroll = qList?.scrollTop ?? 0;
     // The reading controls work on the story shown in the Story panel (the main story, or a file).

@@ -348,7 +348,9 @@ export function tableRules(data, observations) {
     // was at the place), and an answer's agent was elsewhere through all that is left. Likely only: it rests on what
     // witnesses did not see. Each entry it rests on must be what some observation of the question comes from.
     const trueIds = (data.facts ?? []).filter((f) => f.truth !== false).map((f) => f.id);
-    const obsOf = (qid, f) => observations.filter((o) => o.q === qid && !o.if && o.from.every((x) => typeof x === 'string') && o.from.includes(f)).sort((a, b) => a.from.length - b.from.length)[0];
+    // (An entry that is one of several any of which would do, `{any: [...]}`, is a source of its observation too:
+    // The Closing Film, 2026-12-05, where the manager's word or the cleaner's shows the card on its hook.)
+    const obsOf = (qid, f) => observations.filter((o) => o.q === qid && !o.if && o.from.every((x) => typeof x === 'string' || Array.isArray(x?.any)) && o.from.some((x) => (typeof x === 'string' ? x === f : x.any.includes(f)))).sort((a, b) => a.from.length - b.from.length)[0];
     for (const q of data.questions) (q.possibilities ?? []).forEach((p, n) => {
         if (isRight(q, p.value)) return;
         const act = answerAction(q, p.value, isEntity);

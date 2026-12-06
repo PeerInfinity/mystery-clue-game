@@ -87,7 +87,7 @@ const pageText = () => ev(`document.body.innerText`);
 const esc = (s) => s.replace(/["\\]/g, '\\$&');
 const LEVELS = { 'ruled out': 0, unlikely: 1, uncertain: 2, likely: 3, confirmed: 4 };
 
-let failures = 0;
+let failures = 0, knownVisits = [], newsSaid = 0;
 // The prologue a case's header names (docs/case-format.md, "The prologue"): a first tab of the Story panel, unread until
 // opened, the whole text shown, and Read on from it goes on with the story.
 if (header.prologue) {
@@ -326,6 +326,15 @@ async function play(m) {
         default: return fail(m, 'unknown move');
     }
     if (m.see && !LIES && !new RegExp(m.see).test(await pageText())) return fail(m, `not on the page: /${m.see}/`);
+    // A visit newly known (a paper read, a question solved) is said in the day's box, by its label, until it is made.
+    if (!BRIDGE && header.files?.some((f) => f.visit)) {
+        const sv = (await save()).visits ?? {}, known = sv.known ?? [], fresh = known.filter((id) => !knownVisits.includes(id) && sv.first?.[id] == null);
+        knownVisits = known;
+        const news = await ev(`document.querySelector('[data-visit-news]')?.innerText ?? ''`);
+        const unsaid = fresh.map((id) => header.files.find((f) => f.id === id).visit.label).filter((l) => !news.includes(l));
+        if (unsaid.length) return fail(m, `a visit newly known is not said in the day's box: ${unsaid.join('; ')}`);
+        if (fresh.length) newsSaid += fresh.length;
+    }
     if (errors.length) { const e = errors.splice(0); return fail(m, `page error: ${e.join(' | ')}`); }
     console.log(`ok ¶${atText(m.at)} ${m.do} ${m.way ?? m.node ?? m.entry ?? m.q ?? m.of ?? m.a ?? m.key ?? m.strain ?? m.link ?? m.person ?? ''}${m.pick ? ' = ' + m.pick : ''}${m.do === 'link' ? ' → ' + m.q : ''}${m.for ? ' → ' + m.for : ''}${m.b ? ' ~ ' + m.b : ''}`);
 }

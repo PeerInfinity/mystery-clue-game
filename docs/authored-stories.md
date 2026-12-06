@@ -3451,7 +3451,7 @@ script that found each fact's paragraph from its quote; the data files are the s
       and a structure of its own, and chose this.
     - *Against The Noon Bell, as asked:* visits 11 (10); visits with a window 7 (7); questions 4 (4);
       observations 19 (18); clock times 6 (5); a loop of 5 hours (4); entities in the export 19 (17). Export
-      version `81e1f901cadd`.
+      version `81e1f901cadd` (`0b155c535042` since finding 190).
     - *What follows from the typed data:* 4 of 4 answers, 6 of 6 wrong answers ruled out, as in The Noon Bell.
     - *Modern objections met in the text:* the door's lock keeps no record, by the manager's word. Nothing is
       said of cameras or of phoning the suspects; a blind run would show whether a reader asks.
@@ -3494,6 +3494,30 @@ script that found each fact's paragraph from its quote; the data files are the s
     - *Checked:* the path check opens the tab and compares its text with the file, on both cases, alone and
       against the stand-in host; every page check on both. No export's version moved (the header field is no
       part of it).
+
+190. **A blind run of The Closing Film, its first part (Haiku, 2026-12-05): 150 turns, $0.381, one question of
+    four; and three changes from it.** The record: `.cache/blind/cases-miniatures-closing-film/2026-12-05T23-38-46-890Z`.
+    - *How it went.* The way in was solved at turn 109: the locks and the painted hatch were linked by turn 36,
+      and the story's own "two ways in" only then. "Who" stayed two links short for 40 turns: the manager's own
+      card (tried against the way in, never against who), and the spare on its hook (the page said the two
+      entries linked were "part of something not yet complete"). The solver looked instead for something
+      placing the usher in the booth, made the same five visits loop after loop to loop 12, and reported three
+      times that the question could not be answered. It never opened the prologue. It reported nothing it
+      would have wanted to do and could not (finding 187's camera and telephone).
+    - *Two entries read alike:* the manager's "the spare hangs on its hook in the office" and the cleaner's "it
+      was hanging there at ten". The solver tried the first, was refused, and took the hook as dealt with.
+      Now either is the first part of that observation (`{any: [...]}`); the table rule of the borrowed key
+      finds such an observation too (`obsOf` in `engine/implications.js`; no other case's rules or measures
+      moved). The export version is now `0b155c535042` (was `81e1f901cadd`).
+    - *The same visits again and again.* The day's box said "done before, in loop 2". It now adds "nothing new
+      to read there", and says "not made yet" of the others.
+    - *A visit newly known is said (the user: "we should report when a new action node is available").* The
+      day's box lists the visits known and never made under "New: you can now…", and the move that brings one
+      (a paper read, a question solved) says so in its note. Alone only: in an Archipelago the visits are the
+      client's.
+    - *The practice (the user):* a blind run goes 100 turns at a time, with a look and a report between parts.
+    - *Checked:* the path check asks that a visit newly known is said in the box; every page check on The
+      Closing Film and The Same Monday.
 
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 

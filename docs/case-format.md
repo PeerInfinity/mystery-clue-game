@@ -180,7 +180,9 @@ in a visit's file on an earlier day is marked "day N" on the timeline, and its d
 undone, as reading cannot. In the true path: `{do: "visit", file, day?}` (`day`: made on that day, where a visit is
 made again) and `{do: "day", n}` (day n begins); the hints give these in the path's order. The shape follows an
 Action Nodes node of Archipelago-CC (a time cost, alternative sets of prior actions, once a day), so that a case can
-later be given to that substrate.
+later be given to that substrate. The day's box says of each visit whether it was made before ("done before, in loop 2: nothing new to read
+there") or not ("not made yet"), and lists the visits known and never made under "New: you can now…"; the move
+that makes a visit known says so in its note (`state.visits.known`).
 
 **The present, typed** (since 2026-12-02; `engine/present.js`; `docs/authored-stories.md`, findings 175 to 177). For a
 story of loops, whose rules are finding 175's. All of it is optional, and a case without it plays as before.
