@@ -335,8 +335,8 @@ entries are told in and the questions it rests on, so that a host can say in whi
 case whose box tells only what was learnt (`delivery.box: "learnt"`, above) has `box: "learnt"` too, each window with
 an entry has `told_in` (the paper that entry is told in; null: the main story, known from the start), and a visit with
 `after_from` has `after_told_in` (the same for the reason of its `after`): a host keeps the hours, or the reason, back
-until that paper is held, says "not now" outside the window meanwhile and does not wait, and shows visits that share a
-label as one line. `ways` are a question's alternative ways to its answer, `[{papers, requires}]`: the papers a way needs held
+until that paper is held, says "not now" outside the window meanwhile and does not wait. How a host shows visits that share a
+label is not settled (the page shows one line). `ways` are a question's alternative ways to its answer, `[{papers, requires}]`: the papers a way needs held
 and the questions it needs solved first, by the case's own logic (`engine/delivery.js` `caseLogic`); `goal.papers` is
 the earlier, flat form of the goal's, kept for a host that reads it. The goal is the question the case's `structure.json` names
 (`goal`), else the first the story answers. A question that rests on another has an essential observation

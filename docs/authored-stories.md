@@ -3716,6 +3716,8 @@ script that found each fact's paragraph from its quote; the data files are the s
       "when its paper is held", before that "not now", no wait, the reasons of `after` hidden too, one line a
       shared label):* the export of a case with this box says so (`box`, `window.told_in`, `after_told_in`;
       `docs/case-format.md`). The case's version is `6187023d9296` with them; no other case's export changed.
+      The user has since put off how a host shows a shared label (separate nodes, one node that lists each
+      scene's conditions, or the case deciding): the export gives the label and decides nothing.
     - *Not shared with a host at first:* the export has every visit, the scenes for the wrong hour among them, in the
       shape a host takes today. The box's rule and the grouping by label are the page's own; an Action Nodes
       world of this case would show each scene as a node of its own and say every window.
