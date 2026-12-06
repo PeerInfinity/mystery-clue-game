@@ -3781,7 +3781,7 @@ script that found each fact's paragraph from its quote; the data files are the s
     - *In a box that tells only what was learnt, what a scene needs caused is never said unless an entry says
       it* (`after_from`). Without that the line for the interval would name the safe before anybody had thought
       of it (the reason of an earlier scene of the label was shown beside the open one).
-    - *Written by hand:* four rules for "when" (the theft seen concludes it; the two counts and the tin on the
+    - *Written by hand* (two of them no longer: finding 203)*:* four rules for "when" (the theft seen concludes it; the two counts and the tin on the
       treasurer's desk rule the other hours out). The typed table has no rule for a question of when. "Who"
       follows from the deed seen (finding 200) and "where" from the thing found. The statement that nobody else
       came to the box office rules nobody out by the table, because the question's window is the whole evening
@@ -3793,7 +3793,28 @@ script that found each fact's paragraph from its quote; the data files are the s
     - *Checked:* the validator, the tests, every page check on the case, and `scripts/loop-effects-check.mjs`
       (the effects said in the box, gone with the loop, the label's scene following what was caused).
 
-### On whether a miniature is any fun
+203. **A typed rule for when a deed was done (2026-12-06; the user: "I agree with your recommendations").**
+     `engine/implications.js` `tableRules`.
+    - *The form.* The question's entry is the deed, typed, with nobody named (as a question of who has it), and
+      its answers are stretches: `span: {from, to}` on a possibility. `entry.before: {of, attr, value}` says how
+      things stood before the deed (the notes in the tin).
+    - *The deed seen* (`t.then.<observation>`): a true entry that is that act, by anybody, at a time within the
+      right answer's stretch concludes it.
+    - *Not yet* (`t.notyet.<observation>.<n>`): a true entry that says things stood as before, at or after the
+      end of an answer's stretch, rules that answer out. Both certain, as the entries are.
+    - *What it took away:* two of the four rules written by hand for The Count at Ten (the theft seen; the
+      count at seven). Two stay: that nobody got at the tin while the box office was manned (a statement that
+      excepts two people, either of whom could be the doer), and that the tin was on the treasurer's desk from
+      nine (the deed's place no longer held the thing). Neither has a typed form here. Before the Poll's "when"
+      follows from another question's answer and a gate shut, and is not of this form.
+    - *Rulings of the same message, for the other side* (relayed to the Archipelago-CC planning session as the
+      user's word here): a field of its own there for a node that shuts others, as the format here has; what a
+      node needs caused to be kept back by a host like the hours; regions with a cost of moving between them
+      to be the next mechanic here.
+    - *Checked:* every case before and after (`scripts/typed-check.mjs -v`: only The Count at Ten changes), a
+      test of the rule, every page check on the case. One answer of its "when" was renamed to fit a stretch
+      ("once the doors were open, before the interval").
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,
