@@ -3612,6 +3612,14 @@ script that found each fact's paragraph from its quote; the data files are the s
      had carried the line's reference, its loop and, while linking, the "+ relevant" button's label. The case's
      export did not move (`ca93a4e7ffa8`): a detail and a path's reason are not part of it.
 
+197. **A second hinted Haiku run, after finding 196's changes: 2 of 4 in its first 100 turns, with one hint
+     (2026-12-06).** $0.27, not ended, in loop 3 with seven visits made. One hint taken, at turn 59, for "how":
+     its first step (look at the hatch painted shut) was enough, the entry was linked at turn 60 and the question
+     solved at 61. "Who" was solved by turn 85 with no hint: the solver linked the spare card's place to "who"
+     itself, the link that stopped all four earlier Haiku runs (the last of them until the hint's third step,
+     at turn 166). One run does not show which change did it. Record:
+     `.cache/blind/cases-miniatures-closing-film/2026-12-06T08-18-45-620Z`.
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,
