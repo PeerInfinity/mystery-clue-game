@@ -3704,7 +3704,7 @@ script that found each fact's paragraph from its quote; the data files are the s
     - *Objections a reader of today would make, answered in the text:* filming it is among the things that
       cannot be done; standing guard is not possible (the caretaker walks everybody out); the helper will not be
       moved by a fire drill foretold ("something that's mine").
-    - *What is written by hand:* six rules for the two questions of who (`world/implications.json`). Each is
+    - *What is written by hand* (no longer: finding 200)*:* six rules for the two questions of who (`world/implications.json`). Each is
       answered by the deed seen done ("I saw her hit the glass"), and the typed table has no rule for that: an
       entry that is the question's own typed act, of one of its answers, concludes nothing today. The statements
       "nobody else was there" close the list (`t.closed`) and rule out no named answer. A rule for a deed seen,
@@ -3716,6 +3716,23 @@ script that found each fact's paragraph from its quote; the data files are the s
       shape a host takes today. The box's rule and the grouping by label are the page's own; an Action Nodes
       world of this case would show each scene as a node of its own and say every window.
     - *Checked:* the validator, the tests, every page check on the case.
+200. **Two typed rules, and the six hand-written ones gone (2026-12-06; the user: "I agree with your
+     recommendations").** `engine/implications.js` `tableRules`.
+    - *A deed seen done* (`t.done.<observation>`). The question asks who did a typed act (`entry.act`, its thing
+      or item, a place, a window), and a true entry an observation of the question comes from is that act by
+      the right answer: the same act, thing and item, at the place or within it, at a time in the window. That
+      answer is concluded, as certain as the entry is; a statement of it (the helper's word) counts as far as it
+      is trusted.
+    - *An answer the statement does not except* (`t.away.<question>.<entry>`). A true statement that everyone
+      but some people was kept from the deed's place through its whole window rules out each person among the
+      answers whom it does not except. Those it excepts need be no answers ("nobody goes up but staff"), which
+      the rule that closes the list (`t.closed`, finding 133) requires. Likely only, as that rule is: it rests
+      on what a witness did not see. The rules written by hand had the narrator's own watch as certain; a
+      reader loses nothing by it here, since each "who" is concluded by the deed seen.
+    - *What changed* (`scripts/typed-check.mjs -v`, every case, before and after): The Four O'Clock Alarm alone.
+      Its three answers now follow from the typed data, six of six wrong answers ruled out, and
+      `world/implications.json` is empty. No other case gains or loses a rule, and no export's version moves.
+    - *Checked:* the tests (a new one for both rules), the validator on every case, every page check on the case.
 
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 

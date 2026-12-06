@@ -293,6 +293,26 @@ export function tableRules(data, observations) {
             }
         }
     }
+    // A deed seen done (2026-12-06; finding 200): the question asks who did a typed act (`entry.act`, with its thing or
+    // item, at a place, in a window), and a true entry an observation of the question comes from is that act by one
+    // of the answers: the same act, the same thing and item, at that place or within it, at a time in the window.
+    // That answer is concluded. Certain, as the entry is (a statement of it counts as far as it is trusted).
+    {
+        const pl = data.places ?? places(data), order = data.order ?? timeOrder(data.times);
+        for (const q of data.questions) {
+            const e = q.entry, w = e?.act && e.of === '?' && e.time && coverOf(typeof e.time === 'string' ? { at: e.time } : e.time);
+            if (!w || typeof e.act !== 'string') continue;
+            for (const p of q.possibilities ?? []) {
+                if (!isRight(q, p.value) || p.via === 'always' || p.action || !isEntity(p.value)) continue;
+                const same = (a) => a.attr === 'action' && !a.neg && a.of === p.value && [a.act ?? []].flat().includes(e.act) && ['thing', 'item'].every((k) => typeof e[k] !== 'string' || a[k] === e[k]) && (typeof e.where !== 'string' || (typeof a.where === 'string' && pl.chain(a.where).includes(e.where)));
+                for (const o of observations) {
+                    if (o.q !== q.id || o.if || !o.from.every((f) => typeof f === 'string')) continue;
+                    const hit = told.find((a) => o.from.includes(a.fact) && same(a) && coverOf(a.time) && order.le(w.start, coverOf(a.time).start) && order.le(coverOf(a.time).end, w.end));
+                    if (hit) out.push({ id: `t.done.${o.id.replace(/^o\./, '')}`, q: q.id, from: [o.id], says: `${o.says}: that is the deed, seen done`, rules_out: [], concludes: p.value, table: true });
+                }
+            }
+        }
+    }
     // Which way in (2026-12-02; finding 181): a question of how a place was got into, each answer a way (`way: <an
     // opening>` on the possibility; `entry.into: <the place>`). An answer whose way a true entry closes to a person
     // (`closed_to`) through the deed's whole window is ruled out; a true entry that names the ways into the place
@@ -435,7 +455,7 @@ export function tableRules(data, observations) {
         // answer ruled out too, the one left is concluded by elimination (`verdict`).
         const open = (q.possibilities ?? []).filter((p) => p.via === 'always' && !isRight(q, p.value)).map((p) => p.value);
         const act = answerAction(q, picks[0].value, isEntity, Object.fromEntries(conds.map((k) => [k.q, k.pick])));
-        if (!open.length || !act || act.of !== picks[0].value) continue;
+        if (!act || act.of !== picks[0].value) continue;
         const pl = data.places ?? places(data), order = data.order ?? timeOrder(data.times), w = coverOf(act.time);
         const reqs = (pointImplications(act, undefined, { ...ctx, places: pl, solved: Object.fromEntries(conds.map((k) => [k.q, k.pick])) }).entries ?? []).filter((r) => r.role === 'requires' && r.of === act.of);
         // One it excepts may be a narrator, who is no listed answer: the one telling the story is taken as accounted for
@@ -451,7 +471,15 @@ export function tableRules(data, observations) {
         };
         (data.facts ?? []).filter((f) => f.truth !== false && f.of === '*' && list(f.every).includes('person') && list(f.but).every((b) => answers.has(b) || narrators.has(b)) && denies(f)).forEach((f, n) => {
             const o = obsOf(q.id, f.id);
-            if (o) out.push({ id: `t.closed.${q.id.replace(/^q\./, '')}.${n}`, q: q.id, from: [...conds.map((k) => ({ solved: k.q })), o.id], says: `${o.says}: nobody else could have done it`, rules_out: open, strength: LIKELY, table: true });
+            if (o && open.length) out.push({ id: `t.closed.${q.id.replace(/^q\./, '')}.${n}`, q: q.id, from: [...conds.map((k) => ({ solved: k.q })), o.id], says: `${o.says}: nobody else could have done it`, rules_out: open, strength: LIKELY, table: true });
+        });
+        // The same statement rules out an answer it does not except (2026-12-06; finding 200): everyone but these was
+        // kept from the deed's place through its whole window, and a person among the answers is not one of these.
+        // Whoever else it excepts need be no answer ("nobody goes up but staff"). Likely only, as the rule above is.
+        const named = picks.filter((p) => kindOf(p.value) === 'person').map((p) => p.value);
+        (data.facts ?? []).filter((f) => f.truth !== false && f.of === '*' && f.attr === 'location' && list(f.every).includes('person') && denies(f)).forEach((f) => {
+            const o = obsOf(q.id, f.id), away = named.filter((v) => !list(f.but).includes(v));
+            if (o && away.length) out.push({ id: `t.away.${q.id.replace(/^q\./, '')}.${f.id.replace(/^f\./, '')}`, q: q.id, from: [...conds.map((k) => ({ solved: k.q })), o.id], says: `${o.says}: ${away.length > 1 ? 'those answers were' : 'that answer was'} not there to do it`, rules_out: away, strength: LIKELY, table: true });
         });
         // The key in one hand throughout (2026-11-26; finding 163): the deed needs a key, every key of that lock the
         // entries name is a thing (not "a key of …"), and each was carried through the whole window by one person, with

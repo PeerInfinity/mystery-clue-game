@@ -447,3 +447,27 @@ test('an unforced lock, a thing brought and found, and a question that waits on 
     assert.ok(waits([o('o.seen', 'q', 'f.seen')]).every((from) => from.join() === 'o.seen'), 'no observation of the statement: nothing waits');
     assert.ok(waits([o('o.seen', 'q', 'f.seen'), o('o.claim', 'q', { doubted: 'f.tells' })]).every((from) => from.includes('o.claim')));
 });
+
+test('a deed seen done concludes its doer; "everyone but these" rules out an answer it does not except', async () => {
+    const { tableRules } = await import('./implications.js');
+    const { setCaseActions } = await import('./actions.js');
+    setCaseActions({});
+    const t = (id, after) => ({ id, ...(after ? { after } : {}) });
+    const base = {
+        times: [t('t0'), t('t1', 't0'), t('t2', 't1'), t('t3', 't2')], joins: {}, moves: [], accounts: [], narrators: [{ id: 'n' }],
+        entities: [{ id: 'n', kind: 'person' }, { id: 'a', kind: 'person' }, { id: 'b', kind: 'person' }, { id: 'c', kind: 'person' }, { id: 'staff', kind: 'person' }, { id: 'room', kind: 'place' }, { id: 'hall', kind: 'place' }, { id: 'thing', kind: 'object' }, { id: 'other', kind: 'object' }],
+        questions: [{ id: 'q', label: 'Who?', entry: { of: '?', attr: 'action', act: 'take', item: 'thing', where: 'room', time: { from: 't1', to: 't2' } }, possibilities: [{ value: 'something else', via: 'always' }, { value: 'a' }, { value: 'b' }, { value: 'c' }], answer: 'a' }],
+    };
+    const f = (id, x) => ({ id, time: { at: 't1' }, para: 1, quote: 'x', ...x }), obs = [{ id: 'o.seen', q: 'q', from: ['f.seen'], says: 'seen' }];
+    const done = (x) => tableRules({ ...base, facts: [f('f.seen', { of: 'a', attr: 'action', act: 'take', item: 'thing', where: 'room', value: 'takes it', ...x })] }, obs).filter((r) => r.id.startsWith('t.done')).map((r) => [r.from, r.concludes, r.strength ?? 'certain']);
+    assert.deepEqual(done({}), [[['o.seen'], 'a', 'certain']]);
+    assert.deepEqual(done({ item: 'other' }), [], 'another thing taken is another deed');
+    assert.deepEqual(done({ where: 'hall' }), [], 'at another place');
+    assert.deepEqual(done({ time: { at: 't3' } }), [], 'outside the window');
+    assert.deepEqual(done({ act: 'strike' }), [], 'another act');
+    assert.deepEqual(done({ of: 'b' }), [], 'only the right answer is concluded');
+    const away = (x) => tableRules({ ...base, facts: [f('f.seen', { of: '*', every: 'person', but: ['a', 'n', 'staff'], attr: 'location', value: 'room', neg: true, time: { from: 't1', to: 't2' }, ...x })] }, obs).filter((r) => r.id.startsWith('t.away')).map((r) => [r.rules_out, r.strength]);
+    assert.deepEqual(away({}), [[['b', 'c'], 'likely']], 'one it excepts need be no answer');
+    assert.deepEqual(away({ but: ['a', 'b', 'c'] }), [], 'no answer is kept away');
+    assert.deepEqual(away({ time: { at: 't1' } }), [], 'only through the whole window');
+});
