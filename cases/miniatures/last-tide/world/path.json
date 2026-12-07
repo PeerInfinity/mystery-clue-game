@@ -1,0 +1,31 @@
+{
+  "description": "The true path of the miniature: three loops. In the first the key book is read, Nadia Okoro is asked about the ledger in the upper town, and at three nothing is taken: the trip over the water finds nothing come across. In the second nobody is asked: the theft is watched from the net loft, and the foreman at the boatyard will not open a member's boat without the chairman's note. In the third the page of the key book is fetched at noon, the chairman called on at three, and the boat opened at five.",
+  "moves": [
+    {"at": 2, "do": "visit", "file": "keybook", "for_q": ["q.who"], "why": "The harbour office shuts at half past one, and the key book is in it: there first."},
+    {"at": ["keybook:1"], "do": "link", "entry": "f.key_out", "q": "q.who", "see": "gone out at five past nine", "for_q": ["q.who"], "why": "The spare key went out to Nadia Okoro this morning, and never came back."},
+    {"at": ["keybook:2"], "do": "visit", "file": "ask_nadia", "for_q": ["q.who"], "why": "She has the key. Half an hour up the hill, then: ask her what she knows."},
+    {"at": ["ask_nadia:2"], "do": "visit", "file": "watch_warned", "for_q": ["q.when"], "why": "Down the hill again, and the net loft at three."},
+    {"at": ["watch_warned:1"], "do": "link", "entry": "f.warned_shelf", "q": "q.when", "see": "still on its shelf", "for_q": ["q.when"], "why": "Half past three, and it had not moved."},
+    {"at": ["watch_warned:1"], "do": "cross", "q": "q.when", "pick": "before three", "for_q": ["q.when"], "why": "On its shelf at half past three: it did not go before three."},
+    {"at": ["watch_warned:1"], "do": "visit", "file": "yard_warned", "for_q": ["q.where"], "why": "The ferry, all the same: an hour over the water, and Joe Trask comes off the slip at five."},
+    {"at": ["yard_warned:1"], "do": "day", "n": 2, "for_q": ["q.who"], "why": "Nothing went today, because I asked Nadia about it. Noon again: this time I ask her nothing, and stay on the quay until three."},
+    {"at": ["yard_warned:1"], "do": "visit", "file": "watch", "day": 2, "for_q": ["q.who"], "why": "Three o'clock, the net loft, and nobody warned."},
+    {"at": ["watch:1"], "do": "link", "entry": "f.okoro_takes", "q": "q.who", "see": "took the ledger off the shelf", "for_q": ["q.who"], "why": "I watched her do it: the key, the shelf, the sail bag."},
+    {"at": ["watch:1"], "do": "circle", "q": "q.who", "pick": "okoro", "for_q": ["q.who"], "why": "Nadia Okoro took it."},
+    {"at": ["watch:1"], "do": "link", "entry": "f.okoro_takes", "q": "q.when", "see": "took the ledger off the shelf", "for_q": ["q.when"], "why": "And that is when it went."},
+    {"at": [2, "watch:1"], "do": "circle", "q": "q.when", "pick": "between three and four", "for_q": ["q.when"], "why": "At five past three, while everyone was at the scales."},
+    {"at": ["watch:2"], "do": "link", "entry": "f.okoro_ferry", "q": "q.where", "see": "pulling out with her in the stern", "for_q": ["q.where"], "why": "She took it down the ferry steps and over the water."},
+    {"at": [1], "do": "link", "entry": "f.ice", "q": "q.where", "see": "nothing in it but ice", "for_q": ["q.where"], "why": "Owen's ice store was hosed out at five: nothing but ice."},
+    {"at": [1], "do": "cross", "q": "q.where", "pick": "in the ice store on the quay", "for_q": ["q.where"], "why": "Not in the ice store."},
+    {"at": [1], "do": "link", "entry": "f.fleet", "q": "q.where", "see": "nobody went aboard them before dark", "for_q": ["q.where"], "why": "And the boats sat on the mud with nobody aboard."},
+    {"at": [1], "do": "cross", "q": "q.where", "pick": "aboard one of the fishing boats", "for_q": ["q.where"], "why": "Not aboard a fishing boat."},
+    {"at": ["watch:2"], "do": "visit", "file": "yard_no", "day": 2, "for_q": ["q.where"], "why": "The next ferry over, and Joe Trask at five."},
+    {"at": ["yard_no:1"], "do": "link", "entry": "f.trask_saw", "q": "q.where", "see": "She came off without the bag", "for_q": ["q.where"], "why": "Aboard the Curlew, and the cabin locked on it."},
+    {"at": ["yard_no:2"], "do": "day", "n": 3, "for_q": ["q.where"], "why": "He wants the chairman's note, and the chairman is at home only from three until four, an hour and a half from here. So: the key book first, then up the hill and wait for him, and straight down to the ferry."},
+    {"at": ["yard_no:2"], "do": "visit", "file": "keybook", "day": 3, "for_q": ["q.where"], "why": "Noon: the key book, and a copy of the page."},
+    {"at": ["yard_no:2"], "do": "visit", "file": "chairman", "day": 3, "for_q": ["q.where"], "why": "Hill House at three, the moment he is home."},
+    {"at": ["chairman:1"], "do": "visit", "file": "found", "day": 3, "for_q": ["q.where"], "why": "Down through the quay and over the water: five o'clock at the shed, with the note."},
+    {"at": ["found:2"], "do": "link", "entry": "f.ledger_curlew", "q": "q.where", "see": "in the sail bag the landings ledger", "for_q": ["q.where"], "why": "There it is, with my own writing on the last page."},
+    {"at": [2, "found:2"], "do": "circle", "q": "q.where", "pick": "across the water, at the boatyard", "for_q": ["q.where"], "why": "Across the water, aboard the Curlew, and found in front of Joe Trask."}
+  ]
+}

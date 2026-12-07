@@ -42,6 +42,8 @@ const checks = [
     // The loop's box where it tells only what was learnt, on the case written for it (finding 199).
     ['loop-box-check.mjs', { CASE: 'cases/miniatures/four-oclock-alarm' }],
     ['loop-effects-check.mjs', { CASE: 'cases/miniatures/count-at-ten' }],
+    // Regions, on the case written for them (finding 204).
+    ['loop-regions-check.mjs', { CASE: 'cases/miniatures/last-tide' }],
 ];
 // A case with files (sub-stories): the true path again in every order of reading the files, the main story read
 // first and then last, and once reading each file whole when it is opened (scripts/path-check.mjs, ORDER and WHOLE).

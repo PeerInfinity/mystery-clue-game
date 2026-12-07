@@ -74,9 +74,12 @@ await send('Emulation.setDeviceMetricsOverride', { width: 1400, height: 900, dev
 // The case's address without a seed first: a save from another seed would make the page ask before starting anew.
 await send('Page.navigate', { url: pageUrl(process.env.URL ?? 'http://localhost:8321/', AQ) }); await sleep(1500);
 // A fresh page in three columns: every part in view, as on a laptop.
-await ev(`localStorage.setItem(${J(STORE)}, ${J(J({ layout: 'three' }))}); 1`);
+await ev(`localStorage.setItem(${J(STORE)}, ${J(J({ layout: 'three' }))}); window.__before = true; 1`);
 if (EARNED || BRIDGE) await send('Page.navigate', { url: URL_ }); else await send('Page.reload');
-await sleep(800); await ready();
+// Not before the new page is the one answering: on a slow load the page left behind passed for it, with its save
+// already played (found 2026-12-06 on cases/miniatures/last-tide: "no unread tab at the start", now and then).
+await sleep(800); for (let i = 0; i < 100 && await ev(`window.__before === true`).catch(() => true); i++) await sleep(100);
+await ready();
 errors.length = 0;
 
 const reload = async () => { await send('Page.reload'); await sleep(500); await ready(); };

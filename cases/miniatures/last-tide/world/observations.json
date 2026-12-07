@@ -1,0 +1,19 @@
+{
+  "observations": [
+    {"id": "o.noon", "q": "q.when", "from": ["f.noon"], "says": "the ledger was on its shelf at noon, when the morning's ice was entered in it"},
+    {"id": "o.locked", "q": "q.when", "from": ["f.locked"], "says": "from four until six nobody came into the office but Dana Pryce", "against": ["after four"]},
+    {"id": "o.warned_shelf", "q": "q.when", "from": ["f.warned_shelf"], "says": "with Nadia Okoro asked about it, the ledger was still on its shelf at half past three", "against": ["before three"]},
+    {"id": "o.ledger_shelf", "q": "q.when", "from": ["f.ledger_shelf"], "says": "at three the ledger was on its shelf, seen through the office window", "against": ["before three"]},
+    {"id": "o.taken_when", "q": "q.when", "from": ["f.okoro_takes"], "says": "at five past three Nadia Okoro took the ledger off its shelf", "essential": true},
+    {"id": "o.key_out", "q": "q.who", "from": ["f.key_out"], "says": "by the key book, the spare key went out to N. Okoro at five past nine and was not returned"},
+    {"id": "o.nadia_wary", "q": "q.who", "from": ["f.nadia_wary"], "says": "asked about the ledger, Nadia Okoro wanted it known that she never went near the office"},
+    {"id": "o.okoro_takes", "q": "q.who", "from": ["f.okoro_takes"], "says": "at five past three Nadia Okoro unlocked the office, took the ledger off its shelf and put it in a sail bag", "essential": true},
+    {"id": "o.nobody_else", "q": "q.who", "from": ["f.nobody_else"], "says": "nobody else went near the office while the quay was empty", "against": ["marsh", "tallis"]},
+    {"id": "o.where_who", "q": "q.where", "from": [{"solved": "q.who"}], "says": "Nadia Okoro took the ledger", "essential": true},
+    {"id": "o.ice", "q": "q.where", "from": ["f.ice"], "says": "Owen Marsh hosed out his ice store at five, and there was nothing in it but ice", "essential": true, "against": ["in the ice store on the quay"]},
+    {"id": "o.fleet", "q": "q.where", "from": ["f.fleet"], "says": "the boats sat on the mud from three, and nobody went aboard them before dark", "essential": true, "against": ["aboard one of the fishing boats"]},
+    {"id": "o.ferry", "q": "q.where", "from": ["f.okoro_ferry"], "says": "Nadia Okoro went down the ferry steps with the sail bag, and the ferry took her over the water"},
+    {"id": "o.trask_saw", "q": "q.where", "from": ["f.trask_saw"], "says": "by Joe Trask's word, Nadia Okoro went aboard the Curlew with a sail bag, came off without it and locked the cabin"},
+    {"id": "o.ledger_curlew", "q": "q.where", "from": ["f.ledger_curlew"], "says": "the ledger lay in the sail bag on the Curlew's port bunk", "essential": true}
+  ]
+}

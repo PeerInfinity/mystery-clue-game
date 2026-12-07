@@ -1,0 +1,28 @@
+{
+  "story": "last-tide",
+  "mechanic": "A time loop by the rules of docs/time-loop-premise.md, in a modern setting and voice, whose last loop turns on regions (docs/authored-stories.md, findings 204 and 206). The town is three regions: moving within one is free, the upper town is half an hour from the quay, and the boatyard an hour over the water. The boat the ledger is in is opened only on the chairman's note, the chairman writes it only on a page that can be had on the quay before half past one, and he is at home for one hour, an hour and a half from the boatyard: one route does it, and it leaves no time to watch the theft again. Asking the thief about the ledger stops the theft for that loop. The loop's box tells only what was learnt.",
+  "note": "Spoilers. Written 2026-12-06, the fifth case to the rules of the time loop stories and the first with regions.",
+  "goal": "q.where",
+  "frame": [
+    {"id": "fr.ledger", "says": "At six on the day of the audit the co-op's landings ledger was gone from its shelf. The Keeper offers the six hours from noon until six, as many times as needed, until the ledger has been found in front of a witness and the auditor told who took it, on the day it went.", "facts": ["f.pryce_role", "f.noon", "f.bare", "f.scales", "f.keys", "f.nair_role", "f.offer", "f.terms", "f.lowry_hours", "f.nadia_shop", "f.quay_empty", "f.trask_hours", "f.penrose_role"]}
+  ],
+  "questions": [
+    {"id": "q.who", "asks": "Who took the ledger?", "answer": "Nadia Okoro", "others": ["Owen Marsh", "Gwen Tallis"], "gate": 3, "needs": [["c.taken"]], "rules_out": {"Owen Marsh": "c.taken: nobody else went near the office while the quay was empty", "Gwen Tallis": "c.taken: nobody else went near the office while the quay was empty"}},
+    {"id": "q.when", "asks": "When was the ledger taken?", "answer": "between three and four", "others": ["before three", "after four"], "gate": 3, "needs": [["c.taken"]], "rules_out": {"before three": "c.taken: at three the ledger was on its shelf", "after four": "c.four: from four nobody came into the office but the clerk"}},
+    {"id": "q.where", "asks": "Where is the ledger now?", "answer": "across the water, at the boatyard", "others": ["in the ice store on the quay", "aboard one of the fishing boats"], "gate": 3, "requires": ["q.who"], "needs": [["c.ice", "c.fleet", "c.ledger"]], "rules_out": {"in the ice store on the quay": "c.ice: the ice store was hosed out at five, and held nothing but ice", "aboard one of the fishing boats": "c.fleet: the boats sat on the mud from three, with nobody aboard"}}
+  ],
+  "clues": [
+    {"id": "c.four", "source": "Dana Pryce", "says": "From four until six nobody came into the office but her.", "facts": ["f.locked"]},
+    {"id": "c.ice", "source": "Dana Pryce", "says": "Owen Marsh hosed out his ice store at five, and there was nothing in it but ice.", "facts": ["f.ice"]},
+    {"id": "c.fleet", "source": "Dana Pryce", "says": "By three the tide had left the boats on the mud, and nobody went aboard them before dark.", "facts": ["f.fleet"]},
+    {"id": "c.keybook", "source": "Bea Lowry, at the harbour office", "says": "The spare key went out to N. Okoro at five past nine and was not returned; she gives a copy of the page.", "facts": ["f.key_out", "f.page_copy"]},
+    {"id": "c.nadia", "source": "Nadia Okoro, at the chandlery", "says": "She signed for the spare key to post the dues, wants it known she never went near the office, and hangs the key by her till.", "facts": ["f.nadia_says", "f.nadia_wary", "f.key_nail"]},
+    {"id": "c.warned", "source": "Dana Pryce, in the net loft", "says": "With Nadia Okoro asked about it, nobody came: the ledger was still on its shelf at half past three.", "facts": ["f.warned_shelf", "f.warned_nothing"]},
+    {"id": "c.taken", "source": "Dana Pryce, in the net loft", "says": "At three the ledger was on its shelf; at five past Nadia Okoro unlocked the office, took it and carried it down the ferry steps in a sail bag; nobody else went near.", "facts": ["f.ledger_shelf", "f.okoro_takes", "f.nobody_else", "f.okoro_ferry"]},
+    {"id": "c.nothing", "source": "Joe Trask, at the boatyard shed", "says": "Nobody has come over since the morning boat.", "facts": ["f.yard_nothing"]},
+    {"id": "c.trask", "source": "Joe Trask, at the boatyard shed", "says": "Nadia Okoro went aboard the Curlew with a sail bag and came off without it; he opens a member's boat only on the chairman's note; the chairman is at home from three until four.", "facts": ["f.trask_saw", "f.trask_terms", "f.penrose_hours"]},
+    {"id": "c.penrose", "source": "Arthur Penrose, at Hill House", "says": "He will write nothing until he knows who wants what opened, and has seen who signed for the spare key.", "facts": ["f.penrose_terms"]},
+    {"id": "c.note", "source": "Arthur Penrose, at Hill House", "says": "Shown the page, he writes Joe Trask a note to open the Curlew's cabin.", "facts": ["f.note_given"]},
+    {"id": "c.ledger", "source": "Dana Pryce, aboard the Curlew", "says": "The ledger lay in the sail bag on the port bunk.", "facts": ["f.trask_opens", "f.ledger_curlew"]}
+  ]
+}

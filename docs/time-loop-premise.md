@@ -99,6 +99,9 @@ on one of them without the user's word.
   causes (finding 202 of `docs/authored-stories.md`): evidence that is there only if she asked for it early in the
   evening, two things she can do that each stop the deed from happening that loop, and a thing to be fetched
   before it is known to be needed. Nothing caused lasts into the next loop; only what was learnt does.
+- **The Last Tide** (2026-12-06) was written to the rules, and is the first whose places lie in regions (findings
+  204 and 206 of `docs/authored-stories.md`): moving between them takes part of the loop, so what the looper
+  can do in one loop depends on the route, and the loop that proves the deed is not the loop that watches it.
 - **The Noon Bell** was written to the rules:
 
 | Rule | In the story |

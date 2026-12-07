@@ -1,0 +1,30 @@
+{
+  "id": "last_tide",
+  "title": "The Last Tide",
+  "author": "written for this project (a time loop by the rules of docs/time-loop-premise.md, in a modern setting and voice, whose last loop turns on where things are: a harbour town of three regions, with half an hour between the quay and the upper town and an hour on the ferry to the boatyard, so that what is wanted from each can be had in one afternoon only by one route)",
+  "story": "../story.txt",
+  "prologue": "keeper-modern",
+  "delivery": {"day": 12, "unit": "half hour", "span": "loop", "box": "learnt", "clock": ["t.noon", "t.half_twelve", "t.one", "t.half_one", "t.two", "t.half_two", "t.three", "t.half_three", "t.four", "t.half_four", "t.five", "t.half_five", "t.six"]},
+  "travel": {"start": "quay", "cost": 1, "regions": [{"id": "quay", "label": "the quay", "places": ["quay"]}, {"id": "town", "label": "the upper town", "places": ["town"]}, {"id": "yard", "label": "the boatyard", "places": ["yard"]}], "between": [{"a": "quay", "b": "yard", "cost": 2}, {"a": "town", "b": "yard", "cost": 3}]},
+  "effects": [
+    {"id": "page", "label": "a copy of today's page of the key book is in my pocket"},
+    {"id": "warned", "label": "Nadia Okoro has been asked about the ledger"},
+    {"id": "note", "label": "the chairman's note to Joe Trask is in my pocket"}
+  ],
+  "files": [
+    {"id": "keybook", "title": "The harbour office", "short": "Key book", "text": "../files/keybook.txt", "delivered": 2, "visit": {"label": "Ask Bea Lowry for a look at the key book", "cost": 1, "act": {"at": "harbour_office", "with": ["lowry"]}, "causes": ["page"], "window": {"from": "t.noon", "to": "t.half_one", "fact": "f.lowry_hours"}}},
+    {"id": "ask_nadia", "title": "The chandlery", "short": "Nadia", "text": "../files/ask_nadia.txt", "delivered": 2, "visit": {"label": "Ask Nadia Okoro what she knows about the ledger", "cost": 1, "act": {"at": "chandlery", "with": ["okoro"]}, "causes": ["warned"], "shuts": ["watch", "found", "yard_no"], "window": {"from": "t.noon", "to": "t.half_two", "fact": "f.nadia_shop"}}},
+    {"id": "watch_warned", "title": "The net loft, after asking", "short": "Net loft, after asking", "text": "../files/watch_warned.txt", "delivered": 2, "visit": {"label": "Watch the office from the net loft at three", "cost": 1, "act": {"at": "net_loft"}, "needs": {"caused": ["warned"]}, "window": {"from": "t.three", "to": "t.half_three", "fact": "f.quay_empty"}}},
+    {"id": "watch", "title": "The net loft", "short": "Net loft", "text": "../files/watch.txt", "delivered": 2, "visit": {"label": "Watch the office from the net loft at three", "cost": 1, "act": {"at": "net_loft"}, "window": {"from": "t.three", "to": "t.half_three", "fact": "f.quay_empty"}}},
+    {"id": "chairman", "title": "Hill House, with the page", "short": "Chairman's note", "text": "../files/chairman.txt", "delivered": 2, "visit": {"label": "Call on Arthur Penrose, the chairman, at Hill House", "cost": 1, "act": {"at": "hill_house", "with": ["penrose"]}, "after_from": "f.penrose_terms", "needs": {"read": ["yard_no"], "caused": ["page"]}, "causes": ["note"], "window": {"from": "t.three", "to": "t.four", "fact": "f.penrose_hours"}}},
+    {"id": "chairman_no", "title": "Hill House", "short": "Chairman", "text": "../files/chairman_no.txt", "delivered": 2, "visit": {"label": "Call on Arthur Penrose, the chairman, at Hill House", "cost": 1, "act": {"at": "hill_house", "with": ["penrose"]}, "window": {"from": "t.three", "to": "t.four", "fact": "f.penrose_hours"}}},
+    {"id": "yard_warned", "title": "The boatyard shed, after asking", "short": "Boatyard, after asking", "text": "../files/yard_warned.txt", "delivered": 2, "visit": {"label": "Ask Joe Trask at the boatyard what has come across the water", "cost": 1, "act": {"at": "shed", "with": ["trask"]}, "needs": {"caused": ["warned"]}, "window": {"from": "t.five", "to": "t.six", "fact": "f.trask_hours"}}},
+    {"id": "found", "title": "The Curlew", "short": "The Curlew", "text": "../files/found.txt", "delivered": 2, "visit": {"label": "Ask Joe Trask at the boatyard what has come across the water", "cost": 1, "act": {"at": "curlew", "with": ["trask"]}, "after_from": "f.trask_terms", "needs": {"caused": ["note"]}, "window": {"from": "t.five", "to": "t.six", "fact": "f.trask_hours"}}},
+    {"id": "yard_no", "title": "The boatyard shed", "short": "Boatyard", "text": "../files/yard_no.txt", "delivered": 2, "visit": {"label": "Ask Joe Trask at the boatyard what has come across the water", "cost": 1, "act": {"at": "shed", "with": ["trask"]}, "window": {"from": "t.five", "to": "t.six", "fact": "f.trask_hours"}}}
+  ],
+  "narrators": [
+    {"id": "pryce", "name": "Dana Pryce", "kind": "first-person"}
+  ],
+  "subtitle": "Dana Pryce's timeline",
+  "source": {"written": "2026-12-06", "word_count": 1800}
+}

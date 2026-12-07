@@ -1,0 +1,32 @@
+{
+  "entities": [
+    {"id": "pryce", "kind": "person", "name": "Dana Pryce"},
+    {"id": "okoro", "kind": "person", "name": "Nadia Okoro"},
+    {"id": "marsh", "kind": "person", "name": "Owen Marsh"},
+    {"id": "tallis", "kind": "person", "name": "Gwen Tallis"},
+    {"id": "nair", "kind": "person", "name": "Priya Nair"},
+    {"id": "lowry", "kind": "person", "name": "Bea Lowry"},
+    {"id": "trask", "kind": "person", "name": "Joe Trask"},
+    {"id": "penrose", "kind": "person", "name": "Arthur Penrose"},
+    {"id": "keeper", "kind": "person", "name": "the Keeper"},
+    {"id": "penmoor", "kind": "place", "name": "Penmoor"},
+    {"id": "quay", "kind": "place", "name": "the quay", "within": "penmoor"},
+    {"id": "town", "kind": "place", "name": "the upper town", "within": "penmoor"},
+    {"id": "yard", "kind": "place", "name": "the boatyard", "within": "penmoor"},
+    {"id": "coop_office", "kind": "place", "name": "the co-op office", "within": "quay"},
+    {"id": "shelf", "kind": "place", "name": "the shelf over the desk", "within": "coop_office"},
+    {"id": "harbour_office", "kind": "place", "name": "the harbour office", "within": "quay"},
+    {"id": "net_loft", "kind": "place", "name": "the net loft", "within": "quay"},
+    {"id": "ice_store", "kind": "place", "name": "Owen Marsh's ice store", "within": "quay"},
+    {"id": "fleet", "kind": "place", "name": "the fishing boats", "within": "penmoor"},
+    {"id": "chandlery", "kind": "place", "name": "the chandlery", "within": "town"},
+    {"id": "hill_house", "kind": "place", "name": "Hill House", "within": "town"},
+    {"id": "shed", "kind": "place", "name": "the boatyard shed", "within": "yard"},
+    {"id": "curlew", "kind": "place", "name": "the Curlew", "within": "shed"},
+    {"id": "ledger", "kind": "object", "name": "the landings ledger"},
+    {"id": "spare_key", "kind": "object", "name": "the spare key to the co-op office"},
+    {"id": "sail_bag", "kind": "object", "name": "the sail bag"},
+    {"id": "page", "kind": "object", "name": "the copy of the key book's page"},
+    {"id": "note", "kind": "object", "name": "the chairman's note"}
+  ]
+}

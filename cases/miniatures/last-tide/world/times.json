@@ -1,0 +1,18 @@
+{
+  "times": [
+    {"id": "t.before", "label": "Before"},
+    {"id": "t.noon", "label": "Thursday, noon", "after": "t.before", "para": 1, "quote": "from noon until six"},
+    {"id": "t.half_twelve", "label": "Thursday, half past twelve", "after": "t.noon", "para": 2, "quote": "to half past twelve"},
+    {"id": "t.one", "label": "Thursday, one o'clock", "after": "t.half_twelve", "para": 2, "quote": "to one,"},
+    {"id": "t.half_one", "label": "Thursday, half past one", "after": "t.one", "para": 2, "quote": "to half past one"},
+    {"id": "t.two", "label": "Thursday, two o'clock", "after": "t.half_one", "para": 2, "quote": "to two,"},
+    {"id": "t.half_two", "label": "Thursday, half past two", "after": "t.two", "para": 2, "quote": "to half past two"},
+    {"id": "t.three", "label": "Thursday, three o'clock", "after": "t.half_two", "para": 2, "quote": "to three,"},
+    {"id": "t.half_three", "label": "Thursday, half past three", "after": "t.three", "para": 2, "quote": "to half past three"},
+    {"id": "t.four", "label": "Thursday, four o'clock", "after": "t.half_three", "para": 2, "quote": "to four,"},
+    {"id": "t.half_four", "label": "Thursday, half past four", "after": "t.four", "para": 2, "quote": "to half past four"},
+    {"id": "t.five", "label": "Thursday, five o'clock", "after": "t.half_four", "para": 2, "quote": "to five,"},
+    {"id": "t.half_five", "label": "Thursday, half past five", "after": "t.five", "para": 2, "quote": "to half past five"},
+    {"id": "t.six", "label": "Thursday, six o'clock", "after": "t.half_five", "para": 1, "quote": "It came to me at six"}
+  ]
+}

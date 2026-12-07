@@ -1,0 +1,55 @@
+{
+  "story": "last-tide", "case": "cases/miniatures/last-tide", "version": "79df7aec6488",
+  "unit": "half hour", "day": 12,
+  "visits": [
+    {"id":"keybook","label":"Ask Bea Lowry for a look at the key book","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"keybook","title":"The harbour office"},"causes":["page"],"region":"quay","act":{"of":"pryce","at":"harbour_office","with":["lowry"]},"window":{"from":0,"to":3,"fact":"f.lowry_hours","told_in":null}},
+    {"id":"ask_nadia","label":"Ask Nadia Okoro what she knows about the ledger","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"ask_nadia","title":"The chandlery"},"causes":["warned"],"shuts":["watch","found","yard_no"],"region":"town","act":{"of":"pryce","at":"chandlery","with":["okoro"]},"window":{"from":0,"to":5,"fact":"f.nadia_shop","told_in":null}},
+    {"id":"watch_warned","label":"Watch the office from the net loft at three","cost":1,"after":[],"needs":{"read":[],"solved":[],"caused":["warned"]},"paper":{"id":"watch_warned","title":"The net loft, after asking"},"region":"quay","act":{"of":"pryce","at":"net_loft","with":[]},"window":{"from":6,"to":7,"fact":"f.quay_empty","told_in":null}},
+    {"id":"watch","label":"Watch the office from the net loft at three","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"watch","title":"The net loft"},"region":"quay","act":{"of":"pryce","at":"net_loft","with":[]},"window":{"from":6,"to":7,"fact":"f.quay_empty","told_in":null}},
+    {"id":"chairman","label":"Call on Arthur Penrose, the chairman, at Hill House","cost":1,"after":[],"needs":{"read":["yard_no"],"solved":[],"caused":["page"]},"paper":{"id":"chairman","title":"Hill House, with the page"},"causes":["note"],"region":"town","act":{"of":"pryce","at":"hill_house","with":["penrose"]},"window":{"from":6,"to":8,"fact":"f.penrose_hours","told_in":"yard_no"},"after_told_in":"chairman_no"},
+    {"id":"chairman_no","label":"Call on Arthur Penrose, the chairman, at Hill House","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"chairman_no","title":"Hill House"},"region":"town","act":{"of":"pryce","at":"hill_house","with":["penrose"]},"window":{"from":6,"to":8,"fact":"f.penrose_hours","told_in":"yard_no"}},
+    {"id":"yard_warned","label":"Ask Joe Trask at the boatyard what has come across the water","cost":1,"after":[],"needs":{"read":[],"solved":[],"caused":["warned"]},"paper":{"id":"yard_warned","title":"The boatyard shed, after asking"},"region":"yard","act":{"of":"pryce","at":"shed","with":["trask"]},"window":{"from":10,"to":12,"fact":"f.trask_hours","told_in":null}},
+    {"id":"found","label":"Ask Joe Trask at the boatyard what has come across the water","cost":1,"after":[],"needs":{"read":[],"solved":[],"caused":["note"]},"paper":{"id":"found","title":"The Curlew"},"region":"yard","act":{"of":"pryce","at":"curlew","with":["trask"]},"window":{"from":10,"to":12,"fact":"f.trask_hours","told_in":null},"after_told_in":"yard_no"},
+    {"id":"yard_no","label":"Ask Joe Trask at the boatyard what has come across the water","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"yard_no","title":"The boatyard shed"},"region":"yard","act":{"of":"pryce","at":"shed","with":["trask"]},"window":{"from":10,"to":12,"fact":"f.trask_hours","told_in":null}}
+  ],
+  "questions": [
+    {"id":"q.who","ways":[{"papers":["watch"],"requires":[]}]},
+    {"id":"q.when","ways":[{"papers":["watch"],"requires":[]}]},
+    {"id":"q.where","ways":[{"papers":["found"],"requires":["q.who"]}]}
+  ],
+  "goal": {"question":"q.where","papers":[["found"]],"ways":[{"papers":["found"],"requires":["q.who"]}]},
+  "effects": [{"id":"page","label":"a copy of today's page of the key book is in my pocket"},{"id":"warned","label":"Nadia Okoro has been asked about the ledger"},{"id":"note","label":"the chairman's note to Joe Trask is in my pocket"}],
+  "travel": {"start":"quay","cost":1,"between":[{"a":"quay","b":"yard","cost":2},{"a":"town","b":"yard","cost":3}],"regions":[{"id":"quay","label":"the quay"},{"id":"town","label":"the upper town"},{"id":"yard","label":"the boatyard"}]},
+  "span": "loop", "box": "learnt",
+  "clock": [{"id":"t.noon","label":"Thursday, noon"},{"id":"t.half_twelve","label":"Thursday, half past twelve"},{"id":"t.one","label":"Thursday, one o'clock"},{"id":"t.half_one","label":"Thursday, half past one"},{"id":"t.two","label":"Thursday, two o'clock"},{"id":"t.half_two","label":"Thursday, half past two"},{"id":"t.three","label":"Thursday, three o'clock"},{"id":"t.half_three","label":"Thursday, half past three"},{"id":"t.four","label":"Thursday, four o'clock"},{"id":"t.half_four","label":"Thursday, half past four"},{"id":"t.five","label":"Thursday, five o'clock"},{"id":"t.half_five","label":"Thursday, half past five"},{"id":"t.six","label":"Thursday, six o'clock"}],
+  "entities": [
+    {"id":"pryce","kind":"person","name":"Dana Pryce"},
+    {"id":"harbour_office","kind":"place","name":"the harbour office"},
+    {"id":"lowry","kind":"person","name":"Bea Lowry"},
+    {"id":"chandlery","kind":"place","name":"the chandlery"},
+    {"id":"okoro","kind":"person","name":"Nadia Okoro"},
+    {"id":"net_loft","kind":"place","name":"the net loft"},
+    {"id":"hill_house","kind":"place","name":"Hill House"},
+    {"id":"penrose","kind":"person","name":"Arthur Penrose"},
+    {"id":"shed","kind":"place","name":"the boatyard shed"},
+    {"id":"trask","kind":"person","name":"Joe Trask"},
+    {"id":"curlew","kind":"place","name":"the Curlew"}
+  ],
+  "observations": [
+    {"id":"o.noon","q":"q.when","essential":false,"papers":[],"requires":[]},
+    {"id":"o.locked","q":"q.when","essential":false,"papers":[],"requires":[]},
+    {"id":"o.warned_shelf","q":"q.when","essential":false,"papers":["watch_warned"],"requires":[]},
+    {"id":"o.ledger_shelf","q":"q.when","essential":false,"papers":["watch"],"requires":[]},
+    {"id":"o.taken_when","q":"q.when","essential":true,"papers":["watch"],"requires":[]},
+    {"id":"o.key_out","q":"q.who","essential":false,"papers":["keybook"],"requires":[]},
+    {"id":"o.nadia_wary","q":"q.who","essential":false,"papers":["ask_nadia"],"requires":[]},
+    {"id":"o.okoro_takes","q":"q.who","essential":true,"papers":["watch"],"requires":[]},
+    {"id":"o.nobody_else","q":"q.who","essential":false,"papers":["watch"],"requires":[]},
+    {"id":"o.where_who","q":"q.where","essential":true,"papers":[],"requires":["q.who"]},
+    {"id":"o.ice","q":"q.where","essential":true,"papers":[],"requires":[]},
+    {"id":"o.fleet","q":"q.where","essential":true,"papers":[],"requires":[]},
+    {"id":"o.ferry","q":"q.where","essential":false,"papers":["watch"],"requires":[]},
+    {"id":"o.trask_saw","q":"q.where","essential":false,"papers":["yard_no"],"requires":[]},
+    {"id":"o.ledger_curlew","q":"q.where","essential":true,"papers":["found"],"requires":[]}
+  ]
+}

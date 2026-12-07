@@ -1,0 +1,7 @@
+{
+  "accounts": [
+    {"id": "acct.pryce", "label": "What Dana Pryce sees and hears herself", "origin": "pryce", "how": "saw", "facts": ["f.pryce_role", "f.noon", "f.bare", "f.scales", "f.keys", "f.locked", "f.ice", "f.fleet", "f.marsh_role", "f.tallis_role", "f.okoro_role", "f.nair_role", "f.offer", "f.terms", "f.lowry_hours", "f.nadia_shop", "f.quay_empty", "f.trask_hours", "f.penrose_role", "f.key_out", "f.page_copy", "f.nadia_tells", "f.nadia_wary", "f.key_nail", "f.warned_shelf", "f.warned_nothing", "f.ledger_shelf", "f.okoro_takes", "f.nobody_else", "f.okoro_ferry", "f.penrose_terms", "f.note_given", "f.yard_nothing", "f.trask_tells", "f.trask_terms", "f.trask_opens", "f.ledger_curlew", "f.gw_who", "f.gw_when", "f.gw_where"]},
+    {"id": "acct.nadia", "label": "What Nadia Okoro says of the spare key", "origin": "okoro", "how": "saw", "facts": ["f.nadia_says"]},
+    {"id": "acct.trask", "label": "What Joe Trask says of the afternoon", "origin": "trask", "how": "saw", "facts": ["f.trask_saw", "f.penrose_hours"]}
+  ]
+}

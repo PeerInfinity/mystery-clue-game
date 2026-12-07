@@ -142,6 +142,7 @@ model, its true path and its logic (`structure.json`, beside the case):
 | `cases/miniatures/before-the-poll` | Visits in the present with three questions in a chain: how, then when (rests on how), then who (rests on when); one visit is offered only once the first question is solved (finding 174). | 3 + 2 + 1 + 2 + 1 + 2 + 1 paragraphs (main story, six visits), 22 facts, 6 accounts, 5 tellings, 3 questions, 11 observations (7 essential), 23 moves |
 | `cases/miniatures/four-oclock-alarm` | A loop whose last run is a puzzle: two places to watch at one hour, a helper convinced before the thing foretold, a box that tells only what was learnt, scenes for the wrong hour (finding 199). | 3 + 12 scenes (twelve visits under eight labels), 47 facts, 5 accounts, 4 tellings, 3 questions, 17 observations (9 essential), 37 moves |
 | `cases/miniatures/count-at-ten` | A loop that turns on effects: a count that exists only if asked for, a second count and a question that each stop the theft, a key to be fetched before it is known to be needed (finding 202). | 3 + 10 scenes (ten visits under six labels), 45 facts, 4 accounts, 3 tellings, 3 questions, 16 observations (6 essential), 31 moves |
+| `cases/miniatures/last-tide` | A loop that turns on regions: a harbour town of three parts, half an hour or an hour apart, where what is wanted from each can be had in one afternoon by one route only (finding 206). | 3 + 9 scenes (nine visits under five labels), 43 facts, 3 accounts, 2 tellings, 3 questions, 15 observations (6 essential), 26 moves |
 | `cases/miniatures/same-monday-typed` | The Same Monday told from its data: the story and its five scenes made by a script, witnesses' accounts as their speech (finding 139). | 3 + 2 + 2 + 2 + 1 + 1 paragraphs, 22 facts, 5 accounts, 4 tellings, 1 question, 7 observations (4 essential), 15 moves |
 | `cases/miniatures/same-monday` | Visits in the present: five places to go, a day of three hours, and the same morning beginning again with everything learned kept (finding 134). | 3 + 2 + 2 + 2 + 1 + 1 paragraphs (main story, five visits), 19 facts, 5 accounts, 4 tellings, 1 question, 7 observations (4 essential), 15 moves |
 | `cases/miniatures/grey-cloak` | A mistaken witness: what she saw is kept, her identification of it set aside, and the mistake is evidence. | 6 paragraphs, 17 facts, 3 accounts, 2 tellings, 1 question, 6 observations (all essential), 12 moves |
@@ -3850,6 +3851,38 @@ script that found each fact's paragraph from its quote; the data files are the s
       what a node needs caused becomes an "after" of any visit that causes it, so its discovery mode hides the
       node until then; unsaid on the card unless its paper is held; "shuts" a field of its own. Nothing more is
       needed of the export.
+
+206. **The Last Tide: a case whose last loop turns on regions (2026-12-06; the premise put to the user: "I agree
+     with your recommendations").** `cases/miniatures/last-tide`; spoilers.
+    - *The case:* the clerk of a fishing co-op, whose ledger is gone at six on the day of the audit; the six
+      hours from noon, in half hours. Three regions (finding 204): the quay, where a loop begins; the upper
+      town, half an hour away; the boatyard, an hour over the water, and an hour and a half from the upper
+      town.
+    - *The route:* the boat the ledger is hidden in is opened only on the chairman's note. He writes it only
+      when shown a page that can be had on the quay before half past one, and he is at home in the upper town
+      from three until four. The yard's foreman can be asked from five. So: the page at noon, the hill, the
+      chairman at three, the ferry, the boat at five. `scripts/loop-plans.mjs`: the fewest loops are two, and the
+      last loop is three visits that work in one order.
+    - *What the regions do:* the theft is at three on the quay, and the chairman's hour is the same hour up the
+      hill, so the loop that proves it cannot be the loop that watches it. A trip over the water before five
+      is most of an afternoon. Three things on the quay cost only themselves.
+    - *Mechanics reused:* the box tells only what was learnt (the chairman's hour is told at the boatyard);
+      asking the thief stops the theft that loop, and the scenes at the net loft and the boatyard are then
+      others (effects, finding 201); two things are carried, each an effect.
+    - *Typed through:* nothing written by hand. "Who" and "when" follow from the deed seen, "before three" is
+      ruled out by the ledger seen on its shelf at three, "after four" (likely) by nobody else in the office
+      from four, "where" by the ledger found.
+    - *What building it found:* (a) a typed whereabouts of the narrator on the day as first lived clashes with
+      where the looper goes; it is plain description now. (b) Two scenes of one label that say opposite things
+      of the same thing clash if both are typed; the scene of the loop where nothing happens is plain
+      description. (c) `scripts/path-check.mjs` could read the page it had just left as the new one, on a slow
+      load, and then report the prologue's tab as read; it waits for the new page now.
+    - *Checked:* `scripts/loop-regions-check.mjs` (new, in `page-checks`) plays the regions through the page:
+      where one is, what each way takes, the way spent before the visit, nothing left to reach after a late
+      crossing, the start again with a new loop. Every page check passes on the case; all tests pass; no
+      other case's export moved.
+    - *For a host:* the export has `travel` and each visit's `region`; the Archipelago-CC planning session is
+      told the format.
 
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 

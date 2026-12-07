@@ -1,0 +1,30 @@
+{
+ "entities": {
+  "pryce": ["Dana Pryce", "Dana"],
+  "okoro": ["Nadia Okoro", "Nadia", "N. Okoro"],
+  "marsh": ["Owen Marsh"],
+  "tallis": ["Gwen Tallis"],
+  "nair": ["Priya Nair"],
+  "lowry": ["Bea Lowry", "Bea"],
+  "trask": ["Joe Trask", "Trask", "Mr Trask"],
+  "penrose": ["Arthur Penrose", "A. Penrose"],
+  "keeper": ["the Keeper"],
+  "penmoor": ["Penmoor"],
+  "quay": ["the quay", "The quay"],
+  "town": ["the upper town", "The upper town"],
+  "yard": ["the boatyard", "The boatyard"],
+  "coop_office": ["the co-op office", "the office"],
+  "harbour_office": ["the harbour office"],
+  "net_loft": ["the net loft"],
+  "ice_store": ["Owen Marsh's ice store"],
+  "chandlery": ["the chandlery", "her chandlery"],
+  "hill_house": ["Hill House"],
+  "shed": ["the boatyard shed", "the shed", "his shed", "this shed"],
+  "curlew": ["the Curlew"],
+  "ledger": ["The landings ledger", "the landings ledger", "the ledger", "The ledger"],
+  "spare_key": ["the spare key", "the co-op's spare key"],
+  "sail_bag": ["a sail bag", "the sail bag"],
+  "page": ["a copy of the key book's page", "the copy of the key book's page", "the page"],
+  "note": ["the chairman's note"]
+ }
+}
