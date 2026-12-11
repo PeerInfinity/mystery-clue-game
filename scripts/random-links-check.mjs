@@ -169,7 +169,8 @@ async function check(where) {
 const plannedFrom = new Set();
 async function playPlan() {
     let exp;
-    try { exp = JSON.parse(fs.readFileSync(path.join(WORLD, '..', 'visits.json'), 'utf8')); } catch { return false; }
+    // (The export in the case's own ids, as the page's save has its visits; the file is in the host's forms.)
+    try { exp = (await import('./export-visits.mjs')).exportVisits(path.join(WORLD, '..'), { internal: true }); } catch { return false; }
     const { loops, loopStart } = await import('../engine/loop.js');
     const held = new Set(Object.keys((await save()).visits?.first ?? {})), key = [...held].sort().join(' ');
     if (plannedFrom.has(key)) return false;

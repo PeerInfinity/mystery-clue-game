@@ -38,13 +38,18 @@ let failures = 0;
 const fail = (why) => { failures++; console.log(`FAIL ${why}`); };
 const URL_ = pageUrl(process.env.URL ?? 'http://localhost:8321/', [`seed=${SEED}`, 'iframeId=mystery&bridge=stub', ...(process.env.OFFLINE ? ['stubOffline=1'] : []), 'answers=evidence'].join('&'));
 const marker = `window.__sameLoad = true; 1`;
+// What goes over the wire, both ways: the ids in each event (a case with export ids: none of them may carry a name).
+const wire = [];
+const pull = async () => { wire.push(...(await ev(`(() => { const w = window.__wire ?? []; window.__wire = []; return w; })()`).catch(() => []) ?? [])); };
 async function fresh() {
+    await pull();
     await send('Page.navigate', { url: URL_ }); await sleep(800);
     await ev(`localStorage.removeItem(${J(STORE)}); 1`);
     await send('Page.navigate', { url: URL_ }); await sleep(1200);
     for (let i = 0; i < 150 && !(await ev(`!!window.__stub && !!window.__ap?.onAutoSolve && !!document.getElementById('next')`).catch(() => false)); i++) await sleep(100);
     await sleep(500);
     await ev(marker);
+    await ev(`window.__wire = []; window.addEventListener('message', (e) => { const d = e.data?.data?.eventData; if (d) window.__wire.push({ papers: d.papers, solved: d.solved, record: d.record, questionId: d.questionId, question: d.question, waiting: d.waiting }); }); 1`);
     errors.length = 0;
 }
 const statuses = () => ev('window.__stub.statuses()');
@@ -189,7 +194,8 @@ if (VISITS) {
 // is drawn again at each, and the press must still land: found by the Action Nodes host on Before the Poll.)
 if (VISITS) {
     await fresh();
-    const visits = JSON.parse(fs.readFileSync(path.join(CASE, 'visits.json'), 'utf8'));
+    // (The export in the case's own ids: the check's host takes and says those, and speaks the export's on the wire.)
+    const visits = (await import('./export-visits.mjs')).exportVisits(CASE, { internal: true });
     const q = visits.questions.find((x) => x.ways.some((w) => !w.requires.length)), way = q.ways.find((w) => !w.requires.length);
     for (const p of way.papers) await ev(`window.__stub.give(${J(p)}); 1`);
     await sleep(300);
@@ -224,6 +230,16 @@ for (const [who, stop] of [['the host', () => ev('window.__stub.autoSolve({ stop
     await ev('window.__stub.autoSolve({ stop: true }); 1');
     await sleep(300);
     if (errors.length) fail(`stopped by ${who}: page error: ${errors.splice(0).join(' | ')}`);
+}
+await pull();
+{
+    const X = (await import('./export-visits.mjs')).exportForms(CASE);
+    if (X) {
+        const named = X.names(JSON.parse(J(wire)));
+        if (!wire.length) fail('nothing was heard on the wire');
+        if (named.length) fail(`a name went over the wire: ${named.slice(0, 5).join(' | ')}`);
+        if (!named.length && wire.length) console.log(`  ${wire.length} events on the wire, no person's name in an id`);
+    }
 }
 console.log(failures ? `${failures} FAILED` : 'ok: the careful reader, asked for by the host, plays in the live save, waits for papers, and stops when told');
 ws.close();

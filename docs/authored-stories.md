@@ -3884,6 +3884,34 @@ script that found each fact's paragraph from its quote; the data files are the s
     - *For a host:* the export has `travel` and each visit's `region`; the Archipelago-CC planning session is
       told the format.
 
+207. **Roles in place of names in what a host keeps (2026-12-10; the user's ruling, given in Archipelago-CC and
+    agreed here).** The user: "I want to avoid the names appearing in the data in the Archipelago-CC repository.
+    Names can still appear in the stories, if that makes more sense in context." Of three options there
+    ("roles from now on", "roles everywhere", "keep names") the user chose "Roles everywhere": the seven hosted
+    cases (The Noon Bell, The Closing Film, The Same Monday, Before the Poll, The Last Tide, The Count at Ten,
+    and The Fire at the Custom House), their ids included.
+    - *The shape, agreed here by the user:* each person has a role, distinct within its case, chosen by the user
+      from a list (the sheet is Archipelago-CC's `NewDocs/plans/mystery-roles-for-robert-2026-12-10.md`); each
+      string that names a person is written once with a marker and rendered twice, with the name on the page and
+      the role in the export; ids that carry a name go out by a per-case map (`world/export-ids.json`) and the
+      page turns them back at the bridge; an export fails if a name is left in it. The format is in
+      `docs/case-format.md`, "Roles and export ids".
+    - *Where the marked strings live.* Not in the labels themselves: 22 scripts and the page read `case.json` as
+      it is, and a marker inside a label would reach all of them. The marked strings are in the map's `text`, and
+      the export requires that each one, as the page would show it, is a string the case has. So a label changed
+      without its marked string, or the other way, fails the export; there is still one marked source and no
+      second set of labels to drift.
+    - *Not renamed:* the case's own ids. Renaming those that are exported (about 75 of some 420 that carry a
+      name) is agreed as a second step: the export then stays as it is, byte for byte, and the maps empty.
+    - *What moved:* every one of the seven versions, once: noon-bell `6c2ede66fbc0` → `0605f6349db2`, closing-film
+      `ca93a4e7ffa8` → `b665e7633c66`, same-monday `f778f1b06ee9` → `0393bacb2718`, before-the-poll
+      `abe7a6d8bf85` → `e3cfad4e45da`, last-tide `79df7aec6488` → `78877937a7af`, count-at-ten
+      `1ea54b9b3020` → `ebaf67f0b05e`, custom-house-fire `afed4c87068e` → `9dc7067d135f`. The
+      Custom House Fire's eight items that named a person are in role form ("What the Collector told me"), and
+      each question's `ask` is now in a miniature's export.
+    - *Not in an export, and so unchanged:* a place nobody visits ("Tomas's room"), and The Custom House Fire's
+      question texts, which are on the page only.
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,

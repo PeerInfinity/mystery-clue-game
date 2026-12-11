@@ -363,6 +363,57 @@ the earlier, flat form of the goal's, kept for a host that reads it. The goal is
 `scripts/fixtures/bridge-host.html?case=<dir>&seed=<n>` frames the page with the same stand-in, across two windows,
 to try it by eye. The real host is a module of the web client and is not built yet.
 
+## Roles and export ids
+
+A case that a host keeps data of (today: the seven that Archipelago-CC hosts) gives that host no person's name:
+not in a label, and not in an id. The case's own files, its story and the page keep their names. The rule is the
+user's (2026-12-10; `docs/authored-stories.md`, finding 207); `engine/export-ids.js` holds the forms.
+
+- **A role for every person.** In `world/entities.json` each entity of kind `person` has `role`: `"the night
+  cleaner"`, as the story introduces them. Roles are distinct within a case. A person whose name is already a
+  title has it as the role (`"the Keeper"`).
+- **`world/export-ids.json`**, which marks the case as hosted:
+
+  ```
+  {
+    "ids": {
+      "papers": {"tomas": "usher_desk"},
+      "facts": {"f.reyes_door": "f.usher_door"},
+      "observations": {"o.boyd": "o.cafe_manager"}
+    },
+    "text": [
+      "Ask {aziz|Farida Aziz} in the office about the spare card",
+      "Call on {dace|Mrs. Dace, Thrale's landlady,|the overlooker's landlady} in Tanner's Row",
+      "{dace|Mrs. Dace}'s yard"
+    ],
+    "allow": []
+  }
+  ```
+
+  - `ids`: a case's id → its export id, by kind: `entities`, `papers` (a visit's id is its paper's), `facts`,
+    `observations`, `questions`, `effects`. Only an id that carries a name needs a line. A person's id goes out as
+    its role made an id (`aziz` → `night_cleaner`) unless a line says otherwise; every other id goes out as it is.
+  - `text`: each string of the case that names a person, written once with markers. `{id|page text}` stands for
+    the page's text on the page and for the role of entity `id` in the export; `{id|page text|export text}` gives
+    the export's words outright. The marked string as the page has it must be a string the export carries (a
+    visit's label, a paper's title, an effect's label, a question's `ask`, a place's name); that string then goes
+    out in its role form, a label, a title and an `ask` begun with a capital.
+  - `allow`: words that are a person's name in this case and may stand in the export all the same.
+- **The exports** (`visits.json` by `scripts/export-visits.mjs`, `rules.json` by `scripts/export-rules.mjs`) are
+  then in the host's forms throughout: export ids, role forms, a person's `name` its role, and each question's
+  `ask`. An export fails, and with it `npm test` (`engine/export-ids.test.js`), if a word of any person's name is
+  left anywhere in it, in a text or in an id; if a person has no role or two share one; if two ids go out as one;
+  or if a marked string matches nothing exported. The map is part of the version. `exportVisits(dir, {internal:
+  true})` gives the export in the case's own ids, for a check that plays the page by them; no file is that.
+- **The bridge** turns ids both ways (`bridgeIds`; `ui/world.js`, at the one place the page connects): what the
+  host says of papers, solved questions and a loop's visits comes in as the case's ids, and the question the page
+  reports solved, with what the careful reader says of itself, goes out as export ids. Nothing else on the page
+  knows of them, and a save is by the case's own ids. The checks' host (`stubHost`) speaks export ids on the wire
+  and takes the case's own from a check; `scripts/bridge-solve-check.mjs` listens to the wire and fails on a name.
+- **A host that reads the case's files** (a test that runs `engine/present.js` on the world) has `hostPresent`,
+  the present's entries in export ids, and the same `makeExport(entities, file)` the export uses.
+- **A new hosted case** is written with name-free ids from the start: its `ids` is empty and the same check holds.
+
 ## The prologue
 
 A case's header may name a shared prologue: `"prologue": "keeper-modern"` is the text `engine/prologues/keeper-modern.txt`

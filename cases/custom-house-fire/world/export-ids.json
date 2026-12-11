@@ -1,0 +1,17 @@
+{
+  "ids": {
+    "papers": {"pell": "collector_told", "crouch": "night_watch_told", "odell": "harbour_master_told", "rowe": "sextons_wife_told", "prout": "clerk_told", "garrick_note": "carter_note"},
+    "questions": {"q.crouch": "q.night_watch", "q.pell": "q.collector", "q.venn": "q.master", "q.garrick": "q.wine_merchant"}
+  },
+  "text": [
+    "What {pell|Mr. Pell} told me",
+    "{hume|Dr. Hume}'s note",
+    "What {finch|Mrs. Finch} told me",
+    "What {crouch|Silas Crouch} told me",
+    "What {odell|Mr. Odell} told me",
+    "What {rowe|Mrs. Rowe} told me",
+    "What {prout|Mr. Prout} told me",
+    "What {tully|Sam Tully} told me"
+  ],
+  "allow": []
+}

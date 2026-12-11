@@ -20,6 +20,7 @@ import { roomHtml } from './world-room.js';
 import { CASE, PLAYER_STORE, AUTOPLAY_STORE, BRIDGE_ID, BRIDGE_MODE, bridgeStore, pageUrl } from './world-case.js';
 import { mergeGlossary, glossarySpans, wordsIn } from '../engine/glossary.js';
 import { connect, reconcile, stubHost } from './bridge.js';
+import { makeExport, bridgeIds } from '../engine/export-ids.js';
 // `?autoplay`: the true path played through the page (ui/world-autoplay.js) in a save of its own, fresh each time;
 // the player's timeline is kept aside, only its layout and theme borrowed. `?autoplay=fast`: no pauses (the check).
 const AUTOPLAY = new URLSearchParams(location.search).get('autoplay');
@@ -175,6 +176,9 @@ if (BRIDGE_ID && AUTOPLAY === null) {
     // The case's name and version as its export has them (rules.json, which a test keeps the export of the case).
     // A case with no export (the checks' fixture) has its structure's name and no version.
     const { story, version } = await get(`${CASE}/rules.json`).then((r) => r.world[1].slot_data.mystery, () => get(`${CASE}/visits.json`)).catch(async () => ({ story: (await get(`${CASE}/structure.json`)).story, version: 'unversioned' }));
+    // A case that a host keeps data of: the host speaks its export ids (engine/export-ids.js), turned here into the
+    // case's own as they come in and back as they go out. Nothing else on the page knows of them.
+    const IDS = bridgeIds(makeExport(data.entities, await get(`${W}/export-ids.json`).catch(() => null)));
     ap = { story, version, held: [...(logic?.start ?? [])], connected: false, link: null, onState: null, sent: new Set(), visits: byVisits, loop: 1, lock: null, inOffice: true };
     // The lock (a case that is one region of a generated world): `lock` and `inOffice` come in every state, and are
     // absent for a case that is the whole slot (then nothing is ever locked).
@@ -183,7 +187,7 @@ if (BRIDGE_ID && AUTOPLAY === null) {
         // The checks' host, in this window: the placement of `?seed=`, as when playing alone.
         // (A case with visits: nothing is placed; the check gives the papers as its visits would find them, `__stub.give`.)
         const seed = Number(params.get('seed')) || 1, placed = logic ? placement(logic, seed) ?? new Map() : new Map();
-        window.__stub = stubHost({ win: window, id: BRIDGE_ID, story, version: params.get('stubVersion') ?? version, game: `${params.get('stubOffline') ? 'offline:' : ''}stub-${seed}`, offline: !!params.get('stubOffline'), start: logic?.start ?? [], brings: (q) => placed.get(q) ?? null });
+        window.__stub = stubHost({ win: window, id: BRIDGE_ID, story, version: params.get('stubVersion') ?? version, game: `${params.get('stubOffline') ? 'offline:' : ''}stub-${seed}`, offline: !!params.get('stubOffline'), start: logic?.start ?? [], brings: (q) => placed.get(q) ?? null, ids: IDS });
     }
     // The host's app with no server (a generated game played locally): it says `connected: false` and names the game
     // `offline:…`, a save of its own. It keeps the checks itself and grants the papers, so the page plays as if connected.
@@ -191,12 +195,13 @@ if (BRIDGE_ID && AUTOPLAY === null) {
     ap.live = (st) => (offline(st) ? { ...st, connected: true } : st);
     waitNote('Waiting for the Archipelago connection…');
     const first = await new Promise((resolve) => {
-        ap.link = connect({
+        const link = connect({
             win: window, target: params.get('bridge') === 'stub' ? window : BRIDGE_MODE === 'window' ? window.opener ?? window.parent : window.parent, id: BRIDGE_ID, mode: BRIDGE_MODE, origin: params.get('hostOrigin') || '*', story, version,
-            onState: (st) => { if (ap.onState) ap.onState(st); else if (st.version != null && st.version !== version) resolve({ refused: `the Archipelago slot was made from another version of this case (${st.version}; this page is ${version})` }); else if (st.connected || offline(st)) resolve(st); },
-            onAutoSolve: (d) => ap.onAutoSolve?.(d),
+            onState: (raw) => { const st = IDS.stateIn(raw); if (ap.onState) ap.onState(st); else if (st.version != null && st.version !== version) resolve({ refused: `the Archipelago slot was made from another version of this case (${st.version}; this page is ${version})` }); else if (st.connected || offline(st)) resolve(st); },
+            onAutoSolve: (d) => ap.onAutoSolve?.(d?.question != null ? { ...d, question: IDS.questionIn(d.question) } : d),
             onRefused: (reason) => { if (ap.onState) { state.note = `The Archipelago refused this page: ${reason}.`; render(); } else resolve({ refused: reason }); },
         });
+        ap.link = { ...link, solved: (q) => link.solved(IDS.questionOut(q)), status: (d) => link.status(IDS.statusOut(d)) };
     });
     if (first.refused) { waitNote(`The Archipelago refused this page: ${first.refused}.`); throw new Error(`bridge: ${first.refused}`); }
     ap.first = first;

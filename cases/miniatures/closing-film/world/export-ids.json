@@ -1,0 +1,20 @@
+{
+  "ids": {
+    "papers": {"tomas": "usher_desk", "joss": "flatmate_door"},
+    "facts": {"f.aziz_office": "f.night_cleaner_office", "f.reyes_door": "f.usher_door", "f.reyes_by_two": "f.usher_by_two", "f.joss_home": "f.flatmate_home", "f.joss_pitches": "f.flatmate_pitches"},
+    "observations": {"o.calder_card": "o.manager_card", "o.hart": "o.film_maker", "o.boyd": "o.cafe_manager", "o.reyes_basement": "o.usher_basement"}
+  },
+  "text": [
+    "Ask {aziz|Farida Aziz} in the office about the spare card",
+    "Ask {nolan|Greg Nolan} at the Tap Room",
+    "Ask {tan|Mei Tan} at Gridlock",
+    "Look for {reyes|Tomas Reyes} in the foyer",
+    "Ask {reyes|Tomas Reyes} at the box office where he has been today",
+    "Call on {whitaker|Joss Whitaker, Tomas's flatmate,} at 14 Weir Street",
+    "Find {whitaker|Joss Whitaker} at the Canal Road pitches, and tell him what his sister will text",
+    "Bring {calder|Ruth Calder} to the basement of 14 Weir Street",
+    "{reyes|Tomas} at the box office",
+    "Was {reyes|Tomas Reyes} at the box office between one and two this afternoon?"
+  ],
+  "allow": []
+}

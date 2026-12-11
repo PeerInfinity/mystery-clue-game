@@ -1,0 +1,10 @@
+{
+  "ids": {
+    "papers": {"marsh": "bill_sticker_lodging"}
+  },
+  "text": [
+    "Call on {marsh|Daniel Marsh} at his lodging",
+    "At {marsh|Marsh}'s lodging"
+  ],
+  "allow": []
+}

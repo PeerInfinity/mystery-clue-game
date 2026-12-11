@@ -1,16 +1,16 @@
 {
   "entities": [
-    {"id": "vane", "kind": "person", "name": "Hester Vane"},
-    {"id": "aldous", "kind": "person", "name": "Mr. Aldous"},
-    {"id": "crabb", "kind": "person", "name": "Silas Crabb"},
-    {"id": "parrow", "kind": "person", "name": "Ned Parrow"},
-    {"id": "thrale", "kind": "person", "name": "Amos Thrale"},
-    {"id": "wren", "kind": "person", "name": "Tobias Wren"},
-    {"id": "harle", "kind": "person", "name": "Job Harle"},
-    {"id": "orme", "kind": "person", "name": "Mrs. Orme"},
-    {"id": "dace", "kind": "person", "name": "Mrs. Dace"},
-    {"id": "will", "kind": "person", "name": "Will Dace"},
-    {"id": "keeper", "kind": "person", "name": "the Keeper"},
+    {"id": "vane", "kind": "person", "name": "Hester Vane", "role": "the clerk"},
+    {"id": "aldous", "kind": "person", "name": "Mr. Aldous", "role": "the manager"},
+    {"id": "crabb", "kind": "person", "name": "Silas Crabb", "role": "the engine-man"},
+    {"id": "parrow", "kind": "person", "name": "Ned Parrow", "role": "the carter"},
+    {"id": "thrale", "kind": "person", "name": "Amos Thrale", "role": "the overlooker"},
+    {"id": "wren", "kind": "person", "name": "Tobias Wren", "role": "the night porter"},
+    {"id": "harle", "kind": "person", "name": "Job Harle", "role": "the stoker"},
+    {"id": "orme", "kind": "person", "name": "Mrs. Orme", "role": "the innkeeper"},
+    {"id": "dace", "kind": "person", "name": "Mrs. Dace", "role": "the landlady"},
+    {"id": "will", "kind": "person", "name": "Will Dace", "role": "the landlady's son"},
+    {"id": "keeper", "kind": "person", "name": "the Keeper", "role": "the Keeper"},
     {"id": "carrow", "kind": "place", "name": "Carrow"},
     {"id": "mill", "kind": "place", "name": "Greywater Mill", "within": "carrow"},
     {"id": "counting_house", "kind": "place", "name": "the counting-house", "within": "mill"},
@@ -31,7 +31,7 @@
     {"id": "window", "kind": "object", "name": "the barred window"},
     {"id": "keys", "kind": "object", "name": "the second keys"},
     {"id": "letter", "kind": "object", "name": "the letter"},
-    {"id": "marlow", "kind": "person", "name": "Peg Marlow"},
+    {"id": "marlow", "kind": "person", "name": "Peg Marlow", "role": "the weaver"},
     {"id": "weaving_shed", "kind": "place", "name": "the weaving shed", "within": "mill"}
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "ids": {
+    "papers": {"ask_nadia": "ask_secretary"},
+    "facts": {"f.lowry_hours": "f.harbour_clerk_hours", "f.nadia_shop": "f.secretary_shop", "f.penrose_hours": "f.chairman_hours", "f.trask_hours": "f.foreman_hours"},
+    "observations": {"o.nadia_wary": "o.secretary_wary", "o.okoro_takes": "o.secretary_takes", "o.trask_saw": "o.foreman_saw"}
+  },
+  "text": [
+    "Ask {lowry|Bea Lowry} for a look at the key book",
+    "Ask {okoro|Nadia Okoro} what she knows about the ledger",
+    "Call on {penrose|Arthur Penrose, the chairman,} at Hill House",
+    "Ask {trask|Joe Trask} at the boatyard what has come across the water",
+    "{okoro|Nadia Okoro} has been asked about the ledger",
+    "the chairman's note to {trask|Joe Trask} is in my pocket"
+  ],
+  "allow": []
+}

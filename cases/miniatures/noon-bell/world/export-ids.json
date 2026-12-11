@@ -1,0 +1,25 @@
+{
+  "ids": {
+    "entities": {"dace_house": "landladys_house", "dace_yard": "landladys_yard"},
+    "papers": {"thrale": "overlooker_desk", "dace": "landlady_door"},
+    "facts": {"f.wren_lodge": "f.night_porter_lodge", "f.thrale_door": "f.overlooker_door", "f.thrale_by_nine": "f.overlooker_by_nine", "f.dace_home": "f.landlady_home", "f.dace_market": "f.landlady_market"},
+    "observations": {"o.aldous_keys": "o.manager_keys", "o.crabb": "o.engine_man", "o.parrow": "o.carter", "o.thrale_yard": "o.overlooker_yard"}
+  },
+  "text": [
+    "Ask {wren|Tobias Wren} at the gate lodge about the second keys",
+    "Ask {harle|Job Harle} at the engine-house",
+    "Ask {orme|Mrs. Orme} at the Wheatsheaf",
+    "Watch {dace|Mrs. Dace}'s yard door from the corner of Tanner's Row",
+    "Look for {thrale|Amos Thrale} in the weaving shed",
+    "Ask {thrale|Amos Thrale} at his desk where he has been this morning",
+    "Call on {dace|Mrs. Dace, Thrale's landlady,|the overlooker's landlady} in Tanner's Row",
+    "Find {dace|Mrs. Dace} at the market, and tell her what waits on her mat",
+    "Bring {aldous|Mr. Aldous} to {dace|Mrs. Dace}'s yard",
+    "{thrale|Thrale}'s desk",
+    "{dace|Mrs. Dace}'s door",
+    "{dace|Mrs. Dace}'s yard",
+    "{dace|Mrs. Dace}'s house",
+    "Was {thrale|Amos Thrale} in the weaving shed between eight and nine this morning?"
+  ],
+  "allow": []
+}

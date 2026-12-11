@@ -16,11 +16,45 @@ import path from 'node:path';
 import { caseLogic } from '../engine/delivery.js';
 import { parseRef } from '../engine/refs.js';
 import { clockOf, travelOf, typedVisits, visitWindows } from '../engine/present.js';
+import { makeExport } from '../engine/export-ids.js';
 
 const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
 /** A question's ways to its answer, each the papers held and the questions solved first: the logic's own where two ways rest on different questions, else each set of papers with what the question requires. */
 const waysOf = (q) => (q.ways ?? q.sets.map((set) => ({ papers: [...set], requires: q.requires ?? [] }))).map((w) => ({ papers: [...w.papers].sort(), requires: [...w.requires].sort() }));
-export function exportVisits(dir) {
+/** A case's export forms (engine/export-ids.js), from its files; null for a case with no `world/export-ids.json`. */
+export function exportForms(dir) {
+    const f = path.join(dir, 'world', 'export-ids.json');
+    if (!fs.existsSync(f)) return null;
+    return makeExport(JSON.parse(fs.readFileSync(path.join(dir, 'world', 'entities.json'), 'utf8')).entities, JSON.parse(fs.readFileSync(f, 'utf8')));
+}
+/**
+ * The export in the host's forms, for a case with export forms: every id as its export id, every string that names
+ * a person in its role form, each question's `ask`, and no person's name left anywhere (or it throws).
+ */
+function inHostForms(body, X, questions) {
+    const P = (id) => (id == null ? id : X.out('papers', id)), E = (id) => X.out('entities', id), Q = (id) => X.out('questions', id), FX = (id) => X.out('effects', id);
+    const deep = (v, f) => (Array.isArray(v) ? v.map((x) => deep(x, f)) : f(v));
+    const ways = (l) => l.map((w) => ({ ...w, papers: w.papers.map(P).sort(), requires: w.requires.map(Q).sort() }));
+    for (const v of body.visits) {
+        v.id = P(v.id); v.label = X.text(v.label, true); v.after = deep(v.after, P);
+        v.needs.read = v.needs.read.map(P); v.needs.solved = v.needs.solved.map(Q);
+        if (v.needs.caused) v.needs.caused = v.needs.caused.map(FX);
+        v.paper = { id: P(v.paper.id), title: X.text(v.paper.title, true) };
+        for (const k of ['causes', 'shuts']) if (v[k]) v[k] = v[k].map(k === 'causes' ? FX : P);
+        if (v.act) v.act = { of: E(v.act.of), at: E(v.act.at), with: v.act.with.map(E) };
+        if (v.window) v.window = { ...v.window, ...(v.window.fact != null ? { fact: X.out('facts', v.window.fact) } : {}), ...('told_in' in v.window ? { told_in: P(v.window.told_in) } : {}) };
+        if ('after_told_in' in v) v.after_told_in = P(v.after_told_in);
+    }
+    const ask = new Map(questions.map((q) => [q.id, q.ask ?? q.label ?? null]));
+    body.questions = body.questions.map((q) => ({ id: Q(q.id), ask: ask.get(q.id) == null ? null : X.text(ask.get(q.id), true), ways: ways(q.ways) }));
+    body.goal = { question: Q(body.goal.question), papers: body.goal.papers.map((s) => s.map(P).sort()), ways: ways(body.goal.ways) };
+    if (body.effects) body.effects = body.effects.map((e) => ({ id: FX(e.id), label: X.text(e.label) }));
+    if (body.entities) body.entities = body.entities.map((e) => ({ id: E(e.id), kind: e.kind, name: X.name(e) }));
+    if (body.observations) body.observations = body.observations.map((o) => ({ ...o, id: X.out('observations', o.id), q: Q(o.q), papers: o.papers.map(P).sort(), requires: o.requires.map(Q).sort() }));
+    return body;
+}
+/** `internal`: the case's own ids and strings, for a check that plays the page by them (no file is such an export). */
+export function exportVisits(dir, { internal = false } = {}) {
     const W = path.join(dir, 'world'), R = (f) => JSON.parse(fs.readFileSync(path.join(W, f), 'utf8'));
     const header = R('case.json'), questions = R('questions.json').questions;
     const files = (header.files ?? []).filter((f) => f.visit);
@@ -90,6 +124,16 @@ export function exportVisits(dir) {
             papers: [...new Set(o.from.flatMap((e) => (typeof e === 'string' ? [e] : Array.isArray(e?.any) ? e.any : e?.doubted ? [e.doubted] : [])).map(paperOf).filter(Boolean))].sort(),
             requires: o.from.filter((e) => e?.solved).map((e) => e.solved).sort(),
         }));
+    }
+    const X = internal ? null : exportForms(dir);
+    if (X) {
+        const all = R('entities.json').entities;
+        // (The entities exported keep their own names until here: a place named for a person has a marked string.)
+        if (body.entities) body.entities = body.entities.map((e) => ({ ...e, role: all.find((x) => x.id === e.id)?.role }));
+        inHostForms(body, X, questions);
+        const known = { entities: new Set(all.map((e) => e.id)), papers: new Set((header.files ?? []).map((f) => f.id)), facts: new Set(R('facts.json').facts.map((f) => f.id)), observations: new Set(R('observations.json').observations.map((o) => o.id)), questions: new Set(questions.map((q) => q.id)), effects: new Set((header.effects ?? []).map((e) => e.id)) };
+        const wrong = [...X.problems(known), ...X.unused().map((t) => `text: nothing exported reads "${t}"`), ...X.names(body)];
+        if (wrong.length) throw new Error(`${dir}: the export is not free of names, or its forms are wrong:\n  ${wrong.join('\n  ')}`);
     }
     const version = crypto.createHash('sha256').update(JSON.stringify(body)).digest('hex').slice(0, 12);
     const { story, case: c, ...rest } = body;

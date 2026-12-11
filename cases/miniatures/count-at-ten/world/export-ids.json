@@ -1,0 +1,17 @@
+{
+  "ids": {
+    "papers": {"ask_bell": "ask_lighting_operator", "ruth_no": "treasurer_no", "hattie": "stage_manager"},
+    "facts": {"f.ruth_in": "f.treasurer_in", "f.hattie_book": "f.stage_manager_book"},
+    "observations": {"o.josie_sat": "o.ticket_seller_sat", "o.bell_takes": "o.lighting_operator_takes", "o.safe_bell": "o.safe_lighting_operator", "o.warned_bell": "o.warned_lighting_operator", "o.bell_up": "o.lighting_operator_up"}
+  },
+  "text": [
+    "Ask {adeyemi|Ruth Adeyemi} to count the tin when she comes in",
+    "Ask {bell|Marcus Bell} what he knows about the tin",
+    "Ask {adeyemi|Ruth Adeyemi} to count the tin again, at eight",
+    "Bring {adeyemi|Ruth Adeyemi} to the lighting box",
+    "Ask {lund|Hattie Lund} for the spare key to the lighting box",
+    "{adeyemi|Ruth Adeyemi} has counted the tin this evening",
+    "{bell|Marcus Bell} has been asked about the tin"
+  ],
+  "allow": []
+}

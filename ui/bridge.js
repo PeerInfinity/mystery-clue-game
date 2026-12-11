@@ -15,8 +15,12 @@
 //                 `solved` every solved question; `waiting` [{question, ways: [{papers, requires}]}], what each open question still
 //                 lacks, way by way; `failed` {move, why})
 // A host with no server says `connected: false` and a `game` that begins `offline:`: the page starts on that too, and plays as if connected.
-// The page deals only in its own ids (papers, questions); the host turns them into items and locations.
+// The page deals only in ids of papers and questions; the host turns them into items and locations. A case that a
+// host keeps data of has export ids in place of ids that carry a person's name (engine/export-ids.js): the host
+// speaks those, and the page (ui/world.js) turns them into its own as they come in and back as they go out.
 // Nothing here touches the document: `win` is the page's window and `target` the host's, so a test can pass its own.
+
+import { bridgeIds } from '../engine/export-ids.js';
 
 /** The host's reasons for refusing, in the player's words. */
 const REASONS = { 'no-mystery-world': 'the game loaded there is not a mystery case', 'other-story': 'the slot is for another case', 'other-version': 'the slot was made from another version of this case' };
@@ -74,13 +78,14 @@ export function reconcile(heldBefore, solvedHere, state) {
  * A host for the checks, in the page's own window (`?bridge=stub`): it answers the handshake and the two events as
  * the real one would, with the papers placed on the questions by `brings` (question id → paper id or null) and those
  * in hand from the start. `game` names the save. `target`: the page's window, when the host is the window that frames
- * it (scripts/fixtures/bridge-host.html).
+ * it (scripts/fixtures/bridge-host.html). `ids` (engine/export-ids.js `bridgeIds`): the case's export ids, which
+ * this host then speaks as a real one does, while a check gives and reads the case's own.
  */
-export function stubHost({ win, target = win, id, story, version, game, start, brings, onMessage = null, offline = false }) {
+export function stubHost({ win, target = win, id, story, version, game, start, brings, onMessage = null, offline = false, ids = bridgeIds(null) }) {
     const solved = new Set(), given = [], statuses = [];
     let loop = 1, lock = null, record = null;
     const post = (type, data) => (typeof target === 'function' ? target() : target).postMessage(message(type, id, data), '*');
-    const state = () => post('EVENT_BUS_MESSAGE', { eventName: 'mystery:state', eventData: { story, version, game, connected: !offline, papers: [...start, ...[...solved].map(brings).filter(Boolean), ...given], solved: [...solved], loop, ...(record ? { record } : {}), ...(lock ?? {}) } });
+    const state = () => post('EVENT_BUS_MESSAGE', { eventName: 'mystery:state', eventData: ids.stateOut({ story, version, game, connected: !offline, papers: [...start, ...[...solved].map(brings).filter(Boolean), ...given], solved: [...solved], loop, ...(record ? { record } : {}), ...(lock ?? {}) }) });
     win.addEventListener('message', (e) => {
         const m = e.data;
         if (!m || m.clientId !== id) return;
@@ -89,11 +94,11 @@ export function stubHost({ win, target = win, id, story, version, game, start, b
         if (m.type !== 'PUBLISH_EVENT_BUS') return;
         const { eventName, eventData } = m.data;
         if (eventData.story !== story || eventData.version != null && eventData.version !== version) return post('EVENT_BUS_MESSAGE', { eventName: 'mystery:refused', eventData: { story: eventData.story, reason: 'another story or version' } });
-        if (eventName === 'mystery:autoSolveStatus') { statuses.push(eventData); return; }   // heard, and not answered
-        if (eventName === 'mystery:questionSolved') solved.add(eventData.questionId);
+        if (eventName === 'mystery:autoSolveStatus') { statuses.push(ids.statusIn(eventData)); return; }   // heard, and not answered
+        if (eventName === 'mystery:questionSolved') solved.add(ids.questionIn(eventData.questionId));
         state();
     });
     // For a case with visits, whose day is played in the host: a paper found there, and the loop it is in.
     // `autoSolve`: the host's request for the careful reader, and what the page has said of it since (`statuses`).
-    return { autoSolve: (opts = {}) => post('EVENT_BUS_MESSAGE', { eventName: 'mystery:autoSolve', eventData: { story, ...opts } }), statuses: () => [...statuses], solved: () => [...solved], give: (paper) => { if (!given.includes(paper)) given.push(paper); state(); }, loop: (n) => { loop = n; state(); }, record: (list) => { record = list; state(); }, lock: (kind, inOffice) => { lock = kind ? { lock: kind, inOffice } : null; state(); } };
+    return { autoSolve: (opts = {}) => post('EVENT_BUS_MESSAGE', { eventName: 'mystery:autoSolve', eventData: { story, ...opts, ...(opts.question != null ? { question: ids.questionOut(opts.question) } : {}) } }), statuses: () => [...statuses], solved: () => [...solved], give: (paper) => { if (!given.includes(paper)) given.push(paper); state(); }, loop: (n) => { loop = n; state(); }, record: (list) => { record = list; state(); }, lock: (kind, inOffice) => { lock = kind ? { lock: kind, inOffice } : null; state(); } };
 }

@@ -1,11 +1,11 @@
 {
   "entities": [
-    {"id": "arliss", "kind": "person", "name": "Ned Arliss"},
-    {"id": "dunmore", "kind": "person", "name": "Captain Dunmore"},
-    {"id": "trew", "kind": "person", "name": "Amos Trew"},
-    {"id": "finch", "kind": "person", "name": "Silas Finch"},
-    {"id": "pask", "kind": "person", "name": "Mrs. Pask"},
-    {"id": "tolley", "kind": "person", "name": "Jem Tolley"},
+    {"id": "arliss", "kind": "person", "name": "Ned Arliss", "role": "the harbour-master's clerk"},
+    {"id": "dunmore", "kind": "person", "name": "Captain Dunmore", "role": "the harbour-master"},
+    {"id": "trew", "kind": "person", "name": "Amos Trew", "role": "the pilot"},
+    {"id": "finch", "kind": "person", "name": "Silas Finch", "role": "the chandler"},
+    {"id": "pask", "kind": "person", "name": "Mrs. Pask", "role": "the innkeeper of the Ship"},
+    {"id": "tolley", "kind": "person", "name": "Jem Tolley", "role": "the night watchman"},
     {"id": "saltby", "kind": "place", "name": "Saltby"},
     {"id": "quay", "kind": "place", "name": "the quay", "within": "saltby"},
     {"id": "office", "kind": "place", "name": "the harbour office", "within": "quay"},

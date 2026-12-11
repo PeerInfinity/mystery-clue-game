@@ -7,6 +7,7 @@
 // ("Question 07"): they are visible to the whole multiworld, and a question's wording can give things away; the real
 // ids are in the slot data (`world[1].slot_data.mystery`). Papers are named by their titles, which name only a source.
 import { caseRules } from './case-rules.mjs';
+import { exportForms } from './export-visits.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -152,6 +153,29 @@ export function exportRules(s, version = null, logic = null) {
     };
 }
 
+/**
+ * The rules in the host's forms, for a case with export forms: each paper's title (an item's name, wherever the rules
+ * name it) in its role form, the slot data's ids as export ids, and no person's name left anywhere (or it throws).
+ */
+function inHostForms(doc, X, s, dir) {
+    const title = new Map(s.papers.map((p) => [p.title, X.text(p.title, true)]));
+    if (new Set(title.values()).size !== title.size) throw new Error(`${dir}: two papers share a title in the export`);
+    const T = (t) => title.get(t) ?? t;
+    const rule = (r) => (!r || typeof r !== 'object' ? r : Array.isArray(r) ? r.map(rule) : { ...r, ...(r.args ? { args: { ...r.args, ...(r.args.item_name ? { item_name: T(r.args.item_name) } : {}), ...(r.args.item_names ? { item_names: r.args.item_names.map(T) } : {}) } } : {}), ...(r.children ? { children: r.children.map(rule) } : {}) });
+    const keys = (o, f = (x) => x) => Object.fromEntries(Object.entries(o).map(([k, x]) => [T(k), f(x)]));
+    for (const region of Object.values(doc.regions[1])) for (const l of region.locations) l.access_rule = rule(l.access_rule);
+    doc.items[1] = keys(doc.items[1], (i) => ({ ...i, name: T(i.name) }));
+    doc.itempool_counts[1] = keys(doc.itempool_counts[1]);
+    doc.starting_items[1] = doc.starting_items[1].map(T);
+    const m = doc.world[1].slot_data.mystery;
+    m.goal = X.out('questions', m.goal);
+    m.locations = Object.fromEntries(Object.entries(m.locations).map(([name, q]) => [name, X.out('questions', q)]));
+    m.items = Object.fromEntries(Object.entries(m.items).map(([t, id]) => [T(t), X.out('papers', id)]));
+    const known = { papers: new Set(s.papers.map((p) => p.id)), questions: new Set(s.questions.map((q) => q.id)) };
+    const wrong = [...X.problems(known), ...X.unused().map((t) => `text: nothing exported reads "${t}"`), ...X.names(doc)];
+    if (wrong.length) throw new Error(`${dir}: the export is not free of names, or its forms are wrong:\n  ${wrong.join('\n  ')}`);
+}
+
 // The structure and its version: a hash of the file, so that the page can refuse a slot made from another version.
 export function readStructure(file) {
     const text = fs.readFileSync(file, 'utf8');
@@ -163,13 +187,16 @@ export function readStructure(file) {
  * change there changes what a question needs with neither file touched (2026-11-24). The page reads the version
  * from rules.json (ui/world.js), and a test keeps that file the export of the case.
  */
-export function exportCase(dir) {
+export function exportCase(dir, { internal = false } = {}) {
     const [s, v] = readStructure(`${dir}/structure.json`);
     const imp = `${dir}/world/implications.json`;
-    const version = fs.existsSync(imp) ? crypto.createHash('sha256').update(v + fs.readFileSync(imp, 'utf8')).digest('hex').slice(0, 12) : v;
+    // A case with export forms (engine/export-ids.js): they are part of the version, since a host is built on its ids.
+    const X = internal ? null : exportForms(dir), forms = X ? fs.readFileSync(`${dir}/world/export-ids.json`, 'utf8') : '';
+    const version = fs.existsSync(imp) || forms ? crypto.createHash('sha256').update(v + (fs.existsSync(imp) ? fs.readFileSync(imp, 'utf8') : '') + forms).digest('hex').slice(0, 12) : v;
     const logic = worldLogic(dir), draft = exportRules(s, version, logic);
     const doc = logic ? exportRules(s, crypto.createHash('sha256').update(version + JSON.stringify(draft.regions ?? draft)).digest('hex').slice(0, 12), logic) : draft;
     // `case`: the case's directory as the page's `?case=` wants it, for the web client that frames the page. Not part of the version.
+    if (X) inHostForms(doc, X, s, dir);
     doc.world[1].slot_data.mystery.case = path.relative(path.join(path.dirname(new URL(import.meta.url).pathname), '..'), path.resolve(dir)).split(path.sep).join('/');
     return doc;
 }
