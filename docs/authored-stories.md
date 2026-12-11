@@ -3912,6 +3912,40 @@ script that found each fact's paragraph from its quote; the data files are the s
     - *Not in an export, and so unchanged:* a place nobody visits ("Tomas's room"), and The Custom House Fire's
       question texts, which are on the page only.
 
+208. **Moving between regions is an act of its own (2026-12-11; the user's rulings, given in Archipelago-CC for
+    its Action Nodes host and for this game).** Until now the way to a visit in another region was charged with
+    the visit (finding 204). The user: "Game switches to exit nodes too"; and of the shape, "The cost and the
+    label for the moves belong with each exit into the region. Different regions should be able to have different
+    travel costs to each other region, and different labels for what the movement action for that transition
+    is", with "List each direction" and, for a pair not listed, "No direct way".
+    - *The shape:* `travel: {start, regions, exits: [{from, to, cost, label?}]}`, one exit for each direction, no
+      default cost (`docs/case-format.md`, "Regions"). A per-region label was agreed between the two sessions
+      first and withdrawn on the user's word within the hour: a label belongs to the exit.
+    - *The rules:* a move begins at once, takes its exit's cost, waits for nothing and ends within the loop; a
+      move to where one is, or with no exit, is refused. A visit is made only where one is; elsewhere it is
+      refused with the cheapest path, and nothing is spent. The record of a loop has `{move, at}` beside
+      `{visit, at}`.
+    - *One cheapest path, for both sides:* the least cost, then the fewest moves, then the exits in the case's
+      order. The Last Tide has a tie (the upper town to the boatyard: 3 direct, 3 by the quay) and the direct
+      way wins it.
+    - *The search and the replay are two things.* `loops` moves only by the cheapest path to a visit it then
+      makes: a move with nothing after it, or a dearer way, gains nothing a wait would not, so no set of papers
+      is lost, and the search is no larger than it was. That holds while a move has no effect but time and
+      place; a case that gives a move an effect or a window must revisit it. `replay` plays any record.
+    - *On the page:* the box has a button for each exit out of where one is; a visit elsewhere can still be
+      pressed, and the page offers the way with what it takes, to accept or not (the same convenience the user
+      ruled for the host). The true path is unchanged: its visits accept the offer. A save from before lists
+      visits only and is read with the moves put in.
+    - *Measured on The Last Tide:* the key book at noon, alone, ends half an hour in; "go to the upper town, go
+      back to the quay, then the key book" replays as moves at units 0 and 1 and the visit at 2, ending an hour
+      later, on the quay. With the direct exit from the upper town to the boatyard taken out, the boatyard is
+      two moves (by the quay, 1 and 2), and a visit there is refused with that path.
+    - *What moved:* only The Last Tide, `78877937a7af` → `a3c54de0eb2a`. Its fewest loops (2) and its last loop
+      (three visits, one order of two) are as they were.
+    - *Checked:* tests of the rules, the path's ties, the replay and the measured cases;
+      `scripts/loop-regions-check.mjs` plays the buttons, the offer (asked, refused, accepted) and a move there
+      and back through the page, and reads the record.
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,

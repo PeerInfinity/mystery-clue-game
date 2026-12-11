@@ -86,7 +86,7 @@ export function exportVisits(dir, { internal = false } = {}) {
     // regions, and each visit's.
     if (header.travel) {
         const tr = travelOf(header, R('entities.json').entities);
-        body.travel = { start: header.travel.start, cost: header.travel.cost ?? 1, between: header.travel.between ?? [], regions: tr.regions };
+        body.travel = { start: header.travel.start, exits: tr.exits.map((e) => ({ from: e.from, to: e.to, cost: e.cost, ...(e.label ? { label: e.label } : {}) })), regions: tr.regions };
         for (const v of body.visits) v.region = tr.regionOf(v.id);
     }
     // The present, typed (engine/present.js; finding 177), for a case that has it (so that the export, and the version,

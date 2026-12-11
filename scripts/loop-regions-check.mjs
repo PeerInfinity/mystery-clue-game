@@ -47,23 +47,44 @@ check(!yard.off && /2 half hours to get to the boatyard/.test(yard.note), `the b
 // The key book: half an hour, and no way spent. Then the chandlery: the way, then the visit.
 await click('[data-visit="keybook"]'); await sleep(300);
 check(/11 half hours left/.test(await left()) && /the quay/.test(await here()), `a visit in the same region spends only itself: ${J(await left())}`);
+// A visit in another region is offered with the way to it: nothing is spent until it is accepted.
+const offerText = () => ev(`document.querySelector('#story [data-offer]')?.innerText ?? ''`);
+check(/Go to the upper town/.test(await here()) && /Go to the boatyard/.test(await here()), `the box offers each way out of where one is: ${J(await here())}`);
 await click('[data-visit="ask_nadia"]'); await sleep(300);
-check(/9 half hours left/.test(await left()), `a visit in another region spends the way first: ${J(await left())}`);
+check(/That is in the upper town, 1 half hour away\./.test(await offerText()), `the way is offered: ${J(await offerText())}`);
+check(/11 half hours left/.test(await left()) && /You are at the quay/.test(await here()), `and nothing is spent by asking: ${J(await left())}`);
+await click('[data-offer-no]'); await sleep(200);
+check(!(await offerText()), 'refused, the offer is gone');
+await click('[data-visit="ask_nadia"]'); await sleep(200);
+await click('[data-go-visit="ask_nadia"]'); await sleep(300);
+check(/9 half hours left/.test(await left()), `accepted, the way is spent first and then the visit: ${J(await left())}`);
+check(J((await ev('window.__loops.record()')).at(-1).actions) === J([{ visit: 'keybook', at: 0 }, { move: 'town', at: 1 }, { visit: 'ask_nadia', at: 2 }]), `the record has the move as an act of its own: ${J((await ev('window.__loops.record()')).at(-1).actions)}`);
 check(/You are at the upper town/.test(await here()), `and one is there now: ${J(await here())}`);
 // From the upper town the boatyard is an hour and a half, and the quay half an hour.
 const y2 = (await rows()).find((r) => /Joe Trask/.test(r.label)) ?? {}, w2 = (await rows()).find((r) => /net loft/.test(r.label)) ?? {};
 check(/3 half hours to get to the boatyard/.test(y2.note), `from the upper town the boatyard is an hour and a half: ${J(y2)}`);
 check(/1 half hour to get to the quay/.test(w2.note), `and the quay half an hour: ${J(w2)}`);
 // Over the water and waiting for five: then there is no time to be anywhere else, and no way back up the hill.
-await click(`[data-visit="${y2.id}"]`); await sleep(300);
+await click(`[data-visit="${y2.id}"]`); await sleep(200);
+await click(`[data-go-visit="${y2.id}"]`); await sleep(300);
 check(/You are at the boatyard/.test(await here()), `one is at the boatyard: ${J(await here())}`);
 check(/1 half hour left/.test(await left()), `the way and the wait are spent: ${J(await left())}`);
 check((await rows()).every((r) => r.off), `nothing more can be reached this loop: ${J((await rows()).filter((r) => !r.off))}`);
 // A new loop begins on the quay again.
 await click('[data-day-end]'); await sleep(300);
 check(/You are at the quay/.test(await here()) && /12 half hours left/.test(await left()), `a new loop begins at the start: ${J(await here())}`);
+// A move alone: to the upper town and back, with no visit. Each takes its time; the record keeps both.
+await click('[data-move="town"]'); await sleep(300);
+check(/You are at the upper town/.test(await here()) && /11 half hours left/.test(await left()), `a move alone takes its time: ${J(await here())} ${J(await left())}`);
+check(!/Go to the upper town/.test(await here()) && /Go to the quay/.test(await here()), `no way is offered to where one is: ${J(await here())}`);
+await click('[data-move="quay"]'); await sleep(300);
+check(/You are at the quay/.test(await here()) && /10 half hours left/.test(await left()), `and so does the way back: ${J(await left())}`);
+k = await row('keybook');
+check(!k.off && !/to get to/.test(k.note), `back on the quay the key book names no way: ${J(k)}`);
+await click('[data-visit="keybook"]'); await sleep(300);
+check(J((await ev('window.__loops.record()')).at(-1).actions) === J([{ move: 'town', at: 0 }, { move: 'quay', at: 1 }, { visit: 'keybook', at: 2 }]), `the record: there, back, and then the visit an hour later: ${J((await ev('window.__loops.record()')).at(-1).actions)}`);
 if (errors.length) { failures++; console.log(`FAIL page errors: ${errors.join(' | ')}`); }
 await ev(`localStorage.removeItem(${J(STORE)}); 1`);
 ws.close();
-console.log(failures ? `${failures} failure(s)` : 'regions: the box says where one is, the way is spent first, and a new loop begins at the start');
+console.log(failures ? `${failures} failure(s)` : 'regions: the box says where one is and offers each way out, a visit elsewhere is offered with its way, a move is an act of its own in the record, and a new loop begins at the start');
 process.exit(failures ? 1 : 0);

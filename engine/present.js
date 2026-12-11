@@ -4,6 +4,8 @@
 // runs from `clock[u]` to `clock[u + 1]`). From the two come timeline entries: where the one who goes was ("walk"),
 // and where the people met were, as that one saw them ("met"). They are worked out for every unit a visit could start
 // at; which of them hold is the page's to say, from the record of each loop (`loopActions`).
+import { pathBetween } from './loop.js';
+
 const list = (x) => (x == null ? [] : Array.isArray(x) ? x : [x]);
 
 export const WALK_ACCOUNT = 'acct.present';
@@ -55,21 +57,34 @@ export function presentEntries(header, caseFacts = []) {
 }
 
 /**
- * A loop's visits with the unit each began at: `[{visit, at}]`, from the visits in the order made, what each takes
- * and the unit each can begin from (`fromOf`; going early waits). Each begins when the one before it ends, or when
- * its window opens.
+ * The record of one loop: `[{visit, at} | {move, at}]`, from what was done in it in order (`made`: a visit's id, or
+ * `{move: <region>}`), what each visit costs (`costOf`) and the unit each can begin from (`fromOf`; going early
+ * waits). Each act begins when the one before it ends, a visit not before its window opens. With regions
+ * (`travel`: `travelOf`) a move takes its exit's cost; and a visit in another region than the one the loop stands
+ * in, with no moves written before it (a loop played before moves were acts; a list of visits alone), has the moves
+ * of the cheapest path there put before it.
  */
-export function loopActions(made, costOf, fromOf = () => 0, moveOf = () => 0) {
-    let u = 0, last = null;
-    return list(made).map((id) => { const a = { visit: id, at: Math.max(u + moveOf(last, id), fromOf(id)) }; u = a.at + costOf(id); last = id; return a; });
+export function loopActions(made, costOf, fromOf = () => 0, travel = null) {
+    let u = 0, here = travel?.start ?? null;
+    const out = [];
+    for (const x of list(made)) {
+        if (x && typeof x === 'object') { out.push({ move: x.move, at: u }); u += travel?.exit(here, x.move)?.cost ?? 0; here = x.move; continue; }
+        const r = travel?.regionOf(x) ?? null;
+        if (travel && r != null && r !== here) { for (const m of travel.path(here, r)?.moves ?? []) { out.push({ move: m.to, at: u }); u += m.cost; } here = r; }
+        const a = { visit: x, at: Math.max(u, fromOf(x)) };
+        u = a.at + costOf(x);
+        out.push(a);
+    }
+    return out;
 }
 
 /**
- * Regions (finding 204): `header.travel: {start: <region>, cost: <units>, regions: [{id, label, places: [place]}],
- * between?: [{a, b, cost}]}`. A visit is in the region of its place (`act.at`, or a place that one lies within),
- * or the one it names (`visit.region`). Going to a visit in another region takes `cost` units first (a pair's own
- * cost where `between` gives one); within a region moving is free. A loop begins in `start`. Null for a case without.
- * `{start, regions, regionOf(visitId), cost(a, b), move(lastVisitId | null, visitId)}`.
+ * Regions (findings 204 and 208): `header.travel: {start: <region>, regions: [{id, label, places: [place]}],
+ * exits: [{from, to, cost, label?}]}`. A visit is in the region of its place (`act.at`, or a place that one lies
+ * within), or the one it names (`visit.region`). A loop begins in `start`. Moving is an act of its own: an exit,
+ * one for each direction, with its own cost and, where the case gives one, its own label ("Go to <the region's
+ * label>" without); a pair with no exit has no direct way. Null for a case without.
+ * `{start, regions, exits, regionOf(visitId), exit(a, b), exitsFrom(a), path(a, b), goLabel(exit)}`.
  */
 export function travelOf(header, entities = []) {
     const t = header?.travel;
@@ -77,10 +92,21 @@ export function travelOf(header, entities = []) {
     const within = new Map(list(entities).map((e) => [e.id, e.within])), regionOfPlace = new Map(list(t.regions).flatMap((r) => list(r.places).map((p) => [p, r.id])));
     const ofPlace = (p) => { for (let x = p, n = 0; x != null && n < 20; x = within.get(x), n++) if (regionOfPlace.has(x)) return regionOfPlace.get(x); return null; };
     const byVisit = new Map((header.files ?? []).filter((f) => f.visit).map((f) => [f.id, f.visit.region ?? ofPlace(f.visit.act?.at)]));
-    const pair = new Map(list(t.between).flatMap((b) => [[`${b.a}>${b.b}`, b.cost], [`${b.b}>${b.a}`, b.cost]]));
-    const cost = (a, b) => (a == null || b == null || a === b ? 0 : pair.get(`${a}>${b}`) ?? t.cost ?? 1);
+    const exits = list(t.exits), labelOf = new Map(list(t.regions).map((r) => [r.id, r.label]));
     const regionOf = (id) => byVisit.get(id) ?? null;
-    return { start: t.start, regions: list(t.regions).map((r) => ({ id: r.id, label: r.label })), regionOf, cost, move: (last, id) => cost(last == null ? t.start : regionOf(last), regionOf(id)) };
+    return {
+        start: t.start, regions: list(t.regions).map((r) => ({ id: r.id, label: r.label })), exits, regionOf,
+        exit: (a, b) => exits.find((e) => e.from === a && e.to === b) ?? null,
+        exitsFrom: (a) => exits.filter((e) => e.from === a),
+        path: (a, b) => pathBetween({ exits }, a, b),
+        goLabel: (e) => e.label ?? `Go to ${labelOf.get(e.to) ?? e.to}`,
+    };
+}
+
+/** Warnings on a case's regions (for the validator; they fail nothing): a region no exit leaves. */
+export function travelWarnings(header) {
+    const t = header?.travel;
+    return t ? list(t.regions).filter((r) => !list(t.exits).some((e) => e.from === r.id)).map((r) => `travel: no exit leaves ${r.id} (once there, one stays for the rest of the loop)`) : [];
 }
 
 /**
@@ -106,8 +132,15 @@ export function presentErrors(header, entityById, timeById, lt, facts = []) {
         const t = header.travel, ids = new Set(list(t.regions).map((r) => r.id)), tr = travelOf(header, [...entityById.values()]);
         if (!ids.has(t.start)) out.push(`travel.start: ${t.start} is no region`);
         for (const r of list(t.regions)) { if (!r.id || !r.label) out.push(`travel.regions: each has an id and a label (${JSON.stringify(r)})`); for (const p of list(r.places)) if (!entityById.has(p)) out.push(`travel.regions: ${r.id}: no entity ${p}`); }
-        for (const b of list(t.between)) if (!ids.has(b.a) || !ids.has(b.b) || !Number.isInteger(b.cost) || b.cost < 0) out.push(`travel.between: ${JSON.stringify(b)}`);
-        if (t.cost != null && (!Number.isInteger(t.cost) || t.cost < 0)) out.push(`travel.cost: ${t.cost}`);
+        if (t.between != null || t.cost != null) out.push('travel: `between` and `cost` are no more: list `exits`, one for each direction ({from, to, cost, label?})');
+        const seenExit = new Set();
+        for (const e of list(t.exits)) {
+            const k = `${e.from}>${e.to}`;
+            if (!ids.has(e.from) || !ids.has(e.to) || e.from === e.to || !Number.isInteger(e.cost) || e.cost < 1 || (e.label != null && (typeof e.label !== 'string' || !e.label))) out.push(`travel.exits: ${JSON.stringify(e)} (two regions, not one; a cost of 1 or more; a label, if any, of words)`);
+            if (seenExit.has(k)) out.push(`travel.exits: ${k} is listed twice`);
+            seenExit.add(k);
+        }
+        for (const f of (header.files ?? []).filter((x) => x.visit)) { const r = tr.regionOf(f.id); if (ids.has(r) && ids.has(t.start) && !tr.path(t.start, r)) out.push(`visit ${f.id}: no way to its region (${r}) from the start (${t.start})`); }
         for (const f of (header.files ?? []).filter((x) => x.visit)) if (!ids.has(tr.regionOf(f.id))) out.push(`visit ${f.id}: it is in no region (its place, or \`visit.region\`)`);
     }
     // Effects (finding 201): `header.effects: [{id, label}]`; a visit `causes` some, `needs.caused` some, `shuts` visits.

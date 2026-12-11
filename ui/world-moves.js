@@ -231,7 +231,8 @@ export function makeMover({ store, fast = false, factor = () => 0, gate = async 
                 if (!(await press(sel)) || !made(m, saved())) throw new Failed('the page did not take it');
                 break;
             case 'visit': case 'day':
-                if (!(await press(sel)) || !made(m, saved())) throw new Failed(m.do === 'visit' ? 'the visit is not open' : 'the day did not end');
+                // (A visit in another region is offered with the way to it first: the offer is accepted.)
+                if (!(await press(sel)) || (!made(m, saved()) && !(m.do === 'visit' && (await press(`#story [data-go-visit="${esc(m.file)}"]`)) && made(m, saved())))) throw new Failed(m.do === 'visit' ? 'the visit is not open' : 'the day did not end');
                 break;
             default: throw new Failed(`unknown move ${m.do}`);
         }

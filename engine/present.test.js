@@ -82,12 +82,15 @@ test('a window: when a visit can begin, from its own times or from a fact\'s', (
 
 test('regions: a visit is in the region of its place, or of a place that one lies within, or the one it names', async () => {
     const { travelOf, loopActions } = await import('./present.js');
-    const header = { travel: { start: 'town', cost: 2, regions: [{ id: 'town', label: 'the town', places: ['town'] }, { id: 'mill', label: 'the mill', places: ['mill'] }], between: [] },
+    const header = { travel: { start: 'town', regions: [{ id: 'town', label: 'the town', places: ['town'] }, { id: 'mill', label: 'the mill', places: ['mill'] }], exits: [{ from: 'town', to: 'mill', cost: 2 }, { from: 'mill', to: 'town', cost: 3, label: 'Walk back down' }] },
         files: [{ id: 'a', visit: { act: { at: 'inn' } } }, { id: 'b', visit: { act: { at: 'loft' } } }, { id: 'c', visit: { region: 'mill' } }, { id: 'd' }] };
     const entities = [{ id: 'town' }, { id: 'inn', within: 'town' }, { id: 'mill' }, { id: 'loft', within: 'mill' }];
     const t = travelOf(header, entities);
     assert.deepEqual(['a', 'b', 'c'].map(t.regionOf), ['town', 'mill', 'mill']);
-    assert.deepEqual([t.move(null, 'a'), t.move(null, 'b'), t.move('b', 'c'), t.move('c', 'a')], [0, 2, 0, 2]);
+    assert.deepEqual([t.path('town', 'town').cost, t.path('town', 'mill').cost, t.path('mill', 'town').cost], [0, 2, 3], 'each direction has its own cost');
+    assert.deepEqual([t.goLabel(t.exit('town', 'mill')), t.goLabel(t.exit('mill', 'town'))], ['Go to the mill', 'Walk back down'], 'and its own label, where the case gives one');
     assert.equal(travelOf({ files: [] }), null);
-    assert.deepEqual(loopActions(['a', 'b', 'c'], () => 1, () => 0, t.move), [{ visit: 'a', at: 0 }, { visit: 'b', at: 3 }, { visit: 'c', at: 4 }]);
+    // A list of visits alone has the moves of the cheapest path put in; moves written are taken as they are.
+    assert.deepEqual(loopActions(['a', 'b', 'c'], () => 1, () => 0, t), [{ visit: 'a', at: 0 }, { move: 'mill', at: 1 }, { visit: 'b', at: 3 }, { visit: 'c', at: 4 }]);
+    assert.deepEqual(loopActions([{ move: 'mill' }, { move: 'town' }, 'a'], () => 1, () => 0, t), [{ move: 'mill', at: 0 }, { move: 'town', at: 2 }, { visit: 'a', at: 5 }]);
 });

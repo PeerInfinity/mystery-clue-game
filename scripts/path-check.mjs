@@ -311,7 +311,7 @@ async function play(m) {
                 // A typed present: the host also says when each visit was made, as the page would have it played alone.
                 if (TYPED) {
                     if (m.do === 'day') hostLog.push([]); else hostLog.at(-1).push(m.file);
-                    await ev(`window.__stub.record(${J(hostLog.map((ids, i) => ({ loop: i + 1, actions: loopActions(ids, (id) => header.files.find((f) => f.id === id).visit.cost ?? 1, (id) => WIN.get(id).from, TRAVEL ? TRAVEL.move : undefined) })))})`);
+                    await ev(`window.__stub.record(${J(hostLog.map((ids, i) => ({ loop: i + 1, actions: loopActions(ids, (id) => header.files.find((f) => f.id === id).visit.cost ?? 1, (id) => WIN.get(id).from, TRAVEL) })))})`);
                 }
                 await sleep(150);
                 // (A visit made again in a later loop: its paper is held already, and the host does not yet say when a
@@ -324,6 +324,8 @@ async function play(m) {
             const sel = controlOf(m);
             if (!(await exists(sel))) return fail(m, 'not offered');
             await click(sel);
+            // (A visit in another region is offered with the way to it first: the offer is accepted.)
+            if (m.do === 'visit' && !made(m, await save()) && (await exists(`#story [data-go-visit="${m.file}"]`))) await click(`#story [data-go-visit="${m.file}"]`);
             if (!made(m, await save())) return fail(m, `not taken: ${await ev(`document.querySelector('.rm-note')?.innerText ?? ''`)}`);
             break;
         }
@@ -469,10 +471,10 @@ if (BRIDGE && !EARNED && !failures && STOP >= 1e9) {
     else console.log(`  the bridge: the host has ${got.join(', ')} checked`);
     if (TYPED) {
         // The record the host sent is the page's, and where the narrator went in the last loop is on the timeline.
-        const sent = hostLog.map((ids, i) => ({ loop: i + 1, actions: loopActions(ids, (id) => header.files.find((f) => f.id === id).visit.cost ?? 1, (id) => WIN.get(id).from, TRAVEL ? TRAVEL.move : undefined) }));
+        const sent = hostLog.map((ids, i) => ({ loop: i + 1, actions: loopActions(ids, (id) => header.files.find((f) => f.id === id).visit.cost ?? 1, (id) => WIN.get(id).from, TRAVEL) }));
         const has = await ev('JSON.stringify(window.__loops.record())'), walks = await ev(`document.querySelectorAll('#timeline [data-present="walk"]').length`);
         if (has !== J(sent)) { failures++; console.log(`FAIL the bridge: the page's record of the loops is not the host's: ${has}`); }
-        else if (walks !== sent.at(-1).actions.length) { failures++; console.log(`FAIL the bridge: ${walks} of the last loop's ${sent.at(-1).actions.length} visits are on the timeline`); }
+        else if (walks !== sent.at(-1).actions.filter((a) => a.visit != null).length) { failures++; console.log(`FAIL the bridge: ${walks} of the last loop's ${sent.at(-1).actions.filter((a) => a.visit != null).length} visits are on the timeline`); }
         else console.log(`  the bridge: the host's record of ${sent.length} loops is the page's, and the last loop's ${walks} visits are on the timeline`);
         // The tabs are the page's own: a loop is one only where some visit is first made in it (and the present one), though the host's record holds every loop.
         const firsts = new Map(); for (const r of sent) for (const a of r.actions) if (!firsts.has(a.visit)) firsts.set(a.visit, r.loop);

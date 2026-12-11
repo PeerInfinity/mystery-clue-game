@@ -546,6 +546,7 @@ const mode = deliveryMode(caseData);
 // visit says it is (a place, people; nobody found at two places).
 {
     const { presentErrors } = await import('../engine/present.js'), { timeOrder } = await import('../engine/world.js');
+    if (!quiet) for (const w of (await import('../engine/present.js')).travelWarnings(caseData)) console.log(`note: ${w}`);
     for (const m of presentErrors(caseData, new Map(allEntities.map((e) => [e.id, e])), new Map(times.map((t) => [t.id, t])), timeOrder(times).lt, read('world/facts.json').facts)) err('case.json', m);
 }
 // The prologue (docs/case-format.md, "The prologue"): a text of engine/prologues/, a title and then paragraphs.

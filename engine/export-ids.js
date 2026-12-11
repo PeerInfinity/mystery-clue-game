@@ -100,7 +100,7 @@ export function bridgeIds(X) {
     const id = (v) => v;
     if (!X) return { stateIn: id, questionOut: id, questionIn: id, statusOut: id, stateOut: id, statusIn: id, recordOut: id };
     const list = (ns, dir, l) => (Array.isArray(l) ? l.map((x) => X[dir](ns, x)) : l);
-    const record = (dir, r) => (Array.isArray(r) ? r.map((l) => ({ ...l, actions: (l.actions ?? []).map((a) => ({ ...a, visit: X[dir]('papers', a.visit) })) })) : r);
+    const record = (dir, r) => (Array.isArray(r) ? r.map((l) => ({ ...l, actions: (l.actions ?? []).map((a) => (a.visit == null ? a : { ...a, visit: X[dir]('papers', a.visit) })) })) : r);
     const state = (dir) => (st) => ({ ...st, ...(st.papers ? { papers: list('papers', dir, st.papers) } : {}), ...(st.solved ? { solved: list('questions', dir, st.solved) } : {}), ...(st.record ? { record: record(dir, st.record) } : {}) });
     const status = (dir) => (d) => ({ ...d, ...(d.question != null ? { question: X[dir]('questions', d.question) } : {}), ...(d.solved ? { solved: list('questions', dir, d.solved) } : {}),
         ...(d.waiting ? { waiting: d.waiting.map((w) => ({ ...w, question: X[dir]('questions', w.question), ways: (w.ways ?? []).map((y) => ({ ...y, papers: list('papers', dir, y.papers), requires: list('questions', dir, y.requires) })) })) } : {}) });

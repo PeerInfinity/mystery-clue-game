@@ -1,5 +1,5 @@
 {
-  "story": "last-tide", "case": "cases/miniatures/last-tide", "version": "78877937a7af",
+  "story": "last-tide", "case": "cases/miniatures/last-tide", "version": "a3c54de0eb2a",
   "unit": "half hour", "day": 12,
   "visits": [
     {"id":"keybook","label":"Ask the harbour clerk for a look at the key book","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"keybook","title":"The harbour office"},"causes":["page"],"region":"quay","act":{"of":"bookkeeper","at":"harbour_office","with":["harbour_clerk"]},"window":{"from":0,"to":3,"fact":"f.harbour_clerk_hours","told_in":null}},
@@ -19,7 +19,7 @@
   ],
   "goal": {"question":"q.where","papers":[["found"]],"ways":[{"papers":["found"],"requires":["q.who"]}]},
   "effects": [{"id":"page","label":"a copy of today's page of the key book is in my pocket"},{"id":"warned","label":"the secretary has been asked about the ledger"},{"id":"note","label":"the chairman's note to the foreman is in my pocket"}],
-  "travel": {"start":"quay","cost":1,"between":[{"a":"quay","b":"yard","cost":2},{"a":"town","b":"yard","cost":3}],"regions":[{"id":"quay","label":"the quay"},{"id":"town","label":"the upper town"},{"id":"yard","label":"the boatyard"}]},
+  "travel": {"start":"quay","exits":[{"from":"quay","to":"town","cost":1},{"from":"town","to":"quay","cost":1},{"from":"quay","to":"yard","cost":2},{"from":"yard","to":"quay","cost":2},{"from":"town","to":"yard","cost":3},{"from":"yard","to":"town","cost":3}],"regions":[{"id":"quay","label":"the quay"},{"id":"town","label":"the upper town"},{"id":"yard","label":"the boatyard"}]},
   "span": "loop", "box": "learnt",
   "clock": [{"id":"t.noon","label":"Thursday, noon"},{"id":"t.half_twelve","label":"Thursday, half past twelve"},{"id":"t.one","label":"Thursday, one o'clock"},{"id":"t.half_one","label":"Thursday, half past one"},{"id":"t.two","label":"Thursday, two o'clock"},{"id":"t.half_two","label":"Thursday, half past two"},{"id":"t.three","label":"Thursday, three o'clock"},{"id":"t.half_three","label":"Thursday, half past three"},{"id":"t.four","label":"Thursday, four o'clock"},{"id":"t.half_four","label":"Thursday, half past four"},{"id":"t.five","label":"Thursday, five o'clock"},{"id":"t.half_five","label":"Thursday, half past five"},{"id":"t.six","label":"Thursday, six o'clock"}],
   "entities": [

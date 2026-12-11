@@ -5,7 +5,7 @@
 // `{type, clientId, iframeId, windowId, timestamp, data}`. Over it go six events of the host's event bus:
 //   page → host   mystery:requestState   {story, version}
 //   page → host   mystery:questionSolved {story, questionId}
-//   host → page   mystery:state          {story, version, game, connected, papers, solved, loop?, record?, lock?, inOffice?}   (the whole sets, every time; `record`, for a case with a typed present: `[{loop, actions: [{visit, at}]}]`, the loops the host keeps, each visit with the unit it began at;
+//   host → page   mystery:state          {story, version, game, connected, papers, solved, loop?, record?, lock?, inOffice?}   (the whole sets, every time; `record`, for a case with a typed present: `[{loop, actions: [{visit, at} | {move, at}]}]`, the loops the host keeps, each visit with the unit it began at;
 //                 `lock` 'actions' | 'new-reading' | 'everything' and `inOffice` for a case that is one region of a world: away from
 //                 its office the page takes no move and sends no solved question; both absent: never locked)
 //   host → page   mystery:refused        {reason, story, version}   (the slot's; reason: no-mystery-world, other-story, other-version)

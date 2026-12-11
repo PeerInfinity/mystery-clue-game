@@ -311,11 +311,13 @@ const clockLabel = (u) => (CLOCK && timeById.get(CLOCK[u]) ? timeById.get(CLOCK[
 // not wait for it to open. An `after` whose `after_from` is not read yet is "not now" too.
 const LEARNT = header.delivery?.box === 'learnt';
 const factRead = (id) => { const f = factById.get(id), g = f ? givenAt(f) : null; return g != null && seen(g); };
-// Regions (finding 204): where the loop stands (the region of the last visit made in it, or where it begins), and
-// the units it takes to get to a visit from there.
+// Regions (findings 204 and 208): where the loop stands (where its last move or visit left one, or where it begins).
+// Moving is an act of its own (`move`); a visit in another region is offered with the cheapest path to it (`offer`:
+// the visit whose offer is open, not saved), and accepting makes each move and then the visit.
 const TRAVEL = travelOf(header, data.entities);
-const hereNow = () => (TRAVEL ? (state.visits.today.length ? TRAVEL.regionOf(state.visits.today.at(-1)) : TRAVEL.start) : null);
-const moveTo = (id) => (TRAVEL ? TRAVEL.move(state.visits.today.at(-1) ?? null, id) : 0);
+const hereNow = () => { if (!TRAVEL) return null; let h = TRAVEL.start; for (const a of loops().at(-1) ?? []) h = a.move ?? TRAVEL.regionOf(a.visit) ?? h; return h; };
+let offer = null;
+const viaOf = (path) => (path.moves.length > 1 ? `, by ${path.moves.slice(0, -1).map((m) => regionLabel(m.to)).join(' and ')}` : '');
 const regionLabel = (r) => TRAVEL?.regions.find((x) => x.id === r)?.label ?? r;
 const EFFECTS = new Map(list(header.effects).map((e) => [e.id, e.label]));
 const effectsToday = () => [...new Set(VISITS.filter((g) => state.visits.today.includes(g.id)).flatMap((g) => list(g.visit.causes)))];
@@ -336,13 +338,15 @@ function visitState(f) {
     if (lacking.length) return { known: true, after: true, why: `first, ${isDay ? 'today' : `this ${SPAN}`}: ${lacking.map((e) => EFFECTS.get(e) ?? e).join(' and ')}` };
     // Its window: too late once it has shut; before it opens the visit waits for it, and the wait is spent with it.
     // (Getting there comes first, where the visit is in another region: the way is spent, then any wait.)
-    const move = moveTo(f.id), arrive = state.visits.spent + move, way = move ? `${units(move)} to get to ${regionLabel(TRAVEL.regionOf(f.id))}` : '';
+    const there = TRAVEL ? TRAVEL.regionOf(f.id) : null, away = there != null && there !== hereNow() ? TRAVEL.path(hereNow(), there) : null;
+    if (there != null && there !== hereNow() && !away) return { known: true, why: `there is no way to ${regionLabel(there)} from ${regionLabel(hereNow())}` };
+    const move = away?.cost ?? 0, arrive = state.visits.spent + move, way = move ? `${units(move)} to get to ${regionLabel(there)}${viaOf(away)}` : '';
     const win = WINDOWS.get(f.id), begin = Math.max(arrive, win.from), wait = begin - arrive;
     if (LEARNT && win.fact && !factRead(win.fact) && (wait || arrive >= win.to)) return { known: true, why: 'not now', unsaid: true };
     if (arrive >= win.to) return { known: true, why: `too late this ${SPAN}: only before ${clockLabel(win.to)}${way ? `, and it is ${way}` : ''}` };
-    if (wait && begin + cost <= DAY) return { known: true, open: true, wait, move, note: `${way ? `${way}; ` : ''}not before ${clockLabel(win.from)}: you would wait ${units(wait)} first` };
+    if (wait && begin + cost <= DAY) return { known: true, open: true, wait, move, away, note: `${way ? `${way}; ` : ''}not before ${clockLabel(win.from)}: you would wait ${units(wait)} first` };
     if (begin + cost > DAY) return { known: true, why: DAY === state.visits.spent ? `the ${SPAN} is spent` : `it takes ${units(cost)}${way ? `, with ${way}` : ''}, and ${units(DAY - state.visits.spent)} of the ${SPAN} ${DAY - state.visits.spent === 1 ? 'is' : 'are'} left` };
-    return { known: true, open: true, move, ...(way ? { note: way } : {}) };
+    return { known: true, open: true, move, away, ...(way ? { note: way } : {}) };
 }
 function visitsHtml() {
     // Under whatever is being read, the story or a paper: while a scene is open the day is still running, and a
@@ -358,12 +362,14 @@ function visitsHtml() {
         // (A blind solver made the same visits loop after loop, looking for something new: finding 190.)
         const before = `${was ? `done before, ${isDay ? 'on' : 'in'} ${SPAN} ${was}: nothing new to read there` : 'not made yet'}${also ? `; ${also}` : ''}`;
         const note = st.done ? (isDay ? 'done today' : `done this ${SPAN}`) : st.note ? `${st.note}; ${before}` : st.open ? before : `${st.why}${was || st.unsaid ? '' : '; not made yet'}`;
-        return `<li><button type="button" data-visit="${esc(f.id)}"${was ? ` data-visited="${was}"` : ''}${st.open ? '' : ' disabled'}>${esc(f.visit.label)}</button> <span class="small muted">${units(cost)}${note ? ` · ${esc(note)}` : ''}</span></li>`;
+        // A visit in another region: pressed, it is offered with the way to it, to accept or not.
+        const offered = offer === f.id && st.open && st.away ? `<div class="small" data-offer="${esc(f.id)}">That is in ${esc(regionLabel(TRAVEL.regionOf(f.id)))}, ${units(st.away.cost)} away${esc(viaOf(st.away))}. <button type="button" data-go-visit="${esc(f.id)}">Go there and make the visit</button> <button type="button" class="quiet" data-offer-no>Not now</button></div>` : '';
+        return `<li><button type="button" data-visit="${esc(f.id)}"${was ? ` data-visited="${was}"` : ''}${st.open ? '' : ' disabled'}>${esc(f.visit.label)}</button> <span class="small muted">${units(cost)}${note ? ` · ${esc(note)}` : ''}</span>${offered}</li>`;
     }).join('');
     const stuck = !rows.some((x) => x.st.open);
     const fresh = [...new Set(unmadeVisits().map((f) => f.visit.label))];
     const news = fresh.length ? `<p class="paper-note small" data-visit-news><b>New:</b> you can now ${fresh.map((l) => `“${esc(l)}”`).join('; ')}.</p>` : '';
-    return `<div class="visits" data-day="${state.visits.day}">${news}<p class="visits-head"><b>${esc(Span)} ${state.visits.day}</b> · ${left ? `${units(left)} left of ${DAY}` : `the ${esc(SPAN)} is spent`}</p>${TRAVEL ? `<p class="small" data-here>You are at ${esc(regionLabel(hereNow()))}.</p>` : ''}${effectsToday().length ? `<p class="small" data-effects>${isDay ? 'Today' : `This ${esc(SPAN)}`}: ${effectsToday().map((e) => esc(EFFECTS.get(e) ?? e)).join('; ')}.</p>` : ''}<ul>${li}</ul>
+    return `<div class="visits" data-day="${state.visits.day}">${news}<p class="visits-head"><b>${esc(Span)} ${state.visits.day}</b> · ${left ? `${units(left)} left of ${DAY}` : `the ${esc(SPAN)} is spent`}</p>${TRAVEL ? `<p class="small" data-here>You are at ${esc(regionLabel(hereNow()))}.${TRAVEL.exitsFrom(hereNow()).map((e) => ` <button type="button" class="quiet" data-move="${esc(e.to)}"${state.visits.spent + e.cost > DAY ? ' disabled' : ''}>${esc(TRAVEL.goLabel(e))}</button> <span class="muted">${units(e.cost)}</span>`).join('')}</p>` : ''}${effectsToday().length ? `<p class="small" data-effects>${isDay ? 'Today' : `This ${esc(SPAN)}`}: ${effectsToday().map((e) => esc(EFFECTS.get(e) ?? e)).join('; ')}.</p>` : ''}<ul>${li}</ul>
       <p><button type="button" class="${stuck ? '' : 'quiet'}" data-day-end title="${isDay ? 'The same morning begins again' : `The ${esc(SPAN)} begins again`}. What you have read and everything on your timeline is kept.">${stuck ? (isDay ? 'Wake again on the same morning ▶' : `Begin the ${esc(SPAN)} again ▶`) : `End the ${esc(SPAN)}`}</button></p></div>`;
 }
 // The visits that have newly come to be known (a paper read, a question solved): said in the note of the move that
@@ -398,17 +404,31 @@ function visitRows() {
 }
 /** The visits known and never made, on any day (of visits that share a label: one, while any of them is unmade). */
 const unmadeVisits = () => { const out = []; for (const f of ap ? [] : VISITS) if (visitState(f).known && visitedOn(f.id) == null && !out.some((x) => x.visit.label === f.visit.label)) out.push(f); return out; };
-function visit(id) {
+function visit(id, go = false) {
     const f = fileById.get(id);
-    if (ap || !f?.visit || !visitState(f).open) return;
-    const v = state.visits;
-    state.visits = { ...v, spent: Math.max(v.spent + moveTo(id), WINDOWS.get(id).from) + (f.visit.cost ?? 1), today: [...v.today, id], first: { [id]: v.day, ...v.first }, log: [...v.log.slice(0, -1), [...v.log.at(-1), id]] };
+    const st = f?.visit && !ap ? visitState(f) : null;
+    if (!st?.open) return;
+    // In another region: the way is offered first; accepted (`go`), each move is made, and then the visit.
+    if (st.away && !go) { offer = id; render(); return; }
+    const v = state.visits, moves = (st.away?.moves ?? []).map((m) => ({ move: m.to }));
+    state.visits = { ...v, spent: Math.max(v.spent + (st.away?.cost ?? 0), WINDOWS.get(id).from) + (f.visit.cost ?? 1), today: [...v.today, id], first: { [id]: v.day, ...v.first }, log: [...v.log.slice(0, -1), [...v.log.at(-1), ...moves, id]] };
+    offer = null;
     state.story = id;
     loopTab = null;
     save(); render();
 }
+/** A move to another region, by an exit out of where one is: it takes the exit's time, and nothing else happens. */
+function move(to) {
+    const e = TRAVEL && !ap ? TRAVEL.exit(hereNow(), to) : null, v = state.visits;
+    if (!e || v.spent + e.cost > DAY) return;
+    state.visits = { ...v, spent: v.spent + e.cost, log: [...v.log.slice(0, -1), [...v.log.at(-1), { move: to }]] };
+    offer = null;
+    state.note = `You are at ${regionLabel(to)} now: ${units(e.cost)} spent on the way.`;
+    save(); render();
+}
 function endDay() {
     if (ap) return;
+    offer = null;
     const v = state.visits;
     state.visits = { ...v, day: v.day + 1, spent: 0, today: [], log: [...v.log, []] };
     // A day ended with nothing done gains nothing: said, since a blind solver ended three days running (finding 135).
@@ -420,8 +440,8 @@ function endDay() {
 // --- The loops, each with its own timeline (2026-12-02; finding 177). `SPAN`: what the case calls one run of the day
 // (`delivery.span`, default "day"). The record of each loop: its visits with the unit each began at.
 let loopsMemo = null;
-const loops = () => { if (loopsMemo?.log !== state.visits.log) loopsMemo = { log: state.visits.log, v: state.visits.log.map((ids) => loopActions(ids, (id) => fileById.get(id)?.visit?.cost ?? 1, (id) => WINDOWS.get(id)?.from ?? 0, TRAVEL ? TRAVEL.move : undefined)) }; return loopsMemo.v; };
-/** The record of the loops: `[{loop, actions: [{visit, at}]}]`. Playing alone it is the page's own; in an Archipelago the day is played by the host, and the record is what its states say (`record`; none until it says). */
+const loops = () => { if (loopsMemo?.log !== state.visits.log) loopsMemo = { log: state.visits.log, v: state.visits.log.map((ids) => loopActions(ids, (id) => fileById.get(id)?.visit?.cost ?? 1, (id) => WINDOWS.get(id)?.from ?? 0, TRAVEL)) }; return loopsMemo.v; };
+/** The record of the loops: `[{loop, actions: [{visit, at} | {move, at}]}]` (a move: to that region, begun at that unit). Playing alone it is the page's own; in an Archipelago the day is played by the host, and the record is what its states say (`record`; none until it says). */
 const loopRecord = () => (ap ? state.visits.record ?? [] : loops().map((actions, i) => ({ loop: i + 1, actions })));
 /** The loops (from 1) in which an entry of the present held: that visit, begun at that unit. */
 // (Indexed once per record: a host that keeps every loop sends a long one, and this is asked of every entry at every drawing.)
@@ -431,6 +451,7 @@ const heldIndex = () => {
     if (!heldMemo || heldMemo.key !== key) {
         const at = new Map(), first = new Map();
         for (const r of [...rec].sort((x, y) => x.loop - y.loop)) for (const a of r.actions) {
+            if (a.visit == null) continue;   // a move: no entry of the present is its
             const k = `${a.visit}@${a.at}`; if (!at.has(k)) at.set(k, []); if (at.get(k).at(-1) !== r.loop) at.get(k).push(r.loop);
             if (!first.has(a.visit)) first.set(a.visit, r.loop);
         }
@@ -3163,6 +3184,11 @@ document.addEventListener('click', (e) => {
     if (lt) { loopTab = Number(lt.dataset.loop); render(); return; }
     const vb = e.target.closest('[data-visit]');
     if (vb) { visit(vb.dataset.visit); return; }
+    const gv = e.target.closest('[data-go-visit]');
+    if (gv) { visit(gv.dataset.goVisit, true); return; }
+    if (e.target.closest('[data-offer-no]')) { offer = null; render(); return; }
+    const mv = e.target.closest('[data-move]');
+    if (mv) { move(mv.dataset.move); return; }
     if (e.target.closest('[data-day-end]')) { endDay(); return; }
     const tab = e.target.closest('[data-story]');
     if (tab) { state.story = tab.dataset.story; if (state.story === PRO) state.prologue = true; save(); render(); return; }
@@ -3377,7 +3403,7 @@ if (ap) {
             const first = { ...was.first }, log = was.log.map((d) => [...d]); while (log.length < day) log.push([]);
             for (const id of ap.held) if (fileById.get(id)?.visit && first[id] == null) { first[id] = day; log[day - 1].push(id); }
             // `record` (a case with a typed present): the loops the host keeps, each with its visits and the unit each began at, the whole list every time.
-            const record = Array.isArray(st.record) ? st.record.filter((x) => Number.isInteger(x?.loop) && x.loop > 0 && Array.isArray(x.actions)).map((x) => ({ loop: x.loop, actions: x.actions.filter((a) => fileById.get(a?.visit)?.visit && Number.isInteger(a.at) && a.at >= 0).map((a) => ({ visit: a.visit, at: a.at })) })) : was.record;
+            const record = Array.isArray(st.record) ? st.record.filter((x) => Number.isInteger(x?.loop) && x.loop > 0 && Array.isArray(x.actions)).map((x) => ({ loop: x.loop, actions: x.actions.filter((a) => (fileById.get(a?.visit)?.visit || (a?.visit == null && TRAVEL?.regions.some((g) => g.id === a?.move))) && Number.isInteger(a.at) && a.at >= 0).map((a) => (a.visit == null ? { move: a.move, at: a.at } : { visit: a.visit, at: a.at })) })) : was.record;
             const recorded = JSON.stringify(record ?? null) !== JSON.stringify(was.record ?? null);
             if (day !== was.day) loopTab = null;
             if (day !== was.day || recorded || Object.keys(first).length !== Object.keys(was.first).length) { state.visits = { ...was, day, first, log, ...(record ? { record } : {}) }; save(); if (!r.fresh.length && !r.resend.length) render(); }

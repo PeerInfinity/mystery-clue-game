@@ -72,8 +72,10 @@ const readAll = () => ev(`(() => {
         const bs = [...document.querySelectorAll('#story [data-visit]')], fresh = bs.filter((b) => !b.dataset.visited);
         if (!fresh.length) return false;
         const open = fresh.find((b) => !b.disabled);
-        if (open) { open.click(); return true; }
-        for (const b of fresh) for (const id of after[b.dataset.visit] ?? []) { const p = bs.find((x) => x.dataset.visit === id && !x.disabled); if (p) { p.click(); return true; } }
+        // (A visit in another region is offered with the way to it first: the offer is accepted.)
+        const press = (b) => { const id = b.dataset.visit; b.click(); document.querySelector('#story [data-go-visit="' + id + '"]')?.click(); return true; };
+        if (open) return press(open);
+        for (const b of fresh) for (const id of after[b.dataset.visit] ?? []) { const p = bs.find((x) => x.dataset.visit === id && !x.disabled); if (p) return press(p); }
         document.querySelector('#story [data-day-end]').click();
         return true;
     };
@@ -176,11 +178,12 @@ async function playPlan() {
     if (plannedFrom.has(key)) return false;
     plannedFrom.add(key);
     let best = null, gain = 0;
-    for (const end of loops(exp, loopStart(exp, held))) { const g = end.made.filter((m) => !held.has(m.visit)).length; if (g > gain) { gain = g; best = end.made; } }
+    for (const end of loops(exp, loopStart(exp, held))) { const g = end.made.filter((m) => m.visit != null && !held.has(m.visit)).length; if (g > gain) { gain = g; best = end.made; } }
     if (!best) return false;
     await ev(`document.querySelector('#story [data-day-end]')?.click(); 1`);
-    for (const m of best) {
-        const ok = await ev(`(() => { const b = document.querySelector('#story [data-visit=' + ${J(J(m.visit))} + ']'); if (!b || b.disabled) return false; b.click(); return true; })()`);
+    for (const m of best.filter((x) => x.visit != null)) {
+        // (A visit in another region is offered with the way to it first: the offer is accepted.)
+        const ok = await ev(`(() => { const b = document.querySelector('#story [data-visit=' + ${J(J(m.visit))} + ']'); if (!b || b.disabled) return false; b.click(); document.querySelector('#story [data-go-visit=' + ${J(J(m.visit))} + ']')?.click(); return true; })()`);
         if (!ok) break;
         await sleep(150);
     }

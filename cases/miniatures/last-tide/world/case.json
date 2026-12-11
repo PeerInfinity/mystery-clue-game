@@ -5,7 +5,7 @@
   "story": "../story.txt",
   "prologue": "keeper-modern",
   "delivery": {"day": 12, "unit": "half hour", "span": "loop", "box": "learnt", "clock": ["t.noon", "t.half_twelve", "t.one", "t.half_one", "t.two", "t.half_two", "t.three", "t.half_three", "t.four", "t.half_four", "t.five", "t.half_five", "t.six"]},
-  "travel": {"start": "quay", "cost": 1, "regions": [{"id": "quay", "label": "the quay", "places": ["quay"]}, {"id": "town", "label": "the upper town", "places": ["town"]}, {"id": "yard", "label": "the boatyard", "places": ["yard"]}], "between": [{"a": "quay", "b": "yard", "cost": 2}, {"a": "town", "b": "yard", "cost": 3}]},
+  "travel": {"start": "quay", "regions": [{"id": "quay", "label": "the quay", "places": ["quay"]}, {"id": "town", "label": "the upper town", "places": ["town"]}, {"id": "yard", "label": "the boatyard", "places": ["yard"]}], "exits": [{"from": "quay", "to": "town", "cost": 1}, {"from": "town", "to": "quay", "cost": 1}, {"from": "quay", "to": "yard", "cost": 2}, {"from": "yard", "to": "quay", "cost": 2}, {"from": "town", "to": "yard", "cost": 3}, {"from": "yard", "to": "town", "cost": 3}]},
   "effects": [
     {"id": "page", "label": "a copy of today's page of the key book is in my pocket"},
     {"id": "warned", "label": "Nadia Okoro has been asked about the ledger"},

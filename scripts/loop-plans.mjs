@@ -14,7 +14,7 @@ let failed = false;
 for (const dir of dirs) {
     const exp = JSON.parse(fs.readFileSync(path.join(dir, 'visits.json'), 'utf8'));
     const hour = (u) => (exp.clock?.[u]?.label.replace(/^.*?, /, '') ?? `${u}`);
-    const line = (made) => made.map((m) => `${m.visit} (${hour(m.at)})`).join(', ') || 'nothing';
+    const line = (made) => made.map((m) => `${m.visit ?? `→ ${m.move}`} (${hour(m.at)})`).join(', ') || 'nothing';
     console.log(`${exp.story}: ${exp.visits.length} visits, a ${exp.span ?? 'day'} of ${exp.day} ${exp.unit}s`);
     const few = fewestLoops(exp);
     if (!few) { console.log('  NO number of loops reaches the goal\'s answer'); failed = true; continue; }

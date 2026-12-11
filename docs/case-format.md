@@ -231,13 +231,30 @@ story of loops, whose rules are finding 175's. All of it is optional, and a case
   (a scene that is there only if something was caused gives nothing away beforehand). With a shared label these give a scene that is there only if something was
   caused, and another for when it was not. The export has `effects`, and on a visit `causes`, `shuts` and
   `needs.caused`, only for a case with effects; `engine/loop.js` has the rules.
-- Regions (since 2026-12-06; finding 204): where a visit is, and what it costs to get there. The header has
-  `travel: {start: <region>, cost: <units>, regions: [{id, label, places: [place]}], between?: [{a, b, cost}]}`. A
+- Regions (since 2026-12-06; findings 204 and 208): where a visit is, and what it costs to get there. The header
+  has `travel: {start: <region>, regions: [{id, label, places: [place]}], exits: [{from, to, cost, label?}]}`. A
   visit is in the region of its place (`act.at`, or a place that one lies within), or the one it names
-  (`visit.region`). A loop begins in `start`. A visit in the region one is in costs its own time only; one in
-  another region takes `cost` units first (a pair's own cost where `between` gives one), and then any wait for
-  its window. The box says where one is, and beside a visit what the way to it takes. The export has `travel`
-  and each visit's `region`, only for a case with regions; `engine/loop.js` has the rule.
+  (`visit.region`). A loop begins in `start`.
+  - **Moving is an act of its own** (since 2026-12-11; the user's ruling). An exit is one direction between two
+    regions, with its own `cost` (1 or more) and, where the case gives one, its own `label` (the words of the
+    move: "Row out to the boatyard"; without one, "Go to <the region's label>"). The way back is another exit and
+    may cost otherwise. There is no default cost: a pair with no exit has no direct way. A move begins at once,
+    takes its cost, waits for nothing, and must end within the loop.
+  - **A visit is made only where one is.** Nothing is charged silently. The box says where one is, with a button
+    for each exit out of it. A visit in another region stays listed and can be pressed: the page then offers the
+    cheapest path to it, with what it takes, and on acceptance makes each move and then the visit, as separate
+    acts.
+  - **The cheapest path** (`pathBetween`, `engine/loop.js`) is one path, so that a host works out the same: the
+    least cost; of those the fewest moves; of those the one whose exits come first in `exits`.
+  - The validator: each exit joins two different regions, a direction is listed once, and every visit's region
+    can be reached from `start`. A region no exit leaves is noted, not refused.
+  - The export has `travel` (`start`, `exits`, and each region's `id` and `label`) and each visit's `region`,
+    only for a case with regions. `engine/loop.js` has the rules: `canMove`, `makeMove`, and `canVisit`, which
+    answers `{ok: false, why: 'elsewhere', region, path, move}` for a visit in another region; `replay(exp,
+    papers, actions)` plays any record, a move to no purpose too; `loops` moves only by the cheapest path to a
+    visit it then makes, which loses no set of papers while a move has no effect but time and place.
+  - The record of a loop has its moves: `{move: <region>, at: <the unit it begins>}` beside `{visit, at}`. A save
+    from before moves were acts lists visits only, and is read with the moves of the cheapest path put in.
 - Visits that share a `label` are one line of the box (any case): one thing to do, whose scene depends on when it is
   done or on what was done before it. The line is the first of them, in the order of `files`, that can be made now
   and was not made in this loop. So a visit at the wrong hour is a scene of its own (the same label, the hours left
@@ -247,7 +264,8 @@ story of loops, whose rules are finding 175's. All of it is optional, and a case
   now…" and the count of visits not made take a label once.
 - "All the evidence in one loop" needs nothing new: a closing visit whose `after` names the visits of the evidence.
 - In an Archipelago the day is the host's, so the record of the loops is too: `mystery:state` may carry `record:
-  [{loop, actions: [{visit, at}]}]`, the loops the host keeps (every loop played, or fewer), each visit with the unit it began at; the whole list
+  [{loop, actions: [{visit, at} | {move, at}]}]`, the loops the host keeps (every loop played, or fewer), each
+  visit, and in a case with regions each move (`move`: the region gone to), with the unit it began at; the whole list
   every time. Until a host sends it no entry of the present holds. The tabs are the page's own all the same: the
   loops in which, by the record, some visit is first made, and the present one. The loop a visit's entries were
   learned in is the record's too (the first loop that has the visit), not the loop its paper reached the page in. The stand-in host sends it by `__stub.record(list)`, and the path check, played against it, sends
