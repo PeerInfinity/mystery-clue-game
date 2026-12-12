@@ -3959,7 +3959,10 @@ script that found each fact's paragraph from its quote; the data files are the s
       would have caught it, and the second caught one more (the person in a `met:` entry).
     - *A player's save* of these six from before does not carry over: it holds the old ids.
     - *The Fire at the Custom House is not renamed.* Its version is a hash of its files, not of what it
-      exports, so the rename would move it (to no change in the export). Held for the user.
+      exports, so the rename would move it (to no change in the export). The user's ruling (2026-12-12): the
+      purpose of the rename is to keep names out of the Archipelago-CC repository, and this case's export
+      already carries none (checked: no person's name in `rules.json`, nor in the files Archipelago-CC keeps
+      for the case on its main branch), so its own ids stay as they are and its map stays in use.
 
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
