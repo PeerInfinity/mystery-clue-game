@@ -1,11 +1,11 @@
 {
   "entities": [
-    {"id": "kovac", "kind": "person", "name": "Anna Kovac", "role": "the usher"},
-    {"id": "adeyemi", "kind": "person", "name": "Ruth Adeyemi", "role": "the treasurer"},
-    {"id": "bell", "kind": "person", "name": "Marcus Bell", "role": "the lighting operator"},
-    {"id": "farrant", "kind": "person", "name": "Leo Farrant", "role": "the bar manager"},
-    {"id": "crane", "kind": "person", "name": "Josie Crane", "role": "the ticket seller"},
-    {"id": "lund", "kind": "person", "name": "Hattie Lund", "role": "the stage manager"},
+    {"id": "usher", "kind": "person", "name": "Anna Kovac", "role": "the usher"},
+    {"id": "treasurer", "kind": "person", "name": "Ruth Adeyemi", "role": "the treasurer"},
+    {"id": "lighting_operator", "kind": "person", "name": "Marcus Bell", "role": "the lighting operator"},
+    {"id": "bar_manager", "kind": "person", "name": "Leo Farrant", "role": "the bar manager"},
+    {"id": "ticket_seller", "kind": "person", "name": "Josie Crane", "role": "the ticket seller"},
+    {"id": "stage_manager", "kind": "person", "name": "Hattie Lund", "role": "the stage manager"},
     {"id": "keeper", "kind": "person", "name": "the Keeper", "role": "the Keeper"},
     {"id": "stanton", "kind": "place", "name": "Stanton"},
     {"id": "theatre", "kind": "place", "name": "the Lantern", "within": "stanton"},

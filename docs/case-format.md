@@ -431,6 +431,8 @@ user's (2026-12-10; `docs/authored-stories.md`, finding 207); `engine/export-ids
 - **A host that reads the case's files** (a test that runs `engine/present.js` on the world) has `hostPresent`,
   the present's entries in export ids, and the same `makeExport(entities, file)` the export uses.
 - **A new hosted case** is written with name-free ids from the start: its `ids` is empty and the same check holds.
+  The six hosted miniatures are so too since 2026-12-12: their own ids were renamed to the export ids (finding
+  209), their `ids` are empty, and the example above shows the form only.
 
 ## The prologue
 

@@ -3946,6 +3946,21 @@ script that found each fact's paragraph from its quote; the data files are the s
       `scripts/loop-regions-check.mjs` plays the buttons, the offer (asked, refused, accepted) and a move there
       and back through the page, and reads the record.
 
+209. **The hosted miniatures' own ids are their export ids (2026-12-12; agreed by the user as the second step of
+    finding 207).** In The Noon Bell, The Closing Film, The Same Monday, Before the Poll, The Last Tide and The
+    Count at Ten, every id that went out under another name is renamed to that name in the case's own files: the
+    persons (`aziz` → `night_cleaner`), and the papers, facts and observations the maps listed, with the paper
+    files. The maps are empty, the marked strings name the new ids, and each export is byte for byte what it
+    was, so no version moved. Ids that are not exported keep their names, as the ruling allows.
+    - *How:* by script, in id contexts only (a string with no white space, or a marker), never in text. An id
+      that named both a paper and a person (`thrale`, `dace`, `marsh`) is told apart by where it stands: a
+      paragraph reference, a file, a visit, against a fact's subject or a person met. The first attempt used
+      one flat map and renamed such papers as persons; the validator and the unchanged-export check are what
+      would have caught it, and the second caught one more (the person in a `met:` entry).
+    - *A player's save* of these six from before does not carry over: it holds the old ids.
+    - *The Fire at the Custom House is not renamed.* Its version is a hash of its files, not of what it
+      exports, so the rename would move it (to no change in the export). Held for the user.
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,

@@ -41,9 +41,9 @@ for (let i = 0; i < 8 && !(await ev(`!!document.querySelector('[data-visit]')`))
 let w = await watch();
 check((await effects()) === '', `no effects said at the start: ${J(await effects())}`);
 check(w.id === 'watch' && !w.off && /wait/.test(w.note) && !/safe|asked|first,/.test(w.note), `the interval is the plain scene, waiting, with nothing given away: ${J(w)}`);
-check(!(await rows()).some((r) => ['found', 'found_locked', 'ruth_no', 'hattie', 'count_again'].includes(r.id)), 'no visit is offered before its reason');
+check(!(await rows()).some((r) => ['found', 'found_locked', 'treasurer_no', 'stage_manager', 'count_again'].includes(r.id)), 'no visit is offered before its reason');
 // Marcus Bell asked: the effect is said, and the interval's scene is the other one, with no word of why.
-await click('[data-visit="ask_bell"]'); await sleep(300);
+await click('[data-visit="ask_lighting_operator"]'); await sleep(300);
 check(/Marcus Bell has been asked about the tin/.test(await effects()), `the effect is said: ${J(await effects())}`);
 w = await watch();
 check(w.id === 'watch_warned' && !w.off && !/not possible|first,/.test(w.note), `after asking, the interval is the scene for a man warned: ${J(w)}`);

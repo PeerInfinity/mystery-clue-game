@@ -1,11 +1,11 @@
 {
  "entities": {
-  "kovac": ["Anna Kovac", "Anna"],
-  "adeyemi": ["Ruth Adeyemi", "Ruth"],
-  "bell": ["Marcus Bell", "Marcus"],
-  "farrant": ["Leo Farrant"],
-  "crane": ["Josie Crane", "Josie"],
-  "lund": ["Hattie Lund", "Hattie"],
+  "usher": ["Anna Kovac", "Anna"],
+  "treasurer": ["Ruth Adeyemi", "Ruth"],
+  "lighting_operator": ["Marcus Bell", "Marcus"],
+  "bar_manager": ["Leo Farrant"],
+  "ticket_seller": ["Josie Crane", "Josie"],
+  "stage_manager": ["Hattie Lund", "Hattie"],
   "keeper": ["the Keeper"],
   "stanton": ["Stanton"],
   "theatre": ["the Lantern"],

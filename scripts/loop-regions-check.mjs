@@ -40,7 +40,7 @@ for (let i = 0; i < 8 && !(await ev(`!!document.querySelector('[data-visit]')`))
 // A loop begins on the quay: a visit there names no way, one in the upper town and one over the water do.
 check(/You are at the quay/.test(await here()), `the box says where one is: ${J(await here())}`);
 check(/12 half hours left/.test(await left()), `a whole loop is left: ${J(await left())}`);
-let k = await row('keybook'), nadia = await row('ask_nadia'), yard = await row('yard_no');
+let k = await row('keybook'), nadia = await row('ask_secretary'), yard = await row('yard_no');
 check(!k.off && !/to get to/.test(k.note), `a visit on the quay names no way: ${J(k)}`);
 check(!nadia.off && /1 half hour to get to the upper town/.test(nadia.note), `the upper town is half an hour away: ${J(nadia)}`);
 check(!yard.off && /2 half hours to get to the boatyard/.test(yard.note), `the boatyard is an hour away: ${J(yard)}`);
@@ -50,15 +50,15 @@ check(/11 half hours left/.test(await left()) && /the quay/.test(await here()), 
 // A visit in another region is offered with the way to it: nothing is spent until it is accepted.
 const offerText = () => ev(`document.querySelector('#story [data-offer]')?.innerText ?? ''`);
 check(/Go to the upper town/.test(await here()) && /Go to the boatyard/.test(await here()), `the box offers each way out of where one is: ${J(await here())}`);
-await click('[data-visit="ask_nadia"]'); await sleep(300);
+await click('[data-visit="ask_secretary"]'); await sleep(300);
 check(/That is in the upper town, 1 half hour away\./.test(await offerText()), `the way is offered: ${J(await offerText())}`);
 check(/11 half hours left/.test(await left()) && /You are at the quay/.test(await here()), `and nothing is spent by asking: ${J(await left())}`);
 await click('[data-offer-no]'); await sleep(200);
 check(!(await offerText()), 'refused, the offer is gone');
-await click('[data-visit="ask_nadia"]'); await sleep(200);
-await click('[data-go-visit="ask_nadia"]'); await sleep(300);
+await click('[data-visit="ask_secretary"]'); await sleep(200);
+await click('[data-go-visit="ask_secretary"]'); await sleep(300);
 check(/9 half hours left/.test(await left()), `accepted, the way is spent first and then the visit: ${J(await left())}`);
-check(J((await ev('window.__loops.record()')).at(-1).actions) === J([{ visit: 'keybook', at: 0 }, { move: 'town', at: 1 }, { visit: 'ask_nadia', at: 2 }]), `the record has the move as an act of its own: ${J((await ev('window.__loops.record()')).at(-1).actions)}`);
+check(J((await ev('window.__loops.record()')).at(-1).actions) === J([{ visit: 'keybook', at: 0 }, { move: 'town', at: 1 }, { visit: 'ask_secretary', at: 2 }]), `the record has the move as an act of its own: ${J((await ev('window.__loops.record()')).at(-1).actions)}`);
 check(/You are at the upper town/.test(await here()), `and one is there now: ${J(await here())}`);
 // From the upper town the boatyard is an hour and a half, and the quay half an hour.
 const y2 = (await rows()).find((r) => /Joe Trask/.test(r.label)) ?? {}, w2 = (await rows()).find((r) => /net loft/.test(r.label)) ?? {};

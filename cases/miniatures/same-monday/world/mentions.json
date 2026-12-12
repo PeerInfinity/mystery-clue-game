@@ -1,11 +1,11 @@
 {
  "entities": {
-  "arliss": ["Ned Arliss"],
-  "dunmore": ["Captain Dunmore", "The Captain", "the Captain"],
-  "trew": ["Amos Trew", "the pilot"],
-  "finch": ["Silas Finch"],
-  "pask": ["Mrs. Pask"],
-  "tolley": ["Jem Tolley"],
+  "harbour_masters_clerk": ["Ned Arliss"],
+  "harbour_master": ["Captain Dunmore", "The Captain", "the Captain"],
+  "pilot": ["Amos Trew", "the pilot"],
+  "chandler": ["Silas Finch"],
+  "innkeeper_of_the_ship": ["Mrs. Pask"],
+  "night_watchman": ["Jem Tolley"],
   "saltby": ["Saltby"],
   "quay": ["the quay"],
   "office": ["the harbour office", "the office"],

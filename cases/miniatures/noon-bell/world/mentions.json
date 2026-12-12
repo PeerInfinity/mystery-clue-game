@@ -1,37 +1,37 @@
 {
  "entities": {
-  "vane": [
+  "clerk": [
    "Hester Vane"
   ],
-  "aldous": [
+  "manager": [
    "Mr. Aldous"
   ],
-  "crabb": [
+  "engine_man": [
    "Silas Crabb",
    "Crabb"
   ],
-  "parrow": [
+  "carter": [
    "Ned Parrow",
    "Parrow"
   ],
-  "thrale": [
+  "overlooker": [
    "Amos Thrale",
    "Thrale"
   ],
-  "wren": [
+  "night_porter": [
    "Tobias Wren",
    "Wren"
   ],
-  "harle": [
+  "stoker": [
    "Job Harle"
   ],
-  "orme": [
+  "innkeeper": [
    "Mrs. Orme"
   ],
-  "dace": [
+  "landlady": [
    "Mrs. Dace"
   ],
-  "will": [
+  "landladys_son": [
    "my Will",
    "her Will"
   ],
@@ -61,10 +61,10 @@
   "market": [
    "the market"
   ],
-  "dace_house": [
+  "landladys_house": [
    "Mrs. Dace's in Tanner's Row"
   ],
-  "dace_yard": [
+  "landladys_yard": [
    "Mrs. Dace's yard door",
    "my yard",
    "the yard"
@@ -103,7 +103,7 @@
   "letter": [
    "a letter"
   ],
-  "marlow": [
+  "weaver": [
    "Peg Marlow"
   ],
   "weaving_shed": [

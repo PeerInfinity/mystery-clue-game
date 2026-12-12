@@ -12,7 +12,7 @@
     {"id": "chandler", "title": "At the chandler's", "short": "Chandler", "text": "../files/chandler.txt", "delivered": 2, "visit": {"label": "Call on Silas Finch at the chandler's", "cost": 1, "needs": {"read": ["pilot"]}}}
   ],
   "narrators": [
-    {"id": "arliss", "name": "Ned Arliss", "kind": "first-person"}
+    {"id": "harbour_masters_clerk", "name": "Ned Arliss", "kind": "first-person"}
   ],
   "subtitle": "Ned Arliss's timeline",
   "source": {"written": "2026-11-24", "word_count": 430}
