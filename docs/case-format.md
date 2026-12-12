@@ -388,7 +388,8 @@ not in a label, and not in an id. The case's own files, its story and the page k
 user's (2026-12-10; `docs/authored-stories.md`, finding 207); `engine/export-ids.js` holds the forms.
 
 - **A role for every person.** In `world/entities.json` each entity of kind `person` has `role`: `"the night
-  cleaner"`, as the story introduces them. Roles are distinct within a case. A person whose name is already a
+  cleaner"`, as the story introduces them. Roles are distinct within a case; two cases may use the same role (a host reads
+  ids per case). A person whose name is already a
   title has it as the role (`"the Keeper"`).
 - **`world/export-ids.json`**, which marks the case as hosted:
 
