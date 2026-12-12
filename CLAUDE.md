@@ -59,6 +59,10 @@ See `docs/technical.md`. The ones used most:
 - Case data files are one JSON object per line; edit lines, do not reformat whole files.
 - Discuss design alternatives before proposing changes; the user decides direction, then the work proceeds.
 - Do not name the user in the documentation; write "the user".
+- ⛔ No personal info in tracked files: write "the maintainer" (or "the user", as above), never the maintainer's
+  first name, in code, comments, docs, test titles, JSON data and commit messages; a ruling citation reads
+  `⚖ the maintainer <date>`. Paths are repo-relative or `~/…`, never an absolute home path. A guard outside the repo
+  checks added lines on the maintainer's laptop; cloud sessions cannot run it, so for them this rule is the only check.
 
 ## Launching the next session
 `~/bin/wsl-launch-claude.sh` (the user's launcher; see the Archipelago-CC memory `reference_wsl_launch_claude`)

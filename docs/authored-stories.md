@@ -3891,7 +3891,7 @@ script that found each fact's paragraph from its quote; the data files are the s
     cases (The Noon Bell, The Closing Film, The Same Monday, Before the Poll, The Last Tide, The Count at Ten,
     and The Fire at the Custom House), their ids included.
     - *The shape, agreed here by the user:* each person has a role, distinct within its case, chosen by the user
-      from a list (the sheet is Archipelago-CC's `NewDocs/plans/mystery-roles-for-robert-2026-12-10.md`); each
+      from a list (the sheet is the dated mystery-roles sheet in Archipelago-CC's `NewDocs/plans/`); each
       string that names a person is written once with a marker and rendered twice, with the name on the page and
       the role in the export; ids that carry a name go out by a per-case map (`world/export-ids.json`) and the
       page turns them back at the bridge; an export fails if a name is left in it. The format is in
