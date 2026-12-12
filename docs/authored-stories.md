@@ -3964,6 +3964,21 @@ script that found each fact's paragraph from its quote; the data files are the s
       already carries none (checked: no person's name in `rules.json`, nor in the files Archipelago-CC keeps
       for the case on its main branch), so its own ids stay as they are and its map stays in use.
 
+210. **`engine/loop.js` is the reference a host's loop logic is tested against (the user's ruling, 2026-12-12).**
+     Proposed on 2026-12-06 and used since without a ruling; ruled now. A host that plays a case's loops (today:
+     Action Nodes in Archipelago-CC) checks its own model against this module, imported from the pinned copy of
+     the game, in place of a second written copy of the rules.
+    - *What it answers.* `replay(exp, papers, actions)` plays any record act by act, moves included, and says
+      the first act that cannot be made and why; `loops(exp, state)` lists the loops that can be played, moving
+      only by the cheapest path to a visit that is then made. A host comparing whole records uses the first; one
+      comparing what a loop allows uses the second, and must break ties between equal paths as `pathBetween`
+      does (cost, then fewer moves, then the order of `exits`).
+    - *What it owes a host.* It reads the export (`visits.json`) alone, never the case's own files. A change to
+      what it returns for the same export is a change to the host's tests: tell the Archipelago-CC side before
+      pushing it, as for a version move.
+    - *What agreement does not show.* That both sides read the rule right. That rests on the measured cases in
+      `engine/loop.test.js`, written from the rule as `docs/case-format.md` states it.
+
 ### On whether a miniature is any fun (experiment 2, before the user has played)
 
 Each is about two minutes: read five to eight paragraphs, then make every move at the last paragraph before the end,
