@@ -4,7 +4,7 @@ A deduction game played in the browser, and a sibling repository of [Archipelago
 includes it as a git submodule. **AI disclosure:** the code and the documentation in this repository are
 predominantly AI-generated, written with [Claude Code](https://claude.ai/code).
 
-**Play in your browser:** [the start page](https://peerinfinity.github.io/mystery-clue-game/) · [How to play](https://peerinfinity.github.io/mystery-clue-game/guide.html)
+**Play in your browser:** [the start page](https://peerinfinity.github.io/mystery-clue-game/start.html) · [How to play](https://peerinfinity.github.io/mystery-clue-game/guide.html)
 
 You read a short detective story a paragraph at a time and keep an ordered list of what happened: who was where, who
 did what, and when. What the narrator sees is confirmed; everything else reached the narrator through a chain of people,
@@ -13,61 +13,23 @@ ruled out). The page lists the contradictions among what you accept. The story r
 questions as it goes; before it gives an answer away you show it, by linking the evidence and circling the answer the
 evidence leaves.
 
-**Short cases**, each an invented story of a few paragraphs, about two minutes long, built around one move of the game:
-[The Lamp-Keeper's Word](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/lamp-keepers-word) (one witness's word reaches you by two people) ·
-[The Rent Box](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/rent-box) (two lodgers' statements that cannot both be true) ·
-[The Rent Box Papers](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/rent-box-papers) (the same case, its clues as papers you read in any order) ·
-[The Last Ferry](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/last-ferry) (what happened in what order) ·
-[The Stable Clock](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/stable-clock) (one shot, two honest witnesses, two times) ·
-[The Ring on the Bench](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/ring-on-the-bench) (a locked room, and the ways into it) ·
-[The Loose Board](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/loose-board) (who could have known where it was hidden?) ·
-[The Cellar Door](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/cellar-door) (what an act needed, and who had it) ·
-[The Dinner at Larch House](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/dinner-at-larch-house) (one evening, told by two people) ·
-[The Garden Room](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/garden-room) (a room with two doors, and who watched which) ·
-[The Prize Marrow](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/prize-marrow) (what each of them said they wanted) ·
-[The Prize Marrow, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/prize-marrow-typed) (the same case, its text made by a script from its data) ·
-[The Prize Marrow, written from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/prize-marrow-prose) (the same case again, its prose written by a model from its data) ·
-[The Grey Cloak, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/grey-cloak-typed) (The Grey Cloak, its text made by a script from its data) ·
-[The Ring on the Bench, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/ring-on-the-bench-typed) (The Ring on the Bench, its text made by a script from its data) ·
-[The Dinner at Larch House, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/dinner-at-larch-house-typed) (The Dinner at Larch House, its text made by a script from its data) ·
-[The Night Porter's Statement, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/night-porters-statement-typed) (The Night Porter's Statement, its text made by a script from its data) ·
-[The Cellar Door, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/cellar-door-typed) (The Cellar Door, its text made by a script from its data) ·
-[The Watchman's Clock, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/watchmans-clock-typed) (The Watchman's Clock, its text made by a script from its data) ·
-[The Garden Room, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/garden-room-typed) (The Garden Room, its text made by a script from its data) ·
-[The Sailor's Knot, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/sailors-knot-typed) (The Sailor's Knot, its text made by a script from its data) ·
-[The Loose Board, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/loose-board-typed) (The Loose Board, its text made by a script from its data) ·
-[The Telegram Signed M., told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/telegram-signed-m-typed) (The Telegram Signed M., its text made by a script from its data) ·
-[The Wages Bag, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/wages-bag-typed) (The Wages Bag, its text made by a script from its data) ·
-[The Lamp-Keeper's Word, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/lamp-keepers-word-typed) (The Lamp-Keeper's Word, its text made by a script from its data) ·
-[The Rent Box, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/rent-box-typed) (The Rent Box, its text made by a script from its data) ·
-[The Rent Box Papers, told from their data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/rent-box-papers-typed) (The Rent Box Papers, their text made by a script from their data) ·
-[The Rent Box Papers, written from their data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/rent-box-papers-prose) (the same case again, the story and its three papers written by a model from their data) ·
-[The Will in the Bible, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/will-in-the-bible-typed) (The Will in the Bible, its text and the will made by a script from its data) ·
-[The Stable Clock, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/stable-clock-typed) (The Stable Clock, its text made by a script from its data) ·
-[The Last Ferry, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/last-ferry-typed) (The Last Ferry, its text made by a script from its data) ·
-[Before the Poll](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/before-the-poll) (three hours, six places to go, and three questions that rest on one another) ·
-[The Noon Bell](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/noon-bell) (four hours, offered as often as you need them; some doors open only at certain hours, and the proof must be gathered in one morning) ·
-[The Closing Film](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/closing-film) (a modern-day case: five hours, offered as often as you need them, to get a film festival's only finished copy back before it screens) ·
-[The Four O'Clock Alarm](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/four-oclock-alarm) (a modern-day case: four hours, offered as often as you need them, and two things to be seen at the same moment in two places; the last afternoon has to be planned) ·
-[The Count at Ten](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/count-at-ten) (a modern-day case: four hours, offered as often as you need them; what you do early in the evening changes what there is to see later, and some things are better left alone) ·
-[The Last Tide](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/last-tide) (a modern-day case: six hours in a harbour town, offered as often as you need them; the quay, the upper town and the boatyard over the water are a walk or a ferry apart) ·
-[The Same Monday, told from its data](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/same-monday-typed) (the next case, its text and scenes made by a script from its data) ·
-[The Same Monday](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/same-monday) (three hours, places to go, and a morning that begins again) ·
-[The Will in the Bible](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/will-in-the-bible) (a paper that says more than it could have known) ·
-[The Telegram Signed M.](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/telegram-signed-m) (one clue that reads two ways) ·
-[The Sailor's Knot](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/sailors-knot) (who could have tied it) ·
-[The Watchman's Clock](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/watchmans-clock) (what is missing from a record) ·
-[The Grey Cloak](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/grey-cloak) (an honest witness who is wrong) ·
-[The Night Porter's Statement](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/night-porters-statement) (a storyteller you cannot wholly
-believe) ·
-[The Wages Bag](https://peerinfinity.github.io/mystery-clue-game/?case=cases/miniatures/wages-bag) (one man's word against another's)
+## The cases
 
-**A longer case**, the first full-size story written for this game:
-[The Fire at the Custom House](https://peerinfinity.github.io/mystery-clue-game/?case=cases/custom-house-fire)
-(twenty-five questions and twenty-four papers; you hold four papers at the start and earn the others by answering
-questions, in an order drawn afresh for each game).
+[The start page](https://peerinfinity.github.io/mystery-clue-game/start.html) lists every case, with a line on each:
 
-They are the first of the project's present direction, stories written for this system
+- **Short cases**: eighteen invented stories of a few paragraphs, about two minutes each, each built around one move
+  of the game.
+- **Time loop cases**: seven longer stories in which you are given a few hours and may live through them as often
+  as you need. Each time you choose where to go; what you learn stays with you, and nothing else does.
+- **A longer case**, [The Fire at the Custom House](https://peerinfinity.github.io/mystery-clue-game/?case=cases/custom-house-fire),
+  the first full-size story written for this game: twenty-five questions and twenty-four papers. You hold four
+  papers at the start and earn the others by answering questions, in an order drawn afresh for each game.
+- **The same cases, told from their data**: experiments in which a case's text is made from its data, by a script
+  or by a model.
+- **Play with Archipelago**: seven of the cases can also be played inside the
+  [Archipelago-CC](https://github.com/PeerInfinity/Archipelago-CC) frontend, which shows the case beside its logic.
+
+These stories, written for this system, are the project's present direction
 ([`docs/authored-stories.md`](docs/authored-stories.md), which contains spoilers).
 
 **Two full cases**, both by Arthur Conan Doyle (1892, public domain), which the page was built on. You read them as Dr
@@ -99,7 +61,12 @@ and [`docs/ideas.md`](docs/ideas.md) (both contain spoilers).
   and point out which entries bear on an open question; the page fills in what each shows.
 - **Reasoning moves**: point out a change, what an action needs and does, what it is for, and what a plan would
   need, each checked against the timeline.
-- **Cards** for everyone and everything met so far; every name in the story is a link.
+- **Papers**: in some cases the clues are papers of their own, read in any order, held from the start or earned by
+  answering questions.
+- **Visits on a budget of time** (the time loop cases): places to go, each costing part of the loop, some open only
+  at certain hours, some a journey apart; a record of each loop, and of what you have learnt.
+- **Cards** for everyone and everything met so far; every name in the story is a link, and words a
+  modern reader may not know are explained.
 - **Hints** on request, in three steps from where to look to making the move for you.
 - **An autoplay**: a careful reader fills in the whole timeline through the page.
 - **Three layouts** (three columns, or panels with tabs, two or one), a light and a dark theme.
@@ -120,8 +87,10 @@ of its own. It may be removed later.
 
 ```
 node scripts/serve.js            # http://localhost:8321/ (the full cases: /v2/; the earlier game: /v1/)
-npm test                         # engine tests and the validation of every short case (under a second)
-npm run page-checks-all          # every short case played through the real page (about two minutes)
+npm test                         # the engine's, the scripts' and the page's tests (about fifteen seconds)
+npm run validate-world           # validate every short case
+npm run page-checks-all          # every case played through the real page, in Chrome (about forty minutes,
+                                 # nearly all of it the longer case; one case: CASE=<dir> npm run page-checks)
 ```
 
 No build step and no runtime dependencies (`npm install` fetches only the schema checker the tests use).
@@ -132,6 +101,9 @@ No build step and no runtime dependencies (`npm install` fetches only the schema
 - [`docs/case-format.md`](docs/case-format.md): the case format and the engine behaviour it drives. Spoilers.
 - [`docs/authored-stories.md`](docs/authored-stories.md): the present direction, what each short case showed, and the
   mechanics to add. Spoilers.
+- [`docs/time-loop-premise.md`](docs/time-loop-premise.md): the rules every time loop story follows, and where the
+  cases stand against them. Spoilers.
+- [`guide.html`](https://peerinfinity.github.io/mystery-clue-game/guide.html): the player's guide. No spoilers.
 - [`v2/docs/reading-annotated.md`](v2/docs/reading-annotated.md): a careful reader's thoughts through the whole of
   Silver Blaze, the specification the moves were built from. Spoilers.
 - [`v2/docs/logic-audit.md`](v2/docs/logic-audit.md): for each answer the gate asks for in Silver Blaze, which links
