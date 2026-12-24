@@ -5,6 +5,7 @@
 // the host knows its checks; Esc does not answer; the host's request for the careful reader is not taken meanwhile;
 // "Keep it" changes nothing in the save, "Clear it" and "Start over…" leave only the page's settings. Alone: no
 // question, and "Start over…" clears the player's own save and no other. No browser dialog opens in any of it.
+// And the open Settings menu lies on top of the notices, in three columns, tabbed and at a phone's size.
 // Needs the game served and the headless Chrome (scripts/page-checks.mjs starts both).
 const { CASE, CDP, pageUrl } = await import('./case-env.mjs');
 const { QUESTIONS, played } = await import('../ui/ask.js');
@@ -134,10 +135,30 @@ await go(url('autoplay')); await until(`!!document.querySelector('.autoplay-stri
 await ev(`window.__before = true; document.getElementById('start-over').click(); 1`); await press('yes');
 await until(`!window.__before && document.readyState === 'complete'`); await sleep(300);
 ok('started over from the autoplay: the player\'s own save is cleared', !played(JSON.parse(await store(ALONE))));
+
+// The open menu lies on top of the notices (ui/world.css): with the notice of a held paragraph up, a press in the middle
+// of either button reaches the button; the menu closed, the notice is on top again.
+const topAt = (sel) => ev(`{ const e = document.querySelector(${J(sel)}); e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(), t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); t && e.contains(t) ? '' : (t?.closest('[id]')?.id || t?.tagName) ?? 'nothing there'; }`);
+for (const [layout, width, height] of [['three', 1400, 900], ['two', 1400, 900], ['one', 390, 844]]) {
+    const at = `${layout === 'three' ? 'three columns' : 'tabbed'}, ${width}x${height}`;
+    await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+    await go(url()); await until(ALONE_STARTED);
+    await ev(`localStorage.setItem(${J(ALONE)}, ${J(J({ layout }))}); 1`);
+    await startsUnasked(at, url(), ALONE_STARTED);
+    ok(`${at}: the layout`, (await ev(`document.body.classList.contains('tabbed')`)) === (layout !== 'three'));
+    const held = `!document.getElementById('gate-news').hidden`;
+    for (let i = 0; i < 60 && !(await ev(held)); i++) await readOn();
+    ok(`${at}: a notice is up`, await ev(held));
+    await ev(`document.querySelector('#settings > summary').click(); 1`); await sleep(100);
+    for (const id of ['reset', 'start-over']) { const over = await topAt(`#${id}`); ok(`${at}: with the notice up, #${id} can be pressed`, over === '', `on top of it: ${over}`); }
+    await ev(`document.querySelector('#settings > summary').click(); 1`); await sleep(100);
+    const over = await topAt('#gate-news'); ok(`${at}: the menu closed, the notice is on top`, over === '', `on top of it: ${over}`);
+}
+await send('Emulation.setDeviceMetricsOverride', { width: 1400, height: 900, deviceScaleFactor: 1, mobile: false });
 await ev('localStorage.clear(); sessionStorage.clear(); 1');
 
 ok('no browser dialog opened', dialogs.length === 0, dialogs.join(' | '));
 ok('no page error', errors.length === 0, errors.join(' | '));
-console.log(failures ? `${failures} FAILED` : 'ok: asked once, before anything is shown; kept or cleared as answered; both buttons work in both places');
+console.log(failures ? `${failures} FAILED` : 'ok: asked once, before anything is shown; kept or cleared as answered; both buttons work in both places, and no notice covers them');
 ws.close();
 process.exit(failures ? 1 : 0);

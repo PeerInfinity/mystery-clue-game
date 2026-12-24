@@ -1,6 +1,8 @@
 /* Watson's timeline (world.html): the story so far, the event list, and the selected event's or name's detail. */
 body.world-page { display: block; height: auto; }
 .world-page .top { position: sticky; top: 0; z-index: 5; }
+/* The Settings menu lies within the header: while it is open, the header goes above the notices (z-index 20, below), which would cover its last buttons. */
+.world-page .top:has(#settings[open]) { z-index: 21; }
 .reading-at { display: inline-flex; align-items: center; gap: 6px; }
 .reading-at input { width: 5em; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 2px 4px; }
 .world-main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(0, 2fr); gap: 16px; padding: 12px 16px 40px; }
