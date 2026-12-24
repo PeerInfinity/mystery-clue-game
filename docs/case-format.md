@@ -305,7 +305,9 @@ answered: Esc does nothing, and the host's request for the careful reader is not
 save with the page's settings alone and sends `mystery:clearSaved`; "Keep it" changes nothing on either side, and what
 was solved is sent as any question the host does not list. Either way, and when there was nothing to ask, the page
 sends `mystery:requestState` with `settled: true` and starts at the state with `newGame: false`. A host that sends no
-`newGame` is never asked about. "Start over…" in Settings sends `mystery:clearSaved` too, at any time in the game.
+`newGame` is never asked about. The save stays the asked game's, even if the connection is lost with the question open.
+"Start over…" in Settings sends `mystery:clearSaved` too, at any time in the game, and first an `autoSolveStatus` `stopped`,
+since a careful reader the host had asked for ends with the page.
 A host clears its own history only: checks and papers stay as they are.
 
 **The lock** (since 2026-11-27; `locked` in `ui/world.js`). A case can be one region of a generated world, its

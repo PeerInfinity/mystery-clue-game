@@ -83,6 +83,12 @@ let now = JSON.parse(await store(THERE));
 ok('cleared: the host was told once', (await ev('window.__stub.cleared()')) === 1);
 ok('cleared: nothing done is left', !played(now), J(now.log));
 ok('cleared: the settings are kept', now.theme === 'dark');
+// The connection lost with the question open: the host then calls the game `offline:…`. The save is the room's all the same.
+await ev(`localStorage.setItem(${J(THERE)}, ${J(before)}); 1`);
+await go(there('stubNew=1')); await until(`!!${BOX}`); await ev('window.__stub.drop(); 1'); await press('yes');
+ok('dropped while asked: the page starts', await until(STARTED)); await readOn();
+ok('dropped while asked: it plays on in the room\'s save', played(JSON.parse(await store(THERE))) && (await ev(`Object.keys(localStorage).filter((k) => /-world-ap-/.test(k)).length`)) === 1, await ev(`Object.keys(localStorage).join(' ')`));
+await ev(`localStorage.setItem(${J(THERE)}, ${J(J({ theme: 'dark' }))}); 1`);
 await go(there('stubNew=1', 'stubHistory=1'));
 ok('a history of the host alone is asked about too', await until(`!!${BOX}`)); await press('no'); await until(STARTED);
 
@@ -104,7 +110,7 @@ ok('started over: the page loads again', await until(`!window.__before && ${STAR
 now = JSON.parse(await store(THERE));
 ok('started over: nothing done is left', !played(now), J(now.log));
 ok('started over: the settings are kept', now.theme === 'dark');
-ok('started over: the host was told', ((await ev(`sessionStorage.getItem('sent')`)) ?? '').includes('mystery:clearSaved'));
+ok('started over: the host was told, and first that the careful reader has ended', / mystery:autoSolveStatus mystery:clearSaved/.test((await ev(`sessionStorage.getItem('sent')`)) ?? ''), await ev(`sessionStorage.getItem('sent')`));
 ok('started over there: the save for playing alone is untouched', (await store(ALONE)) === '{"para":3}');
 await ev(`document.getElementById('reset').click(); 1`);
 ok('"Reset trust…" asks in its own box', (await boxText()) === QUESTIONS.resetTrust.text); await press('yes');
@@ -122,6 +128,12 @@ ok('alone, "Start over…" has the words it had', (await boxText()) === QUESTION
 ok('alone, started over: the page loads again', await until(`!window.__before && ${ALONE_STARTED}`)); await sleep(300);
 ok('alone, started over: nothing done is left', !played(JSON.parse(await store(ALONE))));
 ok('alone, started over: the game\'s save is untouched', (await store(THERE)) === before);
+// From the autoplay, which has a save of its own, it is the player's that is cleared.
+await ev(`localStorage.setItem(${J(ALONE)}, ${J(before)}); 1`);
+await go(url('autoplay')); await until(`!!document.querySelector('.autoplay-strip')`);
+await ev(`window.__before = true; document.getElementById('start-over').click(); 1`); await press('yes');
+await until(`!window.__before && document.readyState === 'complete'`); await sleep(300);
+ok('started over from the autoplay: the player\'s own save is cleared', !played(JSON.parse(await store(ALONE))));
 await ev('localStorage.clear(); sessionStorage.clear(); 1');
 
 ok('no browser dialog opened', dialogs.length === 0, dialogs.join(' | '));

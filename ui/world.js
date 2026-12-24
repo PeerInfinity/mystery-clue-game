@@ -220,12 +220,14 @@ if (BRIDGE_ID && AUTOPLAY === null) {
     // it is on the page meanwhile, and the host's requests for the careful reader are not taken. `history`: the host
     // keeps something of an earlier game (its loops). Then, asked or not, the host is told that the page has started
     // (`settled`), and the page goes on from the state that says so: what the host cleared is out of it.
+    // The save is the asked game's to the end, whatever a later state calls it: a connection lost meanwhile renames the
+    // game (`offline:…`), and the host goes on taking this page for the room's.
+    STORE = bridgeStore(first.game ?? 'game');
     if (first.newGame === true) {
-        const store = bridgeStore(first.game ?? 'game');
         let saved = null;
-        try { saved = JSON.parse(localStorage.getItem(store) ?? 'null'); } catch { /* no save */ }
+        try { saved = JSON.parse(localStorage.getItem(STORE) ?? 'null'); } catch { /* no save */ }
         if ((first.history === true || played(saved)) && await ask(QUESTIONS.playedBefore)) {
-            try { localStorage.setItem(store, JSON.stringify(keptOf(saved))); } catch { /* nothing saved to clear */ }
+            try { localStorage.setItem(STORE, JSON.stringify(keptOf(saved))); } catch { /* nothing saved to clear */ }
             ap.link.clearSaved();
         }
         const settled = nextState((st) => st.refused || ((st.connected || offline(st)) && st.newGame === false));
@@ -236,7 +238,6 @@ if (BRIDGE_ID && AUTOPLAY === null) {
     ap.first = first;
     ap.setLock(first);
     ap.held = reconcile(ap.held, [], ap.live(first)).held;
-    STORE = bridgeStore(first.game ?? 'game');
 }
 window.__ap = ap;
 /** Away from the case's office in a world that locks it: no move of the player's is taken, and no solved question is sent. */
@@ -3048,9 +3049,11 @@ document.getElementById('start-over').addEventListener('click', async () => {
     if (!(await ask(ap ? QUESTIONS.startOverThere({ loops: ap.visits }) : QUESTIONS.startOver))) return;
     leaving = true;
     try {
-        localStorage.setItem(STORE, JSON.stringify(keptOf(state)));
+        localStorage.setItem(ap ? STORE : PLAYER_STORE, JSON.stringify(keptOf(state)));
         if (!ap) localStorage.removeItem(AUTOPLAY_STORE);
     } catch { /* nothing saved to clear */ }
+    // The careful reader, if the host had asked for it, ends with this page: said, or the host would wait for it.
+    ap?.link.status({ state: 'stopped', solved: [] });
     ap?.link.clearSaved();
     location.reload();
 });
