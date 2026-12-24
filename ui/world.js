@@ -18,6 +18,7 @@ import { derive, verdict, ways, premiseIds, derivedAssertions, impliedStates, st
 import { caseLogic, deliveryMode, endingOf, placement, newSeed, isOpen } from '../engine/delivery.js';
 import { roomHtml } from './world-room.js';
 import { CASE, PLAYER_STORE, AUTOPLAY_STORE, BRIDGE_ID, BRIDGE_MODE, bridgeStore, pageUrl } from './world-case.js';
+import { ask, keptOf, played, QUESTIONS } from './ask.js';
 import { mergeGlossary, glossarySpans, wordsIn } from '../engine/glossary.js';
 import { connect, reconcile, stubHost } from './bridge.js';
 import { makeExport, bridgeIds } from '../engine/export-ids.js';
@@ -187,33 +188,55 @@ if (BRIDGE_ID && AUTOPLAY === null) {
         // The checks' host, in this window: the placement of `?seed=`, as when playing alone.
         // (A case with visits: nothing is placed; the check gives the papers as its visits would find them, `__stub.give`.)
         const seed = Number(params.get('seed')) || 1, placed = logic ? placement(logic, seed) ?? new Map() : new Map();
-        window.__stub = stubHost({ win: window, id: BRIDGE_ID, story, version: params.get('stubVersion') ?? version, game: `${params.get('stubOffline') ? 'offline:' : ''}stub-${seed}`, offline: !!params.get('stubOffline'), start: logic?.start ?? [], brings: (q) => placed.get(q) ?? null, ids: IDS });
+        window.__stub = stubHost({ win: window, id: BRIDGE_ID, story, version: params.get('stubVersion') ?? version, game: `${params.get('stubOffline') ? 'offline:' : ''}stub-${seed}`, offline: !!params.get('stubOffline'), start: logic?.start ?? [], brings: (q) => placed.get(q) ?? null, ids: IDS,
+            // `stubNew`: a new game, as a real host says it (`later`: its checks are not known at first); `stubHistory`: it holds an earlier one.
+            newGame: { 1: true, later: null }[params.get('stubNew')], history: !!params.get('stubHistory') });
     }
     // The host's app with no server (a generated game played locally): it says `connected: false` and names the game
     // `offline:…`, a save of its own. It keeps the checks itself and grants the papers, so the page plays as if connected.
     const offline = (st) => typeof st.game === 'string' && st.game.startsWith('offline:');
     ap.live = (st) => (offline(st) ? { ...st, connected: true } : st);
     waitNote('Waiting for the Archipelago connection…');
-    const first = await new Promise((resolve) => {
+    // Until the page has started, a state goes to whoever waits for one (`nextState`: the first that satisfies `wanted`).
+    let waiting = null;
+    const offer = (st) => { if (waiting?.wanted(st)) { const w = waiting; waiting = null; w.resolve(st); } };
+    const nextState = (wanted) => new Promise((resolve) => { waiting = { wanted, resolve }; });
+    // `newGame: null`: the host does not know its checks yet (it is connecting), so neither the save nor the question can be settled.
+    const start = nextState((st) => st.refused || ((st.connected || offline(st)) && st.newGame !== null));
+    {
         const link = connect({
             win: window, target: params.get('bridge') === 'stub' ? window : BRIDGE_MODE === 'window' ? window.opener ?? window.parent : window.parent, id: BRIDGE_ID, mode: BRIDGE_MODE, origin: params.get('hostOrigin') || '*', story, version,
-            onState: (raw) => { const st = IDS.stateIn(raw); if (ap.onState) ap.onState(st); else if (st.version != null && st.version !== version) resolve({ refused: `the Archipelago slot was made from another version of this case (${st.version}; this page is ${version})` }); else if (st.connected || offline(st)) resolve(st); },
+            onState: (raw) => { const st = IDS.stateIn(raw); if (ap.onState) ap.onState(st); else offer(st.version != null && st.version !== version ? { refused: `the Archipelago slot was made from another version of this case (${st.version}; this page is ${version})` } : st); },
             onAutoSolve: (d) => ap.onAutoSolve?.(d?.question != null ? { ...d, question: IDS.questionIn(d.question) } : d),
-            onRefused: (reason) => { if (ap.onState) { state.note = `The Archipelago refused this page: ${reason}.`; render(); } else resolve({ refused: reason }); },
+            onRefused: (reason) => { if (ap.onState) { state.note = `The Archipelago refused this page: ${reason}.`; render(); } else offer({ refused: reason }); },
         });
         ap.link = { ...link, solved: (q) => link.solved(IDS.questionOut(q)), status: (d) => link.status(IDS.statusOut(d)) };
-    });
-    if (first.refused) { waitNote(`The Archipelago refused this page: ${first.refused}.`); throw new Error(`bridge: ${first.refused}`); }
+    }
+    let first = await start;
+    const refuse = (st) => { waitNote(`The Archipelago refused this page: ${st.refused}.`); throw new Error(`bridge: ${st.refused}`); };
+    if (first.refused) refuse(first);
+    // A new game (`newGame`: nothing is checked in it, and this page has not started in it before) of a case played
+    // before in this browser: the player says whether what was saved goes. Asked before the save is read, so nothing of
+    // it is on the page meanwhile, and the host's requests for the careful reader are not taken. `history`: the host
+    // keeps something of an earlier game (its loops). Then, asked or not, the host is told that the page has started
+    // (`settled`), and the page goes on from the state that says so: what the host cleared is out of it.
+    if (first.newGame === true) {
+        const store = bridgeStore(first.game ?? 'game');
+        let saved = null;
+        try { saved = JSON.parse(localStorage.getItem(store) ?? 'null'); } catch { /* no save */ }
+        if ((first.history === true || played(saved)) && await ask(QUESTIONS.playedBefore)) {
+            try { localStorage.setItem(store, JSON.stringify(keptOf(saved))); } catch { /* nothing saved to clear */ }
+            ap.link.clearSaved();
+        }
+        const settled = nextState((st) => st.refused || ((st.connected || offline(st)) && st.newGame === false));
+        ap.link.request({ settled: true });
+        first = await settled;
+        if (first.refused) refuse(first);
+    }
     ap.first = first;
     ap.setLock(first);
     ap.held = reconcile(ap.held, [], ap.live(first)).held;
     STORE = bridgeStore(first.game ?? 'game');
-    // The same generated game hosted again is the same `game` with nothing checked: a timeline saved here would send
-    // all its solved questions into the new room at once. The player says which it is.
-    try {
-        const was = Object.keys(JSON.parse(localStorage.getItem(STORE) ?? '{}').solved ?? {});
-        if (was.length && !was.some((q) => (first.solved ?? []).includes(q)) && confirm(`The Archipelago lists none of the ${was.length} question${was.length === 1 ? '' : 's'} solved in the timeline saved on this device for this game. If this is a new room, start a fresh timeline (OK). Cancel keeps the timeline and sends its solved questions.`)) localStorage.removeItem(STORE);
-    } catch { /* no save */ }
 }
 window.__ap = ap;
 /** Away from the case's office in a world that locks it: no move of the player's is taken, and no solved question is sent. */
@@ -538,7 +561,9 @@ if (!Array.isArray(state.held)) state.held = [];
 const freshRoom = () => ({ ways: {}, got: [], route: [] });
 if (!Array.isArray(state.links)) state.links = [];
 state.room = { ...freshRoom(), ...(state.room ?? {}) };
-const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ para: state.para, log: state.log, story: state.story, prologue: state.prologue, hideOut: state.hideOut, greyClash: state.greyClash, autoAgree: state.autoAgree, trust: state.trust, marks: state.marks, reasoning: state.reasoning, room: state.room, links: state.links, qOrder: state.qOrder, history: state.history, view: state.view, depth: state.depth, qOpen: state.qOpen, cardsOpen: state.cardsOpen, sourcesOpen: state.sourcesOpen, hintWait: state.hintWait, gate: state.gate, layout: state.layout, panels: state.panels, theme: state.theme, onlyMoves: state.onlyMoves, held: state.held, solved: state.solved, seed: state.seed, tried: state.tried, visits: state.visits, linkRule: state.linkRule, leftList: state.leftList, leftOpen: state.leftOpen, answerRule: answerParam ?? state.answerRule })); } catch { /* not saved */ } };
+// `leaving`: the timeline was cleared and the page is about to load again. Nothing may write the old one back meanwhile.
+let leaving = false;
+const save = () => { if (leaving) return; try { localStorage.setItem(STORE, JSON.stringify({ para: state.para, log: state.log, story: state.story, prologue: state.prologue, hideOut: state.hideOut, greyClash: state.greyClash, autoAgree: state.autoAgree, trust: state.trust, marks: state.marks, reasoning: state.reasoning, room: state.room, links: state.links, qOrder: state.qOrder, history: state.history, view: state.view, depth: state.depth, qOpen: state.qOpen, cardsOpen: state.cardsOpen, sourcesOpen: state.sourcesOpen, hintWait: state.hintWait, gate: state.gate, layout: state.layout, panels: state.panels, theme: state.theme, onlyMoves: state.onlyMoves, held: state.held, solved: state.solved, seed: state.seed, tried: state.tried, visits: state.visits, linkRule: state.linkRule, leftList: state.leftList, leftOpen: state.leftOpen, answerRule: answerParam ?? state.answerRule })); } catch { /* not saved */ } };
 // `?answers=evidence` (or `hand`) sets how answers are marked, for the checks and the blind solver.
 // Not saved: the address says it for this visit only.
 let answerParam = null;
@@ -2969,8 +2994,9 @@ document.getElementById('depth').addEventListener('change', (e) => { state.depth
 // An unread paper's own button: the same as Read on (a blind solver took the empty view for a paper that would not open).
 document.addEventListener('click', (e) => { if (e.target.closest('[data-read-first]')) document.getElementById('next').click(); });
 document.getElementById('hide-out').addEventListener('change', (e) => { state.hideOut = e.target.checked; save(); render(); });
-document.getElementById('reset').addEventListener('click', () => {
-    if (!confirm('Take back every level of trust you have set (what others say goes back to uncertain, each narrator to the story\'s default)?')) return;
+document.getElementById('reset').addEventListener('click', async () => {
+    if (!(await ask(QUESTIONS.resetTrust))) return;
+    if (locked()) return;   // the player left the office with the question open
     changeTrust((tr) => { tr.links = {}; tr.people = {}; });
 });
 // Moving a question or the line: by its grip with mouse or finger (the row follows the pointer; the list scrolls near its
@@ -3015,14 +3041,17 @@ document.addEventListener('keydown', (e) => {
     setOrder(row, id);
 });
 
-// Start over: the saved timeline (and the autoplay's) cleared; what is the page's, not the reading's, is kept.
-document.getElementById('start-over').addEventListener('click', () => {
-    if (!confirm('Start over from the first paragraph? Your trust, marks and reasoning on this device are cleared (layout, theme and the hint wait are kept). This cannot be undone.')) return;
+// Start over: the saved timeline cleared; what is the page's, not the reading's, is kept (ui/ask.js `KEPT`). Playing
+// alone, the player's own save (and the autoplay's); in an Archipelago this game's, and the host clears what it keeps
+// of the earlier loops and starts a new one. The checks and the papers are the host's and stay.
+document.getElementById('start-over').addEventListener('click', async () => {
+    if (!(await ask(ap ? QUESTIONS.startOverThere({ loops: ap.visits }) : QUESTIONS.startOver))) return;
+    leaving = true;
     try {
-        const keep = Object.fromEntries(['layout', 'panels', 'theme', 'hintWait', 'gate', 'linkRule', 'leftList', 'answerRule', 'hideOut', 'greyClash', 'autoAgree'].filter((k) => state[k] != null).map((k) => [k, state[k]]));
-        localStorage.setItem(PLAYER_STORE, JSON.stringify(keep));
-        localStorage.removeItem(AUTOPLAY_STORE);
+        localStorage.setItem(STORE, JSON.stringify(keptOf(state)));
+        if (!ap) localStorage.removeItem(AUTOPLAY_STORE);
     } catch { /* nothing saved to clear */ }
+    ap?.link.clearSaved();
     location.reload();
 });
 document.addEventListener('toggle', (e) => {
@@ -3381,6 +3410,8 @@ document.getElementById('link-rule').addEventListener('change', (e) => { state.l
 if (AUTOPLAY === null) import('./world-hints.js').then((m) => m.makeHints({ store: STORE, api: hintApi }));
 else document.getElementById('hint').hidden = true;
 if (AUTOPLAY !== null) { save(); import('./world-autoplay.js').then((m) => m.start({ store: STORE, fast: AUTOPLAY === 'fast' })); }
+// (Not in an Archipelago: the autoplay plays a game of its own, and would leave the one in hand.)
+if (ap) document.getElementById('autoplay-open').hidden = true;
 document.getElementById('autoplay-open')?.addEventListener('click', () => {
     if (confirm('Watch a careful reader fill in the timeline, from the first paragraph to the last? Your own timeline is kept aside and comes back when you stop.')) location.href = pageUrl('autoplay');
 });

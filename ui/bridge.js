@@ -2,12 +2,15 @@
 // "Played in an Archipelago"). The page sits in a frame of the Archipelago-CC web client (`?iframeId=<id>`), or in a
 // window that client opened (`?windowId=<id>`), and talks
 // to it by that client's adapter protocol (its frontend/modules/shared/communicationProtocol.js): window messages
-// `{type, clientId, iframeId, windowId, timestamp, data}`. Over it go six events of the host's event bus:
-//   page → host   mystery:requestState   {story, version}
+// `{type, clientId, iframeId, windowId, timestamp, data}`. Over it go seven events of the host's event bus:
+//   page → host   mystery:requestState   {story, version, settled?}   (`settled`: the page has started in this game, its question about the saved timeline asked or not needed)
 //   page → host   mystery:questionSolved {story, questionId}
-//   host → page   mystery:state          {story, version, game, connected, papers, solved, loop?, record?, lock?, inOffice?}   (the whole sets, every time; `record`, for a case with a typed present: `[{loop, actions: [{visit, at} | {move, at}]}]`, the loops the host keeps, each visit with the unit it began at;
+//   page → host   mystery:clearSaved     {story}   (the player cleared this game's timeline: the host clears what it keeps of the earlier loops, and starts a new one)
+//   host → page   mystery:state          {story, version, game, connected, papers, solved, newGame?, history?, loop?, record?, lock?, inOffice?}   (the whole sets, every time; `record`, for a case with a typed present: `[{loop, actions: [{visit, at} | {move, at}]}]`, the loops the host keeps, each visit with the unit it began at;
 //                 `lock` 'actions' | 'new-reading' | 'everything' and `inOffice` for a case that is one region of a world: away from
 //                 its office the page takes no move and sends no solved question; both absent: never locked)
+//                 `newGame`: true while nothing is checked in this game and the page has not `settled` in it, null while the host does not know its
+//                 checks yet, else false; `history`: the host held something of an earlier game when it loaded this one; a host that sends neither is never asked about
 //   host → page   mystery:refused        {reason, story, version}   (the slot's; reason: no-mystery-world, other-story, other-version)
 //   host → page   mystery:autoSolve      {story, question?, fast?, instant?, stop?}   (the careful reader plays in the player's save;
 //                 `question`: only that one; `instant`: no pacing and no strip; `stop` ends it)
@@ -28,14 +31,14 @@ const message = (type, id, data) => ({ type, clientId: id, iframeId: id, windowI
 
 /**
  * Connect to the host. `onState(state)` and `onRefused(reason)` are called for each event that names this story.
- * Returns `{solved(questionId), request()}`. The handshake is repeated until the host answers, a heartbeat goes
+ * Returns `{solved(questionId), request({settled}), clearSaved(), status(data)}`. The handshake is repeated until the host answers, a heartbeat goes
  * every half minute after, and a host that says the page is no longer registered is greeted again.
  */
 export function connect({ win, target, id, mode = 'iframe', origin = '*', story, version, onState, onRefused, onAutoSolve = null, retry = 1000, beat = 30000 }) {
     let ready = false;
     const post = (type, data) => target.postMessage(message(type, id, data), origin);
     const publish = (eventName, eventData) => post('PUBLISH_EVENT_BUS', { eventName, eventData });
-    const request = () => publish('mystery:requestState', { story, version });
+    const request = ({ settled = false } = {}) => publish('mystery:requestState', { story, version, ...(settled ? { settled: true } : {}) });
     win.addEventListener('message', (e) => {
         const m = e.data;
         if (!m || typeof m !== 'object' || (m.clientId ?? m.iframeId ?? m.windowId) !== id) return;
@@ -60,7 +63,7 @@ export function connect({ win, target, id, mode = 'iframe', origin = '*', story,
     win.setInterval(() => { if (!ready) hello(); }, retry);
     // The host drops a client it has not heard from for a minute (its adapter's `checkHeartbeats`).
     win.setInterval(() => { if (ready) post('HEARTBEAT', { timestamp: Date.now() }); }, beat);
-    return { solved: (questionId) => publish('mystery:questionSolved', { story, questionId }), request, status: (data) => publish('mystery:autoSolveStatus', { story, ...data }) };
+    return { solved: (questionId) => publish('mystery:questionSolved', { story, questionId }), request, clearSaved: () => publish('mystery:clearSaved', { story }), status: (data) => publish('mystery:autoSolveStatus', { story, ...data }) };
 }
 
 /**
@@ -79,13 +82,14 @@ export function reconcile(heldBefore, solvedHere, state) {
  * the real one would, with the papers placed on the questions by `brings` (question id → paper id or null) and those
  * in hand from the start. `game` names the save. `target`: the page's window, when the host is the window that frames
  * it (scripts/fixtures/bridge-host.html). `ids` (engine/export-ids.js `bridgeIds`): the case's export ids, which
- * this host then speaks as a real one does, while a check gives and reads the case's own.
+ * this host then speaks as a real one does, while a check gives and reads the case's own. `newGame` (true or null) and
+ * `history`: said as a real host says them; left out, this host says neither, and the page never asks.
  */
-export function stubHost({ win, target = win, id, story, version, game, start, brings, onMessage = null, offline = false, ids = bridgeIds(null) }) {
+export function stubHost({ win, target = win, id, story, version, game, start, brings, onMessage = null, offline = false, ids = bridgeIds(null), newGame = undefined, history = false }) {
     const solved = new Set(), given = [], statuses = [];
-    let loop = 1, lock = null, record = null;
+    let loop = 1, lock = null, record = null, settled = false, cleared = 0, fresh = newGame;
     const post = (type, data) => (typeof target === 'function' ? target() : target).postMessage(message(type, id, data), '*');
-    const state = () => post('EVENT_BUS_MESSAGE', { eventName: 'mystery:state', eventData: ids.stateOut({ story, version, game, connected: !offline, papers: [...start, ...[...solved].map(brings).filter(Boolean), ...given], solved: [...solved], loop, ...(record ? { record } : {}), ...(lock ?? {}) }) });
+    const state = () => post('EVENT_BUS_MESSAGE', { eventName: 'mystery:state', eventData: ids.stateOut({ story, version, game, connected: !offline, papers: [...start, ...[...solved].map(brings).filter(Boolean), ...given], solved: [...solved], ...(newGame === undefined ? {} : { newGame: fresh === null ? null : !settled && !solved.size, history }), loop, ...(record ? { record } : {}), ...(lock ?? {}) }) });
     win.addEventListener('message', (e) => {
         const m = e.data;
         if (!m || m.clientId !== id) return;
@@ -95,10 +99,12 @@ export function stubHost({ win, target = win, id, story, version, game, start, b
         const { eventName, eventData } = m.data;
         if (eventData.story !== story || eventData.version != null && eventData.version !== version) return post('EVENT_BUS_MESSAGE', { eventName: 'mystery:refused', eventData: { story: eventData.story, reason: 'another story or version' } });
         if (eventName === 'mystery:autoSolveStatus') { statuses.push(ids.statusIn(eventData)); return; }   // heard, and not answered
+        if (eventName === 'mystery:requestState' && eventData.settled) settled = true;
+        if (eventName === 'mystery:clearSaved') { cleared++; loop = 1; if (record) record = [{ loop: 1, actions: [] }]; }
         if (eventName === 'mystery:questionSolved') solved.add(ids.questionIn(eventData.questionId));
         state();
     });
     // For a case with visits, whose day is played in the host: a paper found there, and the loop it is in.
     // `autoSolve`: the host's request for the careful reader, and what the page has said of it since (`statuses`).
-    return { autoSolve: (opts = {}) => post('EVENT_BUS_MESSAGE', { eventName: 'mystery:autoSolve', eventData: { story, ...opts, ...(opts.question != null ? { question: ids.questionOut(opts.question) } : {}) } }), statuses: () => [...statuses], solved: () => [...solved], give: (paper) => { if (!given.includes(paper)) given.push(paper); state(); }, loop: (n) => { loop = n; state(); }, record: (list) => { record = list; state(); }, lock: (kind, inOffice) => { lock = kind ? { lock: kind, inOffice } : null; state(); } };
+    return { autoSolve: (opts = {}) => post('EVENT_BUS_MESSAGE', { eventName: 'mystery:autoSolve', eventData: { story, ...opts, ...(opts.question != null ? { question: ids.questionOut(opts.question) } : {}) } }), statuses: () => [...statuses], cleared: () => cleared, checksKnown: () => { fresh = true; state(); }, solved: () => [...solved], give: (paper) => { if (!given.includes(paper)) given.push(paper); state(); }, loop: (n) => { loop = n; state(); }, record: (list) => { record = list; state(); }, lock: (kind, inOffice) => { lock = kind ? { lock: kind, inOffice } : null; state(); } };
 }

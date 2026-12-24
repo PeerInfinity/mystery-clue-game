@@ -121,3 +121,37 @@ test('the lock: the stand-in host says where the player is, and says nothing of 
     await settle();
     assert.ok(!('lock' in states.at(-1)));
 });
+
+test('a new game: said until the page has settled, null while the checks are not known, and the clearing starts the loops again', async () => {
+    const win = fakeWindow(), states = [];
+    const host = stubHost({ win, id: 'mystery', story: 's', version: 'v1', game: 'g', start: [], brings: () => null, newGame: null, history: true });
+    const link = connect({ win, target: win, id: 'mystery', story: 's', version: 'v1', onState: (st) => states.push(st), onRefused: (r) => assert.fail(r) });
+    await settle();
+    assert.deepEqual([states.at(-1).newGame, states.at(-1).history], [null, true]);
+    host.checksKnown();
+    await settle();
+    assert.equal(states.at(-1).newGame, true);
+    host.loop(3); host.record([{ loop: 1, actions: [{ visit: 'v', at: 0 }] }]);
+    link.clearSaved();
+    await settle();
+    assert.equal(host.cleared(), 1);
+    assert.equal(states.at(-1).loop, 1);
+    assert.deepEqual(states.at(-1).record, [{ loop: 1, actions: [] }], 'sent empty, not left out');
+    assert.equal(states.at(-1).newGame, true, 'cleared is not settled');
+    link.request({ settled: true });
+    await settle();
+    assert.equal(states.at(-1).newGame, false);
+    assert.deepEqual(win.log.filter((m) => m.type === 'PUBLISH_EVENT_BUS').map((m) => m.data), [
+        { eventName: 'mystery:requestState', eventData: { story: 's', version: 'v1' } },
+        { eventName: 'mystery:clearSaved', eventData: { story: 's' } },
+        { eventName: 'mystery:requestState', eventData: { story: 's', version: 'v1', settled: true } },
+    ]);
+});
+
+test('a host that says nothing of new games sends neither field', async () => {
+    const win = fakeWindow(), states = [];
+    stubHost({ win, id: 'mystery', story: 's', version: 'v1', game: 'g', start: [], brings: () => null });
+    connect({ win, target: win, id: 'mystery', story: 's', version: 'v1', onState: (st) => states.push(st), onRefused: () => {} });
+    await settle();
+    assert.ok(!('newGame' in states.at(-1)) && !('history' in states.at(-1)));
+});

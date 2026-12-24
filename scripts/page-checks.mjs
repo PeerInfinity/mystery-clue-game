@@ -75,6 +75,7 @@ if (caseHeader.delivery?.mode === 'earned' || caseFiles.some((f) => f.visit)) {
     checks.push(['bridge-solve-check.mjs']);
     checks.push(['bridge-solve-check.mjs', { OFFLINE: '1' }]);   // the host's app with no server
     checks.push(['bridge-lock-check.mjs']);
+    checks.push(['saved-timeline-check.mjs']);   // played before, and the buttons in Settings
 }
 // A case with its implications written (world/implications.json, the experiment): the true path once more with the
 // answers marked from the evidence, where a circle must follow from the path's links.

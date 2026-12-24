@@ -276,13 +276,14 @@ be played in a frame of the Archipelago-CC web client, which gives the page `?if
 a window that client opens (`?windowId=<id>`: the same messages, to the opener, the handshake's first word
 `WINDOW_READY`; not yet tried against the real window adapter). The
 papers then come as that multiworld's items and each solved question is a check. The page speaks the web client's
-adapter protocol and six events of its event bus:
+adapter protocol and seven events of its event bus:
 
 | Direction | Event | Payload |
 |---|---|---|
-| page → host | `mystery:requestState` | `{story, version}` |
+| page → host | `mystery:requestState` | `{story, version, settled?}`: `settled` once the page has started in this game ("Played before", below) |
 | page → host | `mystery:questionSolved` | `{story, questionId}` |
-| host → page | `mystery:state` | `{story, version, game, connected, papers, solved, loop?, record?, lock?, inOffice?}`: the whole sets, every time; `loop` the day of a case with visits; `record` the loops' visits with their units, for a case with a typed present ("The present, typed"); `lock` (`actions`, `new-reading` or `everything`) and `inOffice` for a case that is one region of a generated world (below) |
+| page → host | `mystery:clearSaved` | `{story}`: the page has cleared its save of this game; the host is to clear what it keeps of it |
+| host → page | `mystery:state` | `{story, version, game, connected, papers, solved, newGame?, history?, loop?, record?, lock?, inOffice?}`: the whole sets, every time; `newGame` and `history` for the question about an earlier game ("Played before", below); `loop` the day of a case with visits; `record` the loops' visits with their units, for a case with a typed present ("The present, typed"); `lock` (`actions`, `new-reading` or `everything`) and `inOffice` for a case that is one region of a generated world (below) |
 | host → page | `mystery:refused` | `{reason, story, version}`: the slot's story and version; `reason` is `no-mystery-world`, `other-story` or `other-version` |
 | host → page | `mystery:autoSolve` | `{story, question?, fast?, instant?, stop?}`: the careful reader plays in the player's save; `question` only that one; `fast` with no pauses and no cursor; `instant` the same and no strip; `stop` ends it |
 | page → host | `mystery:autoSolveStatus` | `{story, question?, state, solved, waiting?, failed?}`: `question` echoed from the request; `state` is `running`, `waiting`, `done`, `stopped` or `failed`; `solved` every solved question; `waiting` (when waiting) `[{question, ways: [{papers, requires}]}]`, what each open question still lacks, way by way; `failed` `{move, why}` |
@@ -292,6 +293,20 @@ false` in every state and names the game `offline:<seed name>:<player>`, keeps t
 papers. The page starts on such a state as on a connected one and plays the same (a solved question is sent, and
 sent again if the host does not list it); the save is that game's own. Any other state with `connected: false`
 is still waited out, so a page opened a moment before the client connects does not start in the wrong save.
+
+**Played before** (since 2026-12-24; `ui/ask.js` has the words). A generated game can be started again: the same rules
+loaded once more, or the same room file hosted again, is the same `game` with nothing checked, and this browser may
+still hold a save of it. The host says which it is by `newGame`: `true` (nothing is checked in this game, and the page
+has not started in it yet), `false`, or `null` (not known yet: the page waits, and shows nothing). `history` is `true`
+when the host itself kept something of an earlier game (the loops of a case with visits). On `newGame: true`, when
+there is such a history or the save has anything the player did (`played` in `ui/ask.js`; a case only opened has
+nothing), the page asks, before anything of the case is on the screen, whether to clear what was saved. It must be
+answered: Esc does nothing, and the host's request for the careful reader is not taken meanwhile. "Clear it" writes a
+save with the page's settings alone and sends `mystery:clearSaved`; "Keep it" changes nothing on either side, and what
+was solved is sent as any question the host does not list. Either way, and when there was nothing to ask, the page
+sends `mystery:requestState` with `settled: true` and starts at the state with `newGame: false`. A host that sends no
+`newGame` is never asked about. "Start over…" in Settings sends `mystery:clearSaved` too, at any time in the game.
+A host clears its own history only: checks and papers stay as they are.
 
 **The lock** (since 2026-11-27; `locked` in `ui/world.js`). A case can be one region of a generated world, its
 "office": the host then sends `lock` and `inOffice` in every state, and a new state when the player enters or
@@ -350,8 +365,7 @@ and no other (the seed's name, the team and the slot): the save is kept per game
   host that says the page is no longer registered is greeted again and asked for a fresh state.
 - Papers are never taken back: what a state lists is added to what is held. A new one is announced in a note.
 - A question solved here that a state does not list is sent again, so a dropped connection loses nothing.
-- A save with solved questions of which the host lists none is asked about (`confirm`): the same generated game
-  hosted again is the same `game` with nothing checked. A fresh timeline, or keep it and send them.
+- A save from an earlier game is asked about once, when the host says this is a new one ("Played before", above).
 - What solving a question brought is not known to the page ("Its check is sent to the Archipelago"); the list of
   papers says "come from the Archipelago". The autoplay does not use the bridge.
 
