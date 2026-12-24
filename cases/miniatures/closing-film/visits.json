@@ -1,5 +1,5 @@
 {
-  "story": "closing-film", "case": "cases/miniatures/closing-film", "version": "b665e7633c66",
+  "story": "closing-film", "case": "cases/miniatures/closing-film", "version": "55f67cde463d",
   "unit": "hour", "day": 5,
   "visits": [
     {"id":"booth","label":"Look over the projection booth","cost":1,"after":[],"needs":{"read":[],"solved":[]},"paper":{"id":"booth","title":"The projection booth"},"act":{"of":"projectionist","at":"booth","with":[]}},
@@ -11,7 +11,7 @@
     {"id":"foyer","label":"Look for the usher in the foyer","cost":1,"after":[],"needs":{"read":[],"solved":["q.who"]},"paper":{"id":"foyer","title":"The foyer"},"act":{"of":"projectionist","at":"foyer","with":["director_of_the_closing_film"]},"window":{"from":0,"to":1,"fact":"f.box_empty"}},
     {"id":"usher_desk","label":"Ask the usher at the box office where he has been today","cost":1,"after":[],"needs":{"read":[],"solved":["q.who"]},"paper":{"id":"usher_desk","title":"The usher at the box office"},"act":{"of":"projectionist","at":"box_office","with":["usher"]},"window":{"from":1,"to":5,"fact":"f.usher_by_two"}},
     {"id":"flatmate_door","label":"Call on the usher's flatmate at 14 Weir Street","cost":1,"after":[],"needs":{"read":[],"solved":["q.who"]},"paper":{"id":"flatmate_door","title":"14 Weir Street"},"act":{"of":"projectionist","at":"weir_house","with":["ushers_flatmate"]},"window":{"from":2,"to":5,"fact":"f.flatmate_home"}},
-    {"id":"pitches","label":"Find the usher's flatmate at the Canal Road pitches, and tell him what his sister will text","cost":1,"after":[],"needs":{"read":["flatmate_door"],"solved":[]},"paper":{"id":"pitches","title":"The Canal Road pitches"},"act":{"of":"projectionist","at":"pitches","with":["ushers_flatmate"]},"window":{"from":0,"to":2,"fact":"f.flatmate_pitches"}},
+    {"id":"pitches","label":"Find the man from 14 Weir Street at the Canal Road pitches, and tell him what his sister will text","cost":1,"after":[],"needs":{"read":["flatmate_door"],"solved":[]},"paper":{"id":"pitches","title":"The Canal Road pitches"},"act":{"of":"projectionist","at":"pitches","with":["ushers_flatmate"]},"window":{"from":0,"to":2,"fact":"f.flatmate_pitches"}},
     {"id":"basement","label":"Bring the manager to the basement of 14 Weir Street","cost":1,"after":[["office","pitches"]],"needs":{"read":["pitches"],"solved":[]},"paper":{"id":"basement","title":"The basement of 14 Weir Street"},"act":{"of":"projectionist","at":"basement","with":["manager","ushers_flatmate"]},"window":{"from":2,"to":5,"fact":"f.flatmate_home"}}
   ],
   "questions": [
