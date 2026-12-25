@@ -67,7 +67,9 @@ const send = (method, params = {}) => new Promise((r) => { const id = ++n; pendi
 const ev = async (expr) => { const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.result?.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description ?? 'eval failed'); return r.result?.result?.value; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const J = JSON.stringify;
-const ready = async () => { for (let i = 0; i < 150; i++) { if (await ev(`!!document.querySelector('#timeline')?.children.length`).catch(() => false)) return; await sleep(200); } throw new Error('page not ready'); };
+// Ready once the page's own script has drawn it (`__routes` is set right after the first drawing): the timeline has a line
+// ("Reading the case…") and the buttons are there before that, and a press then does nothing.
+const ready = async () => { for (let i = 0; i < 150; i++) { if (await ev(`typeof window.__routes === 'function'`).catch(() => false)) return; await sleep(200); } throw new Error('page not ready'); };
 
 await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable'); await send('Network.setCacheDisabled', { cacheDisabled: true });
 await send('Emulation.setDeviceMetricsOverride', { width: 1400, height: 900, deviceScaleFactor: 1, mobile: false });
