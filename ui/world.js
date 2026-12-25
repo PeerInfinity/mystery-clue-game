@@ -1140,6 +1140,13 @@ if (!Array.isArray(state.panels) || state.panels.length !== 2 || state.panels.so
 if (!['three', 'two', 'one'].includes(state.layout)) state.layout = 'three';
 const partEl = (id) => document.querySelector(`.part[data-part="${id}"]`);
 const phone = matchMedia('(max-width: 699px)');
+// What has to stay below the header (the notices, ui/world.css) is told how far down it reaches, whatever its rows come to: its own
+// height, and that of the lock's line above it when there is one.
+const headSize = typeof ResizeObserver === 'function' ? new ResizeObserver(() => {
+    const height = ['header.top', '#ap-lock'].reduce((sum, sel) => sum + (document.querySelector(sel)?.offsetHeight ?? 0), 0);
+    document.body.style.setProperty('--top', `${height}px`);
+}) : null;
+headSize?.observe(document.querySelector('header.top'));
 const layoutNow = () => (phone.matches ? 'one' : state.layout);
 const panelCount = () => (layoutNow() === 'two' ? 2 : 1);
 let backs = [];    // one column: the tabs a link replaced, for "back"
@@ -1696,7 +1703,7 @@ function render() {
     if (locked() && shut(state.story)) state.story = MAIN;
     // Said for as long as it lasts, above everything.
     let bar = document.getElementById('ap-lock');
-    if (locked() && !bar) { bar = document.createElement('p'); bar.id = 'ap-lock'; bar.className = 'small'; bar.setAttribute('role', 'status'); document.body.prepend(bar); }
+    if (locked() && !bar) { bar = document.createElement('p'); bar.id = 'ap-lock'; bar.className = 'small'; bar.setAttribute('role', 'status'); document.body.prepend(bar); headSize?.observe(bar); }
     if (bar) { bar.hidden = !locked(); bar.textContent = LOCK_NOTE; }
     mountLayout();
     applyTheme();

@@ -6,7 +6,7 @@
 // "Keep it" changes nothing in the save, "Clear it" and "Start over…" leave only the page's settings. Alone: no
 // question, and "Start over…" clears the player's own save and no other. No browser dialog opens in any of it.
 // And the open Settings menu lies on top of the notices, in three columns, tabbed and at a phone's size, and on a phone
-// within the screen's width.
+// within the screen's width. And a notice of any length leaves every button of the header free, however many rows it has.
 // Needs the game served and the headless Chrome (scripts/page-checks.mjs starts both).
 const { CASE, CDP, pageUrl } = await import('./case-env.mjs');
 const { QUESTIONS, played } = await import('../ui/ask.js');
@@ -162,11 +162,46 @@ for (const width of [320, 360, 390, 430, 600]) {
     const m = await ev(`{ const r = document.querySelector('.settings-panel').getBoundingClientRect(), d = document.documentElement; ({ left: r.left, right: r.right, shown: r.width > 0, page: d.scrollWidth, screen: d.clientWidth }); }`);
     ok(`${width} px wide: the open menu is within the screen`, m.shown && m.left >= 0 && m.right <= m.screen && m.page <= m.screen, J(m));
 }
+await ev(`document.getElementById('settings').open = false; 1`);
+// A notice as long as can be (the gate's, with lines added until its box is at its limit) leaves the header free: every
+// button of it is on top at its centre, and a real press of the mouse opens Settings. Also with the header one row
+// taller, and with the lock's line above it: the limit is the header's own height, not a number that was right once.
+const HEADER = `[...document.querySelectorAll('.top button, .top summary, .top input, .top a')].filter((e) => !e.closest('.settings-panel') && e.getClientRects().length)`;
+// (Filled anew at each size: the page draws its notice again when a turned screen changes the layout.)
+const fillNotice = () => ev(`{ const g = document.getElementById('gate-news'); g.hidden = false; for (let i = 0; i < 60; i++) g.append(Object.assign(document.createElement('p'), { textContent: 'line' })); } 1`);
+const mousePress = async (sel) => {
+    const at = await ev(`{ const r = document.querySelector(${J(sel)}).getBoundingClientRect(); ({ x: r.x + r.width / 2, y: r.y + r.height / 2 }); }`);
+    for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, ...at, button: 'left', clickCount: 1 });
+    await sleep(100);
+};
+const headerFree = async (at) => {
+    await fillNotice(); await sleep(100);
+    const m = await ev(`{ const b = document.querySelector('.notices'), r = b.getBoundingClientRect(); ({ full: b.scrollHeight > b.clientHeight, top: r.top, height: r.height, head: document.querySelector('.top').getBoundingClientRect().bottom,
+        covered: ${HEADER}.filter((e) => { const q = e.getBoundingClientRect(); return !e.contains(document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2)); }).map((e) => e.id || e.className || e.tagName) }); }`);
+    ok(`${at}: the notice is at its limit`, m.full, J(m));
+    ok(`${at}: a long notice covers no button of the header`, m.covered.length === 0, J(m));
+    ok(`${at}: the notice has room to be read`, m.height >= 120, J(m));
+    const open = `document.getElementById('settings').open`;
+    await mousePress('#settings > summary'); ok(`${at}: with a long notice up, the mouse opens Settings`, await ev(open));
+    await ev(`${open} = false; 1`);
+};
+for (const [width, height] of [[320, 568], [360, 640], [390, 844], [568, 320], [844, 390], [1400, 900]]) {
+    const at = `${width}x${height}`;
+    await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }); await sleep(200);
+    await headerFree(at);
+    const hide = await topAt('#gate-news [data-gate-hide]'); ok(`${at}: "Hide" is reached by scrolling in the notice`, hide === '', `on top of it: ${hide}`);
+}
+await send('Emulation.setDeviceMetricsOverride', { width: 320, height: 568, deviceScaleFactor: 1, mobile: false });
+await ev(`document.querySelector('.top').append(Object.assign(document.createElement('button'), { id: 'one-more', textContent: 'one more', style: 'order: 9; flex: 0 0 100%; height: 48px' })); 1`); await sleep(200);
+await headerFree('320x568, a row more in the header');
+await go(there()); await until(STARTED);
+await ev(`window.__stub.lock('actions', false); 1`); ok('the lock\'s line is up', await until(`document.getElementById('ap-lock')?.offsetHeight > 0`));
+await headerFree('320x568, locked');
 await send('Emulation.setDeviceMetricsOverride', { width: 1400, height: 900, deviceScaleFactor: 1, mobile: false });
 await ev('localStorage.clear(); sessionStorage.clear(); 1');
 
 ok('no browser dialog opened', dialogs.length === 0, dialogs.join(' | '));
 ok('no page error', errors.length === 0, errors.join(' | '));
-console.log(failures ? `${failures} FAILED` : 'ok: asked once, before anything is shown; kept or cleared as answered; both buttons work in both places, and no notice covers them');
+console.log(failures ? `${failures} FAILED` : 'ok: asked once, before anything is shown; kept or cleared as answered; both buttons work in both places, and no notice covers them or the header');
 ws.close();
 process.exit(failures ? 1 : 0);
