@@ -53,7 +53,8 @@ const base = process.env.URL ?? 'http://localhost:8321/';
 await send('Page.navigate', { url: pageUrl(base, 'answers=evidence') }); await sleep(1500);
 await ev(`localStorage.setItem(${J(STORE)}, ${J(J({ layout: 'three' }))}); 1`);
 await send('Page.navigate', { url: pageUrl(base, [EARNED ? `seed=${SEED}` : '', 'answers=evidence'].filter(Boolean).join('&')) });
-for (let i = 0; i < 100 && !(await ev(`!!document.querySelector('#timeline [data-fact]') || !!document.getElementById('next')`).catch(() => false)); i++) await sleep(100);
+// Ready once the page's own script has drawn it (as in path-check.mjs): the buttons are there before that, and a press then does nothing.
+for (let i = 0; !(await ev(`typeof window.__routes === 'function'`).catch(() => false)); i++) { if (i === 300) throw new Error('page not ready'); await sleep(100); }
 await sleep(800);
 errors.length = 0;
 const save = () => ev(`JSON.parse(localStorage.getItem(${J(STORE)}) ?? '{}')`);

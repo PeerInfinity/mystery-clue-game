@@ -34,7 +34,8 @@ const row = async (id) => (await rows()).find((r) => r.id === id) ?? {};
 await send('Page.navigate', { url: pageUrl(BASE) }); await sleep(1200);
 await ev(`localStorage.removeItem(${J(STORE)}); 1`);
 await send('Page.reload'); await sleep(1000);
-for (let i = 0; i < 100 && !(await ev(`!!document.querySelector('#next')`).catch(() => false)); i++) await sleep(100);
+// Ready once the page's own script has drawn it (as in path-check.mjs): the buttons are there before that, and a press then does nothing.
+for (let i = 0; !(await ev(`typeof window.__routes === 'function'`).catch(() => false)); i++) { if (i === 300) throw new Error('page not ready'); await sleep(100); }
 for (let i = 0; i < 8 && !(await ev(`!!document.querySelector('[data-visit]')`)); i++) { await click('#next'); await sleep(150); }
 
 // A loop begins on the quay: a visit there names no way, one in the upper town and one over the water do.
