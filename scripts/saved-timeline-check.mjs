@@ -5,7 +5,8 @@
 // the host knows its checks; Esc does not answer; the host's request for the careful reader is not taken meanwhile;
 // "Keep it" changes nothing in the save, "Clear it" and "Start over…" leave only the page's settings. Alone: no
 // question, and "Start over…" clears the player's own save and no other. No browser dialog opens in any of it.
-// And the open Settings menu lies on top of the notices, in three columns, tabbed and at a phone's size.
+// And the open Settings menu lies on top of the notices, in three columns, tabbed and at a phone's size, and on a phone
+// within the screen's width.
 // Needs the game served and the headless Chrome (scripts/page-checks.mjs starts both).
 const { CASE, CDP, pageUrl } = await import('./case-env.mjs');
 const { QUESTIONS, played } = await import('../ui/ask.js');
@@ -153,6 +154,13 @@ for (const [layout, width, height] of [['three', 1400, 900], ['two', 1400, 900],
     for (const id of ['reset', 'start-over']) { const over = await topAt(`#${id}`); ok(`${at}: with the notice up, #${id} can be pressed`, over === '', `on top of it: ${over}`); }
     await ev(`document.querySelector('#settings > summary').click(); 1`); await sleep(100);
     const over = await topAt('#gate-news'); ok(`${at}: the menu closed, the notice is on top`, over === '', `on top of it: ${over}`);
+}
+// On a phone the open menu is within the screen's width, wherever the header's rows put its button, and the page no wider.
+await ev(`document.getElementById('settings').open = true; 1`);
+for (const width of [320, 360, 390, 430, 600]) {
+    await send('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: false }); await sleep(200);
+    const m = await ev(`{ const r = document.querySelector('.settings-panel').getBoundingClientRect(), d = document.documentElement; ({ left: r.left, right: r.right, shown: r.width > 0, page: d.scrollWidth, screen: d.clientWidth }); }`);
+    ok(`${width} px wide: the open menu is within the screen`, m.shown && m.left >= 0 && m.right <= m.screen && m.page <= m.screen, J(m));
 }
 await send('Emulation.setDeviceMetricsOverride', { width: 1400, height: 900, deviceScaleFactor: 1, mobile: false });
 await ev('localStorage.clear(); sessionStorage.clear(); 1');

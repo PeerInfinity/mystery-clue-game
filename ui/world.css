@@ -155,8 +155,11 @@ body.world-page.tabbed .top { position: static; }
 /* A layout not in use takes no room (its own display would beat the hidden attribute). */
 .world-page main[hidden], #parked[hidden] { display: none !important; }
 @media (max-width: 600px) {
-  /* The settings button sits at the start of the second header row: its menu opens to the right, within the screen. */
-  .world-page .settings-panel { left: 0; right: auto; }
+  /* The settings button ends up at the left or at the right of the header's last row, as the title's length has it: the
+     menu keeps to the header instead, across its width, so it is within the screen and under the button either way. */
+  .world-page .settings { position: static; }
+  body.world-page.tabbed .top { position: relative; }
+  .world-page .settings-panel { left: 16px; right: 16px; top: calc(100% - 5px); }
 }
 .world-tabs .world-story { font-size: 16px; }
 /* The mark of an entry the player can reason from. */
